@@ -1,0 +1,88 @@
+{
+ "directions": {
+  "bla": {
+   "S1_central_differences": [
+    {
+     "h_Bohr": 0.002,
+     "tightened": false,
+     "value_Eh_Bohr": -0.4300209587597692
+    },
+    {
+     "h_Bohr": 0.001,
+     "tightened": false,
+     "value_Eh_Bohr": -0.43002040229112026
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tightened": false,
+     "value_Eh_Bohr": -0.43002025881833106
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tightened": true,
+     "value_Eh_Bohr": -0.4300202691638333
+    }
+   ],
+   "S1_fine_Richardson_Eh_Bohr": -0.430020210994068,
+   "S1_fine_minus_coarse_Richardson_Eh_Bohr": 5.807502589938451e-09,
+   "S1_tighter_minus_standard_Eh_Bohr": -1.0345502232667059e-08,
+   "S0_reproduction_difference_Eh_Bohr": 0.0
+  },
+  "central_cc": {
+   "S1_central_differences": [
+    {
+     "h_Bohr": 0.002,
+     "tightened": false,
+     "value_Eh_Bohr": 0.18813037129916665
+    },
+    {
+     "h_Bohr": 0.001,
+     "tightened": false,
+     "value_Eh_Bohr": 0.18813260186334446
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tightened": false,
+     "value_Eh_Bohr": 0.1881331285176202
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tightened": true,
+     "value_Eh_Bohr": 0.18813315841725853
+    }
+   ],
+   "S1_fine_Richardson_Eh_Bohr": 0.18813330406904546,
+   "S1_fine_minus_coarse_Richardson_Eh_Bohr": -4.131569159016024e-08,
+   "S1_tighter_minus_standard_Eh_Bohr": 2.9899638320785016e-08,
+   "S0_reproduction_difference_Eh_Bohr": 0.0
+  },
+  "single_cc": {
+   "S1_central_differences": [
+    {
+     "h_Bohr": 0.002,
+     "tightened": false,
+     "value_Eh_Bohr": -0.20483391702441622
+    },
+    {
+     "h_Bohr": 0.001,
+     "tightened": false,
+     "value_Eh_Bohr": -0.20483359560330427
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tightened": false,
+     "value_Eh_Bohr": -0.20483349123878725
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tightened": true,
+     "value_Eh_Bohr": -0.20483351590883103
+    }
+   ],
+   "S1_fine_Richardson_Eh_Bohr": -0.2048334564506149,
+   "S1_fine_minus_coarse_Richardson_Eh_Bohr": 3.201231871252652e-08,
+   "S1_tighter_minus_standard_Eh_Bohr": -2.467004378559068e-08,
+   "S0_reproduction_difference_Eh_Bohr": 0.0
+  }
+ }
+}

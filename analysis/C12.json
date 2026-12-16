@@ -1,0 +1,224 @@
+{
+ "system": "C12H14 STO-3G pi CAS(12,12) SA-3",
+ "tolerance": 1e-08,
+ "max_iter": 14,
+ "stall": "window 3, factor 2 (prod_driver_p1)",
+ "rows": {
+  "32": {
+   "reference": "data/runs/p1p2_20261211/P1a_C12/M32/ref",
+   "own_reference": true,
+   "Mz": [
+    16,
+    32,
+    64,
+    128
+   ],
+   "cells": {
+    "grad_s0_Mz128": "data/runs/p1p2_20261211/P1a_C12/M32/cells/grad_s0_Mz128",
+    "grad_s1_Mz128": "data/runs/p1p2_20261211/P1a_C12/M32/cells/grad_s1_Mz128",
+    "nac_01_Mz128": "data/runs/p1p2_20261211/P1a_C12/M32/cells/nac_01_Mz128",
+    "grad_s0_Mz64": "data/runs/p1p2_20261211/P1a_C12/M32/cells/grad_s0_Mz64",
+    "grad_s1_Mz64": "data/runs/p1p2_20261211/P1a_C12/M32/cells/grad_s1_Mz64",
+    "nac_01_Mz64": "data/runs/p1p2_20261211/P1a_C12/M32/cells/nac_01_Mz64",
+    "grad_s0_Mz32": "data/runs/p1p2_20261211/P1a_C12/M32/cells/grad_s0_Mz32",
+    "grad_s1_Mz32": "data/runs/p1p2_20261211/P1a_C12/M32/cells/grad_s1_Mz32",
+    "nac_01_Mz32": "data/runs/p1p2_20261211/P1a_C12/M32/cells/nac_01_Mz32",
+    "grad_s0_Mz16": "data/runs/p1p2_20261211/P1a_C12/M32/cells/grad_s0_Mz16",
+    "grad_s1_Mz16": "data/runs/p1p2_20261211/P1a_C12/M32/cells/grad_s1_Mz16",
+    "nac_01_Mz16": "data/runs/p1p2_20261211/P1a_C12/M32/cells/nac_01_Mz16"
+   }
+  },
+  "64": {
+   "reference": "data/runs/p1p2_20261211/P1a_C12/M64/ref",
+   "own_reference": true,
+   "Mz": [
+    32,
+    64,
+    128,
+    256
+   ],
+   "cells": {
+    "grad_s0_Mz256": "data/runs/p1p2_20261211/P1a_C12/M64/cells/grad_s0_Mz256",
+    "grad_s1_Mz256": "data/runs/p1p2_20261211/P1a_C12/M64/cells/grad_s1_Mz256",
+    "nac_01_Mz256": "data/runs/p1p2_20261211/P1a_C12/M64/cells/nac_01_Mz256",
+    "grad_s0_Mz128": "data/runs/p1p2_20261211/P1a_C12/M64/cells/grad_s0_Mz128",
+    "grad_s1_Mz128": "data/runs/p1p2_20261211/P1a_C12/M64/cells/grad_s1_Mz128",
+    "nac_01_Mz128": "data/runs/p1p2_20261211/P1a_C12/M64/cells/nac_01_Mz128",
+    "grad_s0_Mz64": "data/runs/p1p2_20261211/P1a_C12/M64/cells/grad_s0_Mz64",
+    "grad_s1_Mz64": "data/runs/p1p2_20261211/P1a_C12/M64/cells/grad_s1_Mz64",
+    "nac_01_Mz64": "data/runs/p1p2_20261211/P1a_C12/M64/cells/nac_01_Mz64",
+    "grad_s0_Mz32": "data/runs/p1p2_20261211/P1a_C12/M64/cells/grad_s0_Mz32",
+    "grad_s1_Mz32": "data/runs/p1p2_20261211/P1a_C12/M64/cells/grad_s1_Mz32",
+    "nac_01_Mz32": "data/runs/p1p2_20261211/P1a_C12/M64/cells/nac_01_Mz32"
+   }
+  },
+  "128": {
+   "reference": "data/runs/p1p2_20261211/P1a_C12/M128/ref",
+   "own_reference": true,
+   "Mz": [
+    64,
+    128,
+    256,
+    512
+   ],
+   "cells": {
+    "grad_s0_Mz512": "data/runs/p1p2_20261211/P1a_C12/M128/cells/grad_s0_Mz512",
+    "grad_s1_Mz512": "data/runs/p1p2_20261211/P1a_C12/M128/cells/grad_s1_Mz512",
+    "nac_01_Mz512": "data/runs/p1p2_20261211/P1a_C12/M128/cells/nac_01_Mz512",
+    "grad_s0_Mz256": "data/runs/p1p2_20261211/P1a_C12/M128/cells/grad_s0_Mz256",
+    "grad_s1_Mz256": "data/runs/p1p2_20261211/P1a_C12/M128/cells/grad_s1_Mz256",
+    "nac_01_Mz256": "data/runs/p1p2_20261211/P1a_C12/M128/cells/nac_01_Mz256",
+    "grad_s0_Mz128": "data/runs/p1p2_20261211/P1a_C12/M128/cells/grad_s0_Mz128",
+    "grad_s1_Mz128": "data/runs/p1p2_20261211/P1a_C12/M128/cells/grad_s1_Mz128",
+    "nac_01_Mz128": "data/runs/p1p2_20261211/P1a_C12/M128/cells/nac_01_Mz128",
+    "grad_s0_Mz64": "data/runs/p1p2_20261211/P1a_C12/M128/cells/grad_s0_Mz64",
+    "grad_s1_Mz64": "data/runs/p1p2_20261211/P1a_C12/M128/cells/grad_s1_Mz64",
+    "nac_01_Mz64": "data/runs/p1p2_20261211/P1a_C12/M128/cells/nac_01_Mz64"
+   }
+  },
+  "256": {
+   "reference": "inputs/C12",
+   "own_reference": false,
+   "Mz": [
+    128,
+    256,
+    512
+   ],
+   "cells": {
+    "grad_s0_Mz512": "data/runs/p1p2_20261211/P1a_C12/M256/cells/grad_s0_Mz512",
+    "grad_s1_Mz512": "data/runs/p1p2_20261211/P1a_C12/M256/cells/grad_s1_Mz512",
+    "nac_01_Mz512": "data/runs/p1p2_20261211/P1a_C12/M256/cells/nac_01_Mz512",
+    "grad_s0_Mz256": "data/runs/p1p2_20261211/P1a_C12/M256/cells/grad_s0_Mz256",
+    "grad_s1_Mz256": "data/runs/p1p2_20261211/P1a_C12/M256/cells/grad_s1_Mz256",
+    "nac_01_Mz256": "data/runs/p1p2_20261211/P1a_C12/M256/cells/nac_01_Mz256",
+    "grad_s0_Mz128": "data/runs/p1p2_20261211/P1a_C12/M256/cells/grad_s0_Mz128",
+    "grad_s1_Mz128": "data/runs/p1p2_20261211/P1a_C12/M256/cells/grad_s1_Mz128",
+    "nac_01_Mz128": "data/runs/p1p2_20261211/P1a_C12/M256/cells/nac_01_Mz128"
+   }
+  }
+ },
+ "external_cells": [
+  {
+   "M": 256,
+   "Mz": 1024,
+   "quantity": "grad_s0",
+   "dir": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s0_tight",
+   "tol": 1e-08,
+   "reference": "inputs/C12",
+   "note": "FCI-benchmark workflow job 1628237 (read only)"
+  },
+  {
+   "M": 256,
+   "Mz": 1024,
+   "quantity": "nac_01",
+   "dir": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_nac_tight",
+   "tol": 1e-08,
+   "reference": "inputs/C12",
+   "note": "FCI-benchmark workflow job 1628237 (read only)"
+  },
+  {
+   "M": 256,
+   "Mz": 1024,
+   "quantity": "grad_s1",
+   "dir": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s1_tight",
+   "tol": 1e-08,
+   "reference": "inputs/C12",
+   "note": "FCI-benchmark workflow job 1628237 (read only)"
+  },
+  {
+   "M": 256,
+   "Mz": 1024,
+   "quantity": "grad_s0",
+   "dir": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s0",
+   "tol": 1e-05,
+   "reference": "inputs/C12",
+   "note": "FCI-benchmark workflow job 1628237 (read only)"
+  },
+  {
+   "M": 256,
+   "Mz": 1024,
+   "quantity": "nac_01",
+   "dir": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_nac",
+   "tol": 1e-05,
+   "reference": "inputs/C12",
+   "note": "FCI-benchmark workflow job 1628237 (read only)"
+  },
+  {
+   "M": 256,
+   "Mz": 1024,
+   "quantity": "grad_s1",
+   "dir": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s1",
+   "tol": 1e-05,
+   "reference": "inputs/C12",
+   "note": "FCI-benchmark workflow job 1628237 (read only)"
+  }
+ ],
+ "fd": [
+  {
+   "M": 64,
+   "reference": "data/runs/p1p2_20261211/P1a_C12/M64/ref",
+   "dir": "data/runs/p1p2_20261211/P1a_C12/M64/fd",
+   "steps": [
+    0.001,
+    0.002,
+    0.004
+   ],
+   "tight_step": 0.001,
+   "protocol": {
+    "std": [
+     "--sweep-tol",
+     "1e-11",
+     "--davidson-tol",
+     "1e-16",
+     "orbital tol = reference build tolerance"
+    ],
+    "tight": [
+     "--orbital-tol",
+     "1e-8",
+     "1e-7",
+     "--sweep-tol",
+     "1e-12",
+     "--davidson-tol",
+     "1e-16"
+    ],
+    "direction": "engine named_directions bla"
+   }
+  },
+  {
+   "M": 32,
+   "reference": "data/runs/p1p2_20261211/P1a_C12/M32/ref",
+   "dir": "data/runs/p1p2_20261211/P1a_C12/M32/fd",
+   "steps": [
+    0.001,
+    0.002,
+    0.004
+   ],
+   "tight_step": 0.001,
+   "protocol": {
+    "std": [
+     "--sweep-tol",
+     "1e-11",
+     "--davidson-tol",
+     "1e-16",
+     "orbital tol = reference build tolerance"
+    ],
+    "tight": [
+     "--orbital-tol",
+     "1e-8",
+     "1e-7",
+     "--sweep-tol",
+     "1e-12",
+     "--davidson-tol",
+     "1e-16"
+    ],
+    "direction": "engine named_directions bla"
+   }
+  }
+ ],
+ "fci": {
+  "grad_s0": "data/runs/fci_benchmark_20261211/C12_sto3g/fci/grad_s0.npz",
+  "nac_01": "data/runs/fci_benchmark_20261211/C12_sto3g/fci/nac_01.npz",
+  "grad_s1": "data/runs/fci_benchmark_20261211/C12_sto3g/fci/grad_s1.npz",
+  "result": "data/runs/fci_benchmark_20261211/C12_sto3g/fci/result.json"
+ }
+}

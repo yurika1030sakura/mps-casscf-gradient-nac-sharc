@@ -1,0 +1,149 @@
+{
+ "timestamp": "2026-10-14T20:46:28.786063+00:00",
+ "complete": true,
+ "endpoints_qualified": true,
+ "three_step_energy_resolution_complete": true,
+ "derivatives_qualified": false,
+ "NAC_qualified": false,
+ "production_qualified": false,
+ "analytic_derivative_read": false,
+ "rows": [
+  {
+   "h_Bohr": 0.002,
+   "endpoints": [
+    {
+     "path": "data/C20/energy_fd/BLA_52995483_0",
+     "result_sha256": "5670260c5b4d3fbb4d55f13b62995e96c4abfeb441bdc40a02b25327d1130519",
+     "sign": -1,
+     "e_states_Eh": [
+      -760.9822460143362,
+      -760.812131034752,
+      -760.7976136886025
+     ],
+     "orbital_gradient": 1.4787756477696035e-07,
+     "active_sigma_min": 0.9999999388593279,
+     "state_subspace_sigma_min": 0.9999931805219386,
+     "minimum_matched_state_overlap": 0.9999926089239041,
+     "source_sha256": "9f30bd031688b4715346d3be511a4d894b3150c64ab661e05550e7a93fc04e5b"
+    },
+    {
+     "path": "data/C20/energy_fd/BLA_52995483_1",
+     "result_sha256": "f529c2ce37ea5438ff434751477f19be3870a10e77a5cdb23969b40962a9707b",
+     "sign": 1,
+     "e_states_Eh": [
+      -760.9823246900542,
+      -760.8137622524187,
+      -760.7990914143238
+     ],
+     "orbital_gradient": 1.4865840890734419e-07,
+     "active_sigma_min": 0.9999999388779518,
+     "state_subspace_sigma_min": 0.9999931429006966,
+     "minimum_matched_state_overlap": 0.9999925642149321,
+     "source_sha256": "cdb89629a09847433be72db60accb93f23b9dc16028859905b3659479a81bc39"
+    }
+   ],
+   "central_difference_Eh_Bohr": [
+    -0.019668929496674536,
+    -0.40780441665333456,
+    -0.3694314303288593
+   ]
+  },
+  {
+   "h_Bohr": 0.001,
+   "endpoints": [
+    {
+     "path": "data/C20/energy_fd/BLA_52794711_0",
+     "result_sha256": "171825f8e16ec1ca6ba4cd21ebc77cd3147ba92299490dac02bbd215d87af234",
+     "sign": -1,
+     "e_states_Eh": [
+      -760.9822678717962,
+      -760.8125408594341,
+      -760.7979853189514
+     ],
+     "orbital_gradient": 7.402019422696657e-08,
+     "active_sigma_min": 0.999999984720511,
+     "state_subspace_sigma_min": 0.9999982880446503,
+     "minimum_matched_state_overlap": 0.9999981494358414,
+     "source_sha256": "506931a9904f13035d2db7bf85b32fdaad123a7623161b047b12fb46a5fe0160"
+    },
+    {
+     "path": "data/C20/energy_fd/BLA_52794711_1",
+     "result_sha256": "8a786a9555c6f0b2b4b7c777564dac1ec6e1e7714738449ce04559ed06d8df96",
+     "sign": 1,
+     "e_states_Eh": [
+      -760.9823072077763,
+      -760.8133564667197,
+      -760.7987241806167
+     ],
+     "orbital_gradient": 7.419558049086561e-08,
+     "active_sigma_min": 0.9999999847228386,
+     "state_subspace_sigma_min": 0.999998281922569,
+     "minimum_matched_state_overlap": 0.999998143869584,
+     "source_sha256": "1546741c960663e3266bc2fcf8701930a0972798869d103703af26b332e4edab"
+    }
+   ],
+   "central_difference_Eh_Bohr": [
+    -0.019667990045491024,
+    -0.4078036428154519,
+    -0.36943083262030996
+   ]
+  },
+  {
+   "h_Bohr": 0.0005,
+   "endpoints": [
+    {
+     "path": "data/C20/energy_fd/BLA_52995483_2",
+     "result_sha256": "7e9b6835d07198ad2d1922a13ef40412fc778356656171350081d4544d8b8f1d",
+     "sign": -1,
+     "e_states_Eh": [
+      -760.9822782528087,
+      -760.8127452662253,
+      -760.7981705840212
+     ],
+     "orbital_gradient": 3.747136096123761e-08,
+     "active_sigma_min": 0.9999999961847561,
+     "state_subspace_sigma_min": 0.999999548586013,
+     "minimum_matched_state_overlap": 0.9999995370065714,
+     "source_sha256": "3204090755864e809c17b1dbc0acacac5773686a6cfe618ea862d9cb70593a5c"
+    },
+    {
+     "path": "data/C20/energy_fd/BLA_52995483_3",
+     "result_sha256": "d31e401c5498f1251e32633f32c578193450b42930229e207eb73abc1ea3efd4",
+     "sign": 1,
+     "e_states_Eh": [
+      -760.9822979205585,
+      -760.8131530696693,
+      -760.7985400147003
+     ],
+     "orbital_gradient": 3.706617825272954e-08,
+     "active_sigma_min": 0.9999999961850468,
+     "state_subspace_sigma_min": 0.9999995682694975,
+     "minimum_matched_state_overlap": 0.9999995363155797,
+     "source_sha256": "e7aa5db4079a57050fabb27f767fbe59a89792ead7343cbc5e000f709b5b2d86"
+    }
+   ],
+   "central_difference_Eh_Bohr": [
+    -0.019667749825202918,
+    -0.4078034439771727,
+    -0.3694306790293922
+   ]
+  }
+ ],
+ "errors": [],
+ "Richardson_coarse_Eh_Bohr": [
+  -0.01966767689509652,
+  -0.407803384869491,
+  -0.36943063338412685
+ ],
+ "Richardson_fine_Eh_Bohr": [
+  -0.01966766975177355,
+  -0.4078033776977463,
+  -0.3694306278324196
+ ],
+ "fine_minus_coarse_Eh_Bohr": [
+  7.143322971331356e-09,
+  7.171744698108995e-09,
+  5.5517072605759665e-09
+ ],
+ "scope": "Three independently optimized standard BLA step pairs at fixed electronic settings. Solver-tightening and analytic comparisons are still required; no full-vector derivative bound."
+}

@@ -1,0 +1,79 @@
+system,quantity,M,M_z,iteration,rho,error,metric,source
+C8H10,S0 gradient,128,64,1,0.0009048563172522275,1.8411563953563397e-06,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,2,7.83090032280912e-05,4.0590670890433556e-08,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,3,2.901852010998717e-05,4.735298392982701e-08,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,4,1.6023720005182417e-05,1.2852318364078852e-08,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,5,1.4319101010589717e-05,1.0510921156017816e-08,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,6,1.412331217295816e-05,4.402187184227024e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,7,1.41178665389351e-05,6.361174731059349e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,8,1.4107239201165096e-05,5.843539230623862e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,9,1.1911380743128525e-05,4.883906902161672e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,10,1.1620454280372048e-05,3.3736874613388146e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,11,1.1599037040326983e-05,5.851621933533613e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,12,1.1597337997880048e-05,5.851514812624248e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,13,1.1596827635673618e-05,5.683444374848801e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,14,1.159380027917558e-05,5.8234749314434175e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,15,1.1593120379636507e-05,5.7205397615070486e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,64,16,1.1593077268327769e-05,5.764043914044392e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M64/iterations.jsonl
+C8H10,S0 gradient,128,128,1,0.0008897127172553299,1.8371865149657742e-06,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M128/iterations.jsonl
+C8H10,S0 gradient,128,128,2,2.264228963889621e-05,4.109632851731493e-08,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M128/iterations.jsonl
+C8H10,S0 gradient,128,128,3,1.0885544472224851e-06,3.782168241789341e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M128/iterations.jsonl
+C8H10,S0 gradient,128,128,4,2.5480998731575985e-07,9.739318674456543e-10,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M128/iterations.jsonl
+C8H10,S0 gradient,128,128,5,4.3014362028521214e-08,5.081495760197313e-10,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M128/iterations.jsonl
+C8H10,S0 gradient,128,128,6,7.054934553504459e-09,5.376176552551737e-10,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M128/iterations.jsonl
+C8H10,S0 gradient,128,128,7,9.46969053417403e-10,5.321861302337583e-10,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M128/iterations.jsonl
+C8H10,S0 gradient,128,256,1,0.0008896368980516247,1.8372006356289633e-06,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M256/iterations.jsonl
+C8H10,S0 gradient,128,256,2,2.231982138994118e-05,4.121985357208313e-08,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M256/iterations.jsonl
+C8H10,S0 gradient,128,256,3,2.2502882640425235e-07,4.1067091567648095e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M256/iterations.jsonl
+C8H10,S0 gradient,128,256,4,1.3572774554481933e-08,7.25477762933413e-10,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M256/iterations.jsonl
+C8H10,S0 gradient,128,256,5,8.237614780751094e-12,5.326378921255426e-10,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M256/iterations.jsonl
+C8H10,S0 gradient,128,512,1,0.0008896368980773306,1.83720064084918e-06,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M512/iterations.jsonl
+C8H10,S0 gradient,128,512,2,2.231982138961823e-05,4.121986479574402e-08,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M512/iterations.jsonl
+C8H10,S0 gradient,128,512,3,2.250288263772422e-07,4.106707307549584e-09,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M512/iterations.jsonl
+C8H10,S0 gradient,128,512,4,1.357277463312828e-08,7.254698343797661e-10,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M512/iterations.jsonl
+C8H10,S0 gradient,128,512,5,8.23681392776962e-12,5.32634487730721e-10,max|g-g_FCI| (Eh/a0),runs/C8_ladder/grad_M512/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,1,0.0018496282809591811,2.5151752301905904e-05,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,2,0.0001680702528626869,7.048138982037568e-07,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,3,4.821659826813667e-05,2.416303184510055e-07,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,4,2.6306264760987557e-05,1.6222254896923292e-07,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,5,2.3579915217111413e-05,1.013233041512254e-07,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,6,2.326452905108212e-05,8.24489888716108e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,7,2.317792354127622e-05,8.415663536311638e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,8,2.3174221317906356e-05,9.193410258400215e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,9,2.1350019574781358e-05,8.04083751119094e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,64,10,2.0488918988932242e-05,1.0499110932550625e-07,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M64/iterations.jsonl
+C8H10,S0/S1 NAC,128,128,1,0.0018310662884002,2.513309596994321e-05,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M128/iterations.jsonl
+C8H10,S0/S1 NAC,128,128,2,4.949142921854087e-05,6.460816811346622e-07,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M128/iterations.jsonl
+C8H10,S0/S1 NAC,128,128,3,3.1638393230797017e-06,3.378462797168667e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M128/iterations.jsonl
+C8H10,S0/S1 NAC,128,128,4,7.251477156806888e-07,3.799029945780874e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M128/iterations.jsonl
+C8H10,S0/S1 NAC,128,128,5,1.1291510808559187e-07,4.114588977357873e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M128/iterations.jsonl
+C8H10,S0/S1 NAC,128,128,6,1.82207855896174e-08,4.1511918178879483e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M128/iterations.jsonl
+C8H10,S0/S1 NAC,128,128,7,2.295885475271781e-09,4.151476293325322e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M128/iterations.jsonl
+C8H10,S0/S1 NAC,128,128,8,3.9528550991557675e-10,4.152668650959405e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M128/iterations.jsonl
+C8H10,S0/S1 NAC,128,256,1,0.0018309413654467694,2.5133116508929706e-05,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M256/iterations.jsonl
+C8H10,S0/S1 NAC,128,256,2,4.815536452290459e-05,6.466079262771684e-07,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M256/iterations.jsonl
+C8H10,S0/S1 NAC,128,256,3,2.2301507649414425e-07,3.390076084418579e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M256/iterations.jsonl
+C8H10,S0/S1 NAC,128,256,4,1.3582827302342873e-08,4.230826908346453e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M256/iterations.jsonl
+C8H10,S0/S1 NAC,128,256,5,4.390459258039319e-11,4.1527214709639115e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M256/iterations.jsonl
+C8H10,S0/S1 NAC,128,512,1,0.001830941365452539,2.5133116494844158e-05,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M512/iterations.jsonl
+C8H10,S0/S1 NAC,128,512,2,4.815536452309626e-05,6.466079985134876e-07,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M512/iterations.jsonl
+C8H10,S0/S1 NAC,128,512,3,2.2301507469727233e-07,3.3900753439104174e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M512/iterations.jsonl
+C8H10,S0/S1 NAC,128,512,4,1.3582786680069478e-08,4.2308415933215116e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M512/iterations.jsonl
+C8H10,S0/S1 NAC,128,512,5,5.0078328477222746e-11,4.152724091432913e-08,||d-d_FCI||_2 (1/a0),runs/C8_ladder/nac_M512/iterations.jsonl
+C16H18,S0 gradient,256,1024,1,0.00046026314132978954,6.639317313749185e-07,"max|g-g_tight| (Eh/a0), g_tight at rho=2.35e-9",runs/C16_Mz/Mz1024/iterations.jsonl
+C16H18,S0 gradient,256,1024,2,9.500664637008031e-06,8.875352709714068e-08,"max|g-g_tight| (Eh/a0), g_tight at rho=2.35e-9",runs/C16_Mz/Mz1024/iterations.jsonl
+C16H18,S0 gradient,256,512,1,0.0004605566513738375,6.640556539094788e-07,"max|g-g_tight| (Eh/a0), g_tight at rho=2.35e-9",runs/prod_20261211/C16_S0_Mz512/iterations.jsonl
+C16H18,S0 gradient,256,512,2,1.5108827147023355e-05,8.902522722221279e-08,"max|g-g_tight| (Eh/a0), g_tight at rho=2.35e-9",runs/prod_20261211/C16_S0_Mz512/iterations.jsonl
+C16H18,S0 gradient,256,512,3,9.12212357343495e-06,5.016548850801661e-09,"max|g-g_tight| (Eh/a0), g_tight at rho=2.35e-9",runs/prod_20261211/C16_S0_Mz512/iterations.jsonl
+C20H22,S0 gradient,256,2048,it000,1.0,0.016466452190570493,|g.q_BLA - R_f| (Eh/a0),runs/compare/C20_S0_BLA_COMPARISON.csv
+C20H22,S0 gradient,256,2048,it001,0.0004154666961304677,9.384882570274977e-07,|g.q_BLA - R_f| (Eh/a0),runs/compare/C20_S0_BLA_COMPARISON.csv
+C20H22,S0 gradient,256,2048,it002,6.378594519425312e-06,1.6900751781054324e-07,|g.q_BLA - R_f| (Eh/a0),runs/compare/C20_S0_BLA_COMPARISON.csv
+C20H22,S0 gradient,256,2048,it003,4.089595646312648e-07,1.666823496587755e-08,|g.q_BLA - R_f| (Eh/a0),runs/compare/C20_S0_BLA_COMPARISON.csv
+C20H22,S0 gradient,256,2048,it004,1.3072840633541345e-07,3.7799489580048196e-09,|g.q_BLA - R_f| (Eh/a0),runs/compare/C20_S0_BLA_COMPARISON.csv
+C20H22,S0 gradient,256,2048,final,4.589460317922839e-08,4.1257264098149005e-09,|g.q_BLA - R_f| (Eh/a0),runs/compare/C20_S0_BLA_COMPARISON.csv
+C16H18,S1 gradient,256,3072,ev000,1.0,0.010365281800056636,max_q |g.q - R_f| (Eh/a0),runs/compare/C16_S1_FD_COMPARISON.csv
+C16H18,S1 gradient,256,3072,ev004,1.1016798914121726e-07,4.581846679840851e-08,max_q |g.q - R_f| (Eh/a0),runs/compare/C16_S1_FD_COMPARISON.csv
+C16H18,S1 gradient,256,3072,ev008,7.562459927983135e-08,4.558460883763438e-08,max_q |g.q - R_f| (Eh/a0),runs/compare/C16_S1_FD_COMPARISON.csv
+C16H18,S1 gradient,256,3072,ev012,4.239643862712222e-08,4.5578366081322486e-08,max_q |g.q - R_f| (Eh/a0),runs/compare/C16_S1_FD_COMPARISON.csv
+C16H18,S1 gradient,256,3072,ev020,3.2454630183709174e-08,4.557722668718789e-08,max_q |g.q - R_f| (Eh/a0),runs/compare/C16_S1_FD_COMPARISON.csv
+C16H18,S1 gradient,256,3072,ev004,1.5728668849878324e-08,4.557552693573719e-08,max_q |g.q - R_f| (Eh/a0),runs/compare/C16_S1_FD_COMPARISON.csv

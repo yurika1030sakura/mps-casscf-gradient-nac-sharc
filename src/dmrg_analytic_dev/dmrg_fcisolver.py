@@ -201,7 +201,7 @@ def _sz_dm1_to_pyscf(dm1_b: list[np.ndarray]) -> np.ndarray:
     ``dm1[p, q] = <a†_p a_q>_α + <a†_p a_q>_β``. So we sum the spin pieces
     and transpose.
     """
-    if not isinstance(dm1_b, (list, tuple)):
+    if not isinstance(dm1_b, (list, tuple)) and np.asarray(dm1_b).ndim == 2:
         # SU2 mode returns a single ndarray summed over spins with block2's
         # transition-density index order, transposed relative to PySCF.
         return np.asarray(dm1_b).T.copy()
@@ -221,7 +221,7 @@ def _sz_dm2_to_pyscf(dm2_b: list[np.ndarray]) -> np.ndarray:
         dm2_pyscf = (dm_aa + dm_ab + dm_ab.transpose(2, 3, 0, 1) + dm_bb)
                     .transpose(0, 2, 1, 3)
     """
-    if not isinstance(dm2_b, (list, tuple)):
+    if not isinstance(dm2_b, (list, tuple)) and np.asarray(dm2_b).ndim == 4:
         return np.asarray(dm2_b).transpose(0, 3, 1, 2).copy()
     aa, ab, bb = (np.asarray(d) for d in dm2_b)
     total = aa + ab + ab.transpose(2, 3, 0, 1) + bb
@@ -279,6 +279,7 @@ class MPSAsFCISolver(lib.StreamObject):
                  refine_sweeps: int | None = None,
                  refine_sweep_tol: float | None = None,
                  refine_proj_weight: float = 5.0,
+                 orthogonal_polish_sweeps: int = 0,
                  dav_thrd: float = 1.0e-12,
                  dav_max_iter: int = 4000,
                  dav_def_max_size: int = 80,
@@ -338,6 +339,12 @@ class MPSAsFCISolver(lib.StreamObject):
             None if refine_sweep_tol is None else float(refine_sweep_tol)
         )
         self.refine_proj_weight = float(refine_proj_weight)
+        if (isinstance(orthogonal_polish_sweeps,bool)
+                or int(orthogonal_polish_sweeps)!=orthogonal_polish_sweeps
+                or orthogonal_polish_sweeps<0):
+            raise ValueError('orthogonal_polish_sweeps must be a nonnegative integer')
+        self.orthogonal_polish_sweeps=int(orthogonal_polish_sweeps)
+        self._root_polish_report=None
         self.dav_thrd = float(dav_thrd)
         self.dav_max_iter = int(dav_max_iter)
         self.dav_def_max_size = int(dav_def_max_size)
@@ -615,6 +622,12 @@ class MPSAsFCISolver(lib.StreamObject):
                 float(driver.expectation(mps, mpo, mps, iprint=0))
             )
 
+        if self.orthogonal_polish_sweeps:
+            from orthogonal_root_polish import polish_orthogonal_roots
+            refined,refined_energies,refined_expectations,self._root_polish_report = polish_orthogonal_roots(
+                driver,mpo,refined,bond_dim=bond_dim,sweeps=self.orthogonal_polish_sweeps,
+                davidson_tol=self.dav_thrd,sweep_tol=tol,
+                davidson_max_iter=self.dav_max_iter,davidson_def_max_size=self.dav_def_max_size)
         self._refined_energies = refined_energies
         self._refined_expectation_energies = refined_expectations
         return refined
@@ -714,6 +727,7 @@ class MPSAsFCISolver(lib.StreamObject):
 
     # ----- core kernel -----------------------------------------------------
     def kernel(self, h1e, eri, norb, nelec, ci0=None, ecore=0.0, **kwargs):
+        self._root_polish_report=None
         nelec_t = self._unpack_nelec(nelec)
         na, nb = nelec_t
 
@@ -1189,7 +1203,17 @@ class MPSAsFCISolver(lib.StreamObject):
             ci_list = [np.array([float(i)], dtype=float)
                        for i in range(nroots)]
             # Energies straight from DMRG output, sorted to match selection.
-            e_sel = [float(e_all[i]) for i in selected_indices]
+            # RDMs and response use the split/refined kets, so the returned
+            # energies must be their Rayleigh quotients as well. The earlier
+            # multiroot-sweep energies can differ after root refinement.
+            identity = driver.get_identity_mpo()
+            norms = [float(driver.expectation(k, identity, k)) for k in self._kets]
+            if any(not np.isfinite(n) or abs(n - 1.0) > 1e-8 for n in norms):
+                raise RuntimeError("Refined MPS root normalization is invalid")
+            e_sel = [float(driver.expectation(k, mpo, k)) / n
+                     for k,n in zip(self._kets,norms)]
+            self._pre_refinement_selected_energies = [float(e_all[i]) for i in selected_indices]
+            self._refined_root_norms = norms
             if self.timing_log:
                 print(
                     f"[TIMING]   skip_kernel_fci_conversion ON: "
@@ -1210,10 +1234,17 @@ class MPSAsFCISolver(lib.StreamObject):
         # Legacy path: full MPS->FCI conversion for root tracking + energy
         # expectation (kept for validation / backward compatibility).
         # Convert each SZ MPS to a PySCF FCI ndarray for compatibility.
-        from site_replacement_density import mps_to_fci_generic
-        ci_list = []
-        for i, k in enumerate(self._kets[:n_solve_roots]):
-            ci_list.append(mps_to_fci_generic(driver, k, norb, nelec_t))
+        if self.dmrg_symm_su2:
+            from mps_dense_bridge import su2_roots_to_fci
+            ci_list = su2_roots_to_fci(
+                driver, self._kets[:n_solve_roots], norb, nelec_t,
+                scratch=self._scratch, stack_mem_mb=self.stack_mem_mb,
+                threads=self.n_threads,
+                tag_prefix=f"KERNEL-SZ-{self._call_counter['kernel_sz']}")
+        else:
+            from site_replacement_density import mps_to_fci_generic
+            ci_list = [mps_to_fci_generic(driver, k, norb, nelec_t)
+                       for k in self._kets[:n_solve_roots]]
         if self.timing_log:
             print(f"[TIMING]   mps_to_fci x{n_solve_roots}: "
                   f"{_time.time()-_t_mps2fci:.2f}s "
@@ -1305,7 +1336,21 @@ class MPSAsFCISolver(lib.StreamObject):
         self._mpo = mpo
         e_all = self._energy_list(energies)
 
+        if self.skip_kernel_fci_conversion:
+            # Retain the well-defined two-site SU2 construction, but do not
+            # materialize its CSF or determinant coefficients in native mode.
+            selected = sorted(range(len(e_all)), key=lambda i: float(e_all[i]))[:nroots]
+            self._root_assignment = selected
+            self._kets = [self._kets[i] for i in selected]
+            self.e_states = [float(driver.expectation(k, mpo, k)) for k in self._kets]
+            self._root_selected_energies = list(self.e_states)
+            self._last_ci = [np.array([float(i)]) for i in range(nroots)]
+            self.e_tot = self.e_states if nroots > 1 else self.e_states[0]
+            return (self.e_tot, self._last_ci if nroots > 1 else self._last_ci[0])
+
         # Extract FCI ndarrays via the legacy CAS(2,2) singlet CSF helper.
+        from fci_free_guard import DenseBridgeSentinel
+        DenseBridgeSentinel.mark("dmrg_fcisolver.su2_csf_to_dense_fci")
         ci_list = []
         for k in self._kets:
             csfs, coefs = driver.get_csf_coefficients(k, cutoff=0.0, iprint=0)
@@ -1327,6 +1372,32 @@ class MPSAsFCISolver(lib.StreamObject):
         return self.e_tot, ci_list
 
     # ----- RDMs ------------------------------------------------------------
+    @staticmethod
+    def _npdm_options(norb):
+        # The symbol-free backend can reach empty matrix blocks on a
+        # two-site multiroot MPS. Conventional NPDM contracts the same MPS
+        # without converting its coefficients to a determinant vector.
+        if int(norb) == 2:
+            from pyblock2.driver.core import NPDMAlgorithmTypes
+            return {"algo_type": NPDMAlgorithmTypes.Conventional, "site_type": 2}
+        return {}
+
+    def _root_index(self, ci):
+        """Validate the root-index placeholder used by the MPS-only protocol."""
+        a = np.asarray(ci)
+        if a.size != 1 or a.dtype.kind not in ('i','u','f') or not np.isfinite(a).all():
+            raise ValueError("Expected one finite MPS root index")
+        value = float(a.ravel()[0])
+        if value != int(value) or self._kets is None or not 0 <= int(value) < len(self._kets):
+            raise ValueError("Invalid MPS root index")
+        return int(value)
+
+    def approx_kernel(self, *args, **kwargs):
+        """Use the eigensolver for orbital microsteps; root IDs are not CI arrays."""
+        # PySCF's state-average view wraps this method. Do not redispatch to
+        # its kernel and average the returned energy a second time.
+        return MPSAsFCISolver.kernel(self, *args, **kwargs)
+
     def make_rdm12(self, ci, norb, nelec, link_index=None, **kwargs):
         nelec_t = self._unpack_nelec(nelec)
         if self.timing_log:
@@ -1341,14 +1412,16 @@ class MPSAsFCISolver(lib.StreamObject):
         # bypassing both the fci->mps conversion and the 627k-determinant
         # FCI ndarray itself.
         ci_arr = np.asarray(ci)
+        if self.skip_kernel_fci_conversion and ci_arr.size != 1:
+            raise ValueError("MPS-only density calls require root indices, not dense CI arrays")
         if (self.skip_kernel_fci_conversion
                 and self._kets is not None
                 and ci_arr.size == 1):
-            root_idx = int(round(float(ci_arr.ravel()[0])))
+            root_idx = self._root_index(ci_arr)
             if 0 <= root_idx < len(self._kets) and self._driver is not None:
                 mps = self._kets[root_idx]
-                dm1_b = self._driver.get_1pdm(mps)
-                dm2_b = self._driver.get_2pdm(mps)
+                dm1_b = self._driver.get_1pdm(mps, **self._npdm_options(norb))
+                dm2_b = self._driver.get_2pdm(mps, **self._npdm_options(norb))
                 r = _sz_dm1_to_pyscf(dm1_b), _sz_dm2_to_pyscf(dm2_b)
                 if self.timing_log:
                     print(f"[TIMING] make_rdm12 placeholder-path "
@@ -1356,7 +1429,14 @@ class MPSAsFCISolver(lib.StreamObject):
                           f"{root_idx}: {_time.time()-_t:.2f}s",
                           flush=True)
                 return r
-        if not self.mps_native_rdms or self._driver is None:
+        if not self.mps_native_rdms or self._driver is None or self.dmrg_symm_su2:
+            if self.mps_native_rdms and self.dmrg_symm_su2:
+                # A full determinant array is already present. Direct dense
+                # contraction is correct; an SZ determinant constructor must
+                # not be handed an SU2 driver. The MPS-only root-ID path above
+                # remains native and never enters this compatibility branch.
+                from fci_free_guard import DenseBridgeSentinel
+                DenseBridgeSentinel.mark("dmrg_fcisolver.dense_rdm_from_ci")
             r = fci.direct_spin1.make_rdm12(ci_arr, norb, nelec_t,
                                             link_index=link_index)
             if self.timing_log:
@@ -1403,21 +1483,28 @@ class MPSAsFCISolver(lib.StreamObject):
         # bra and ket are 1-element placeholders, use self._kets directly
         # and skip the FCI<->MPS round trips on both sides.
         cb = np.asarray(ci_bra); ck = np.asarray(ci_ket)
+        if self.skip_kernel_fci_conversion and (cb.size != 1 or ck.size != 1):
+            raise ValueError("MPS-only transition densities require two root indices")
         if (self.skip_kernel_fci_conversion
                 and self._kets is not None
                 and cb.size == 1 and ck.size == 1):
-            i_b = int(round(float(cb.ravel()[0])))
-            i_k = int(round(float(ck.ravel()[0])))
+            i_b = self._root_index(cb)
+            i_k = self._root_index(ck)
             n = len(self._kets)
             if 0 <= i_b < n and 0 <= i_k < n and self._driver is not None:
                 dm1_b = self._driver.get_trans_1pdm(
                     bra=self._kets[i_b], ket=self._kets[i_k], iprint=0,
+                    **self._npdm_options(norb),
                 )
                 dm2_b = self._driver.get_trans_2pdm(
                     bra=self._kets[i_b], ket=self._kets[i_k], iprint=0,
+                    **self._npdm_options(norb),
                 )
                 return _sz_dm1_to_pyscf(dm1_b), _sz_dm2_to_pyscf(dm2_b)
-        if not self.mps_native_rdms or self._driver is None:
+        if not self.mps_native_rdms or self._driver is None or self.dmrg_symm_su2:
+            if self.mps_native_rdms and self.dmrg_symm_su2:
+                from fci_free_guard import DenseBridgeSentinel
+                DenseBridgeSentinel.mark("dmrg_fcisolver.dense_transition_rdm_from_ci")
             return fci.direct_spin1.trans_rdm12(
                 cb, ck, norb, nelec_t, link_index=link_index,
             )
@@ -1451,7 +1538,12 @@ class MPSAsFCISolver(lib.StreamObject):
 
     def contract_2e(self, op, ci, norb, nelec, link_index=None, **kwargs):
         nelec_t = self._unpack_nelec(nelec)
-        if not self.mps_native_rdms or self._driver is None:
+        if self.skip_kernel_fci_conversion and np.asarray(ci).size == 1:
+            raise ValueError("Dense CI contraction cannot consume an MPS root index; use approx_kernel")
+        if not self.mps_native_rdms or self._driver is None or self.dmrg_symm_su2:
+            if self.mps_native_rdms and self.dmrg_symm_su2:
+                from fci_free_guard import DenseBridgeSentinel
+                DenseBridgeSentinel.mark("dmrg_fcisolver.dense_sigma_from_ci")
             solver = getattr(self, "_fci_solver", None)
             if solver is not None:
                 return solver.contract_2e(
@@ -1565,113 +1657,27 @@ class MPSAsFCISolver(lib.StreamObject):
 
 
 # ---------------------------------------------------------------------------
-# General SU2 CSF -> PySCF FCI ndarray (used in `kernel` for CAS != (2,2))
+# Retired occupation-only SU2 CSF conversion
 # ---------------------------------------------------------------------------
 
 def _csfs_su2_to_fci_general(csfs: np.ndarray, coefs: np.ndarray,
                               norb: int, nelec: tuple[int, int]) -> np.ndarray:
-    """Convert SU2-mode CSF coefficients to a PySCF FCI ndarray.
+    """Reject the retired occupation-only CSF mapping.
 
-    Generic decomposition of CSFs (Yamanouchi-Kotani spin-coupled basis
-    with site labels {0=empty, 1=spin-up coupled, 2=spin-down coupled,
-    3=doubly}) into Slater determinants, expressed in the PySCF FCI
-    ndarray layout ``ci[ia, ib]``.
+    Distinct SU2 spin-coupling paths can have the same spatial occupations.
+    Uniformly distributing their amplitudes over determinants loses their
+    Clebsch-Gordan coefficients and relative phases, even for spin-pure
+    states. It must never be used as a dense validation oracle.
 
-    Algorithm
-    ---------
-    For each CSF, iterate over all sequences of ±1 step assignments at the
-    open-shell sites that yield total Sz = 0 (or matching the (na, nb)
-    sector). Each open-shell labeling defines a determinant; the
-    corresponding FCI amplitude follows from the standard CSF -> SD
-    transformation. To keep the implementation terse and to leverage the
-    well-tested machinery already in pyscf, we reuse
-    ``pyscf.fci.spin_op.contract_ss`` by constructing the FCI projection
-    of each CSF via S^2 eigenvector restriction.
-
-    Concretely: for each CSF whose coefficient is c, we generate all SDs
-    with the same orbital occupations (singly-occupied sites get α or β,
-    closed sites give 3=double-occupation, closed empty stays 0) and
-    distribute the CSF amplitude evenly across the ``C(n_open, n_open/2)``
-    SDs that yield Sz = (na - nb)/2. This is *not* the exact CSF->SD
-    transform — it is an approximate spin-projected mapping. For
-    eigenstates of S^2 the resulting FCI ndarray is correct *up to the
-    Sz=(na-nb)/2 sector projection*, which is what PySCF expects.
-
-    For arbitrary CAS the principal use of this function is to extract
-    FCI ndarrays from SU2 DMRG eigenstates. For this use case the SU2
-    eigenstate is an exact spin eigenstate, so the spin-projected mapping
-    yields the correct FCI ndarray.
-
-    Notes
-    -----
-    The generic SZ-mode round-trip in ``site_replacement_density``
-    (``mps_to_fci_generic``) is preferred when an SZ-mode MPS is
-    available; this helper is for the case where we only have SU2 CSFs.
-    For CAS(2,2) singlet the dedicated ``_csf_to_fci22_singlet`` is used
-    in the caller for backward bit-exact compatibility.
+    Small-space validation with an original MPS must instead use
+    ``mps_dense_bridge.su2_roots_to_fci``, which calls block2's exact
+    SU2-to-Sz transformation and applies the determinant ordering signs.
+    That routine returns normalized roots; response amplitudes require
+    preserving their original norms separately. The dedicated two-orbital
+    singlet converter remains available through its existing caller.
     """
-    from pyscf.fci import cistring
-    na, nb = int(nelec[0]), int(nelec[1])
-    sz2 = na - nb  # 2 Sz
-    strs_a = list(cistring.make_strings(range(norb), na))
-    strs_b = list(cistring.make_strings(range(norb), nb))
-    a_idx = {int(s): i for i, s in enumerate(strs_a)}
-    b_idx = {int(s): i for i, s in enumerate(strs_b)}
-    ci = np.zeros((len(strs_a), len(strs_b)), dtype=np.float64)
-
-    from itertools import combinations
-
-    for csf, c in zip(csfs, coefs):
-        c = float(c)
-        if abs(c) < 1e-14:
-            continue
-        # Site occupations.
-        sites = np.asarray(csf, dtype=int)
-        closed = (sites == 3)
-        empty = (sites == 0)
-        up_sites = np.where(sites == 1)[0]
-        dn_sites = np.where(sites == 2)[0]
-        # In SU2 mode 1=spin-up coupled, 2=spin-down coupled. The total
-        # spin coupling pattern matters in general, but for the present
-        # purpose we treat (1,2) labels as singly-occupied sites and
-        # uniformly distribute the CSF amplitude across all SD assignments
-        # consistent with Sz=(na-nb)/2.
-        single_sites = list(up_sites) + list(dn_sites)
-        n_single = len(single_sites)
-        # Determine alpha/beta counts on single-occupied sites.
-        n_closed = int(closed.sum())
-        n_alpha_single = na - n_closed
-        n_beta_single = nb - n_closed
-        if n_alpha_single < 0 or n_beta_single < 0:
-            continue
-        if n_alpha_single + n_beta_single != n_single:
-            continue
-        # Enumerate all ways to choose which single sites are alpha.
-        n_combos = 0
-        # Pre-compute base alpha / beta strings from closed shells.
-        sa_base = 0
-        sb_base = 0
-        for i, occ in enumerate(sites):
-            if occ == 3:
-                sa_base |= (1 << i)
-                sb_base |= (1 << i)
-        # Distribute uniformly: amp_per_det = c / sqrt(n_combos)
-        alpha_choices = list(combinations(range(n_single), n_alpha_single))
-        n_combos = len(alpha_choices)
-        if n_combos == 0:
-            continue
-        amp = c / np.sqrt(n_combos)
-        for picks in alpha_choices:
-            sa = sa_base
-            sb = sb_base
-            picks_set = set(picks)
-            for j, site in enumerate(single_sites):
-                if j in picks_set:
-                    sa |= (1 << site)
-                else:
-                    sb |= (1 << site)
-            ia = a_idx.get(sa)
-            ib = b_idx.get(sb)
-            if ia is not None and ib is not None:
-                ci[ia, ib] += amp
-    return ci
+    raise NotImplementedError(
+        "The occupation-only SU2 CSF mapping is not spin-faithful. "
+        "Use mps_dense_bridge.su2_roots_to_fci with the original MPS "
+        "for guarded small-space validation."
+    )

@@ -1,0 +1,63 @@
+{
+ "protocol": "independent_pi_displacement_v1",
+ "direction": "central_cc",
+ "h_Bohr": 0.002,
+ "sign": 1,
+ "tightened": false,
+ "complete": true,
+ "pass": true,
+ "e_states": [
+  -609.0115729507025,
+  -608.8361868626616,
+  -608.8156652041048
+ ],
+ "raw_e_states": [
+  -609.0115729507025,
+  -608.8361868626616,
+  -608.8156652041048
+ ],
+ "raw_state_overlaps": [
+  [
+   0.9999988714155843,
+   0.0007917374596256143,
+   3.138796258322918e-08
+  ],
+  [
+   0.0007930286059007682,
+   -0.999996047757672,
+   -1.5233540540116053e-07
+  ],
+  [
+   1.0033851145785366e-09,
+   -4.128262273694894e-09,
+   0.9999916293391908
+  ]
+ ],
+ "state_permutation": [
+  0,
+  1,
+  2
+ ],
+ "minimum_matched_state_overlap": 0.9999916293391908,
+ "active_sigma_min": 0.9999993772586486,
+ "state_subspace_sigma_min": 0.999991628086524,
+ "checks": {
+  "stationary": true,
+  "build_health": true,
+  "finite_energies": true,
+  "active_subspace": true,
+  "state_subspace": true,
+  "matched_states": true,
+  "matched_shift_policy": true,
+  "ground_root_order": true,
+  "ground_root_gap": true,
+  "no_dense_bridge": true
+ },
+ "wall_s": 563.3011375830974,
+ "davidson_threshold_override": null,
+ "build": {
+  "orbital_gradient_norm": 4.181451111140119e-08,
+  "dmrg_davidson_tol": 1e-12,
+  "converged": true
+ }
+}

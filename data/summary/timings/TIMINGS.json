@@ -1,0 +1,860 @@
+[
+ {
+  "kind": "prod",
+  "system": "C16H18",
+  "quantity": "grad_s0",
+  "M": 256,
+  "Mz": 512,
+  "dir": "data/runs/prod_20261211/C16_S0_Mz512",
+  "job": "1615832",
+  "threads": 16,
+  "stop_iteration": 3,
+  "stop_rho": 9.12212357343495e-06,
+  "stop_rule": "rho",
+  "wall_to_stop_min": 23.03721114586418,
+  "setup_rhs_min": 4.965735367468247,
+  "peak_rss_gib": 2.845195770263672,
+  "job_total_wall_min": 23.19690097104758,
+  "job_stop_reason": "converged",
+  "final_rho": 9.12212357343495e-06,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0004605566513738375,
+    "t_min": 11.078062321742376,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 1.5108827147023355e-05,
+    "t_min": 16.926458381271612,
+    "change": 7.530808811316916e-07
+   },
+   {
+    "iteration": 3,
+    "rho": 9.12212357343495e-06,
+    "t_min": 23.03721114586418,
+    "change": 9.404177607301445e-08
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C16H18",
+  "quantity": "grad_s0",
+  "M": 256,
+  "Mz": 1024,
+  "dir": "data/runs/C16_Mz/Mz1024",
+  "job": "1289160",
+  "threads": 16,
+  "stop_iteration": 2,
+  "stop_rho": 9.500664637008031e-06,
+  "stop_rule": "rho",
+  "wall_to_stop_min": 45.47299615568093,
+  "setup_rhs_min": 8.66276343835052,
+  "peak_rss_gib": 9.368904113769531,
+  "job_total_wall_min": 45.48004337168143,
+  "job_stop_reason": "converged",
+  "final_rho": 9.500664637008031e-06,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.00046026314132978954,
+    "t_min": 29.41652692776406,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 9.500664637008031e-06,
+    "t_min": 45.47299615568093,
+    "change": 7.526852584720592e-07
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C16H18",
+  "quantity": "grad_s1",
+  "M": 256,
+  "Mz": 512,
+  "dir": "data/runs/prod_20261211/C16_S1_Mz512",
+  "job": "1645581",
+  "threads": 16,
+  "stop_iteration": 2,
+  "stop_rho": 0.00036989225348506245,
+  "stop_rule": "derivative change",
+  "wall_to_stop_min": 15.798082215090593,
+  "setup_rhs_min": 4.799157081358135,
+  "peak_rss_gib": 3.0281944274902344,
+  "job_total_wall_min": 55.931048153790954,
+  "job_stop_reason": "max_iter",
+  "final_rho": 0.0002639891880751012,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0008647380829810117,
+    "t_min": 10.744559630891308,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 0.00036989225348506245,
+    "t_min": 15.798082215090593,
+    "change": 6.135308765944231e-07
+   },
+   {
+    "iteration": 3,
+    "rho": 0.0002913210679631293,
+    "t_min": 21.326772745496903,
+    "change": 3.837991408017771e-08
+   },
+   {
+    "iteration": 4,
+    "rho": 0.00027151751640109255,
+    "t_min": 27.30036487611942,
+    "change": 1.659437062762059e-08
+   },
+   {
+    "iteration": 5,
+    "rho": 0.00026554764289830635,
+    "t_min": 34.22880323256056,
+    "change": 9.378097021173204e-09
+   },
+   {
+    "iteration": 6,
+    "rho": 0.0002640768049356429,
+    "t_min": 42.07795872168305,
+    "change": 4.478369647342717e-09
+   },
+   {
+    "iteration": 7,
+    "rho": 0.0002639891880751012,
+    "t_min": 49.730984995188194,
+    "change": 1.5320938961949082e-10
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C16H18",
+  "quantity": "grad_s1",
+  "M": 256,
+  "Mz": 1024,
+  "dir": "data/runs/prod_20261211/C16_S1_Mz1024",
+  "job": "1615820",
+  "threads": 16,
+  "stop_iteration": 2,
+  "stop_rho": 0.00010091769619992721,
+  "stop_rule": "derivative change",
+  "wall_to_stop_min": 43.443041745650895,
+  "setup_rhs_min": 11.088038083200809,
+  "peak_rss_gib": 9.417709350585938,
+  "job_total_wall_min": 190.16580953960073,
+  "job_stop_reason": "max_iter",
+  "final_rho": 3.811142992770723e-05,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0007070306124616982,
+    "t_min": 25.232290052234507,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 0.00010091769619992721,
+    "t_min": 43.443041745650895,
+    "change": 6.390559681504482e-07
+   },
+   {
+    "iteration": 3,
+    "rho": 6.580514590686694e-05,
+    "t_min": 61.07503031908224,
+    "change": 5.636414207588203e-08
+   },
+   {
+    "iteration": 4,
+    "rho": 5.540413644136373e-05,
+    "t_min": 78.95466082388302,
+    "change": 1.0064001354503915e-08
+   },
+   {
+    "iteration": 5,
+    "rho": 5.2038656692643e-05,
+    "t_min": 96.97239743966686,
+    "change": 3.5504276740816465e-09
+   },
+   {
+    "iteration": 6,
+    "rho": 5.084409804330655e-05,
+    "t_min": 115.46134839913186,
+    "change": 1.9996979905290146e-09
+   },
+   {
+    "iteration": 7,
+    "rho": 5.0543673020506994e-05,
+    "t_min": 134.80748023455186,
+    "change": 4.5746680055192e-10
+   },
+   {
+    "iteration": 9,
+    "rho": 4.0242027337444725e-05,
+    "t_min": 172.58580442159825,
+    "change": 4.097484046505784e-09
+   },
+   {
+    "iteration": 10,
+    "rho": 3.811142992770723e-05,
+    "t_min": 190.13611256763494,
+    "change": 2.3271089361065478e-09
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C16H18",
+  "quantity": "nac_01",
+  "M": 256,
+  "Mz": 512,
+  "dir": "data/runs/prod_20261211/C16_NAC_Mz512",
+  "job": "1645613",
+  "threads": 16,
+  "stop_iteration": 3,
+  "stop_rho": 0.00017176862723984802,
+  "stop_rule": "derivative change",
+  "wall_to_stop_min": 25.1768264427005,
+  "setup_rhs_min": 5.603211957511181,
+  "peak_rss_gib": 3.065185546875,
+  "job_total_wall_min": 60.47135742182533,
+  "job_stop_reason": "max_iter",
+  "final_rho": 0.00015411704470570968,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0009062673466361901,
+    "t_min": 12.507019397507731,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 0.00022550986488028635,
+    "t_min": 18.865135357885933,
+    "change": 2.9669399616728126e-06
+   },
+   {
+    "iteration": 3,
+    "rho": 0.00017176862723984802,
+    "t_min": 25.1768264427005,
+    "change": 4.114198609572739e-07
+   },
+   {
+    "iteration": 4,
+    "rho": 0.0001597886915459524,
+    "t_min": 32.46130246498311,
+    "change": 7.046965760926227e-08
+   },
+   {
+    "iteration": 5,
+    "rho": 0.00015535297413313842,
+    "t_min": 39.206225586589426,
+    "change": 2.5756496824236308e-08
+   },
+   {
+    "iteration": 6,
+    "rho": 0.0001542257496482946,
+    "t_min": 46.198929197791344,
+    "change": 1.3329817916130082e-08
+   },
+   {
+    "iteration": 8,
+    "rho": 0.00015411704470570968,
+    "t_min": 60.44702746026839,
+    "change": 6.344052116968868e-09
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C16H18",
+  "quantity": "nac_01",
+  "M": 256,
+  "Mz": 1024,
+  "dir": "data/runs/prod_20261211/C16_NAC_Mz1024",
+  "job": "1615804",
+  "threads": 16,
+  "stop_iteration": 3,
+  "stop_rho": 3.983231269933466e-05,
+  "stop_rule": "derivative change",
+  "wall_to_stop_min": 58.92827921177571,
+  "setup_rhs_min": 13.455934411815058,
+  "peak_rss_gib": 10.164058685302734,
+  "job_total_wall_min": 181.08788613599415,
+  "job_stop_reason": "max_iter",
+  "final_rho": 2.2847762254452998e-05,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0008545473861043865,
+    "t_min": 26.44762710245947,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 6.178259689916833e-05,
+    "t_min": 42.86601913180202,
+    "change": 3.0131687381272643e-06
+   },
+   {
+    "iteration": 3,
+    "rho": 3.983231269933466e-05,
+    "t_min": 58.92827921177571,
+    "change": 4.070621552054732e-07
+   },
+   {
+    "iteration": 4,
+    "rho": 3.338933857181023e-05,
+    "t_min": 75.81403661898027,
+    "change": 6.887137260491727e-08
+   },
+   {
+    "iteration": 5,
+    "rho": 3.1346921728313996e-05,
+    "t_min": 93.06999833586936,
+    "change": 3.947020005279356e-08
+   },
+   {
+    "iteration": 6,
+    "rho": 3.063326931047814e-05,
+    "t_min": 110.29844678379595,
+    "change": 1.2874891264225141e-08
+   },
+   {
+    "iteration": 7,
+    "rho": 3.0472126105567095e-05,
+    "t_min": 128.15561322799573,
+    "change": 3.772503809340577e-09
+   },
+   {
+    "iteration": 9,
+    "rho": 2.4122486620849492e-05,
+    "t_min": 163.1126436469145,
+    "change": 3.041484636367997e-08
+   },
+   {
+    "iteration": 10,
+    "rho": 2.2847762254452998e-05,
+    "t_min": 181.0581355691577,
+    "change": 6.469381419460518e-09
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C20H22",
+  "quantity": "grad_s0",
+  "M": 256,
+  "Mz": 1024,
+  "dir": "data/runs/prod_20261211/C20_S0_Mz1024",
+  "job": "1615763",
+  "threads": 16,
+  "stop_iteration": 2,
+  "stop_rho": 9.349861708237614e-06,
+  "stop_rule": "rho",
+  "wall_to_stop_min": 77.38147117750098,
+  "setup_rhs_min": 16.095308686016747,
+  "peak_rss_gib": 15.236080169677734,
+  "job_total_wall_min": 77.43335912204347,
+  "job_stop_reason": "converged",
+  "final_rho": 9.349861708237614e-06,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0004156263270566386,
+    "t_min": 42.10583610947554,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 9.349861708237614e-06,
+    "t_min": 77.38147117750098,
+    "change": 9.71991795335747e-07
+   }
+  ],
+  "cpu": "Intel Ice Lake (64 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C20H22",
+  "quantity": "grad_s1",
+  "M": 256,
+  "Mz": 512,
+  "dir": "data/runs/prod_20261211/C20_S1_Mz512",
+  "job": "1647572",
+  "threads": 16,
+  "stop_iteration": null,
+  "stop_rho": null,
+  "stop_rule": null,
+  "wall_to_stop_min": null,
+  "setup_rhs_min": 9.22873039500167,
+  "peak_rss_gib": 4.699916839599609,
+  "job_total_wall_min": 105.6114463514338,
+  "job_stop_reason": "max_iter",
+  "final_rho": 0.001007451179620554,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0016667275417994183,
+    "t_min": 22.101568932427714,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 0.001145299528886453,
+    "t_min": 33.75641720478112,
+    "change": 6.309508598090208e-07
+   },
+   {
+    "iteration": 3,
+    "rho": 0.0010486868252124585,
+    "t_min": 44.80747731082762,
+    "change": 8.632575411449128e-08
+   },
+   {
+    "iteration": 4,
+    "rho": 0.0010208360316050834,
+    "t_min": 56.37563791861758,
+    "change": 3.75083228365547e-08
+   },
+   {
+    "iteration": 5,
+    "rho": 0.0010098067780502072,
+    "t_min": 68.5982238133438,
+    "change": 2.1093733315602492e-08
+   },
+   {
+    "iteration": 6,
+    "rho": 0.001007451179620554,
+    "t_min": 81.86869465106477,
+    "change": 5.960190410658761e-09
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C20H22",
+  "quantity": "grad_s1",
+  "M": 256,
+  "Mz": 1024,
+  "dir": "data/runs/prod_20261211/C20_S1_Mz1024",
+  "job": "1615773",
+  "threads": 16,
+  "stop_iteration": 2,
+  "stop_rho": 0.00038892563087489625,
+  "stop_rule": "derivative change",
+  "wall_to_stop_min": 84.93844820455027,
+  "setup_rhs_min": 17.858539067286376,
+  "peak_rss_gib": 15.506111145019531,
+  "job_total_wall_min": 184.79898740661642,
+  "job_stop_reason": "signal_10",
+  "final_rho": 0.0002618749403102872,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0009348826404217478,
+    "t_min": 48.57458760760104,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 0.00038892563087489625,
+    "t_min": 84.93844820455027,
+    "change": 7.427760808365047e-07
+   },
+   {
+    "iteration": 3,
+    "rho": 0.00029597417251034483,
+    "t_min": 119.60953141013161,
+    "change": 1.0093692845436486e-07
+   },
+   {
+    "iteration": 4,
+    "rho": 0.000271802160789656,
+    "t_min": 153.2740739267009,
+    "change": 3.018921787556472e-08
+   },
+   {
+    "iteration": 5,
+    "rho": 0.0002618749403102872,
+    "t_min": 184.78196079217207,
+    "change": 7.95179100343546e-09
+   }
+  ],
+  "cpu": "Intel Ice Lake (64 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C20H22",
+  "quantity": "nac_01",
+  "M": 256,
+  "Mz": 512,
+  "dir": "data/runs/prod_20261211/C20_NAC_Mz512",
+  "job": "1647576",
+  "threads": 16,
+  "stop_iteration": 3,
+  "stop_rho": 0.0006512186776880092,
+  "stop_rule": "derivative change",
+  "wall_to_stop_min": 52.959921366441996,
+  "setup_rhs_min": 9.967624613860002,
+  "peak_rss_gib": 4.750530242919922,
+  "job_total_wall_min": 107.20972626244959,
+  "job_stop_reason": "max_iter",
+  "final_rho": 0.0006257974423480969,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0011729283250301041,
+    "t_min": 24.822874856103834,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 0.0007316930925257724,
+    "t_min": 40.24794779488196,
+    "change": 2.86194788590155e-06
+   },
+   {
+    "iteration": 3,
+    "rho": 0.0006512186776880092,
+    "t_min": 52.959921366441996,
+    "change": 4.798659566929153e-07
+   },
+   {
+    "iteration": 4,
+    "rho": 0.0006335079823477506,
+    "t_min": 63.92323966274659,
+    "change": 9.939941458814161e-08
+   },
+   {
+    "iteration": 5,
+    "rho": 0.0006269504172392759,
+    "t_min": 75.28321418926741,
+    "change": 3.441398821468766e-08
+   },
+   {
+    "iteration": 6,
+    "rho": 0.0006258276022168108,
+    "t_min": 86.72947158007882,
+    "change": 1.6117949142024912e-08
+   },
+   {
+    "iteration": 7,
+    "rho": 0.0006257974423480969,
+    "t_min": 98.51292952513322,
+    "change": 1.4669027104119436e-09
+   }
+  ],
+  "cpu": "Intel Ice Lake (64 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C20H22",
+  "quantity": "nac_01",
+  "M": 256,
+  "Mz": 1024,
+  "dir": "data/runs/prod_20261211/C20_NAC_Mz1024",
+  "job": "1615783",
+  "threads": 16,
+  "stop_iteration": 3,
+  "stop_rho": 0.0001848773616802115,
+  "stop_rule": "derivative change",
+  "wall_to_stop_min": 124.86960694763499,
+  "setup_rhs_min": 16.908563034096733,
+  "peak_rss_gib": 15.326053619384766,
+  "job_total_wall_min": 265.818043580822,
+  "job_stop_reason": "solver_error",
+  "final_rho": 0.00015938169450669258,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0007702913407183864,
+    "t_min": 49.79353550630621,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 0.00024926586864871766,
+    "t_min": 88.39415031489916,
+    "change": 3.127416686121709e-06
+   },
+   {
+    "iteration": 3,
+    "rho": 0.0001848773616802115,
+    "t_min": 124.86960694763499,
+    "change": 5.216438768163023e-07
+   },
+   {
+    "iteration": 4,
+    "rho": 0.00016870515905322386,
+    "t_min": 162.66532732492,
+    "change": 9.743355450231306e-08
+   },
+   {
+    "iteration": 5,
+    "rho": 0.00016209428759512813,
+    "t_min": 199.43855678996383,
+    "change": 2.929553993835654e-08
+   },
+   {
+    "iteration": 6,
+    "rho": 0.00015938169450669258,
+    "t_min": 239.5034238776037,
+    "change": 2.260406961607231e-08
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "fci",
+  "system": "C12H14",
+  "quantity": "CASSCF + grad_s0 + nac_01 + grad_s1 (FCI-based)",
+  "threads": 16,
+  "parts_min": {
+   "casscf": 1.2985947948831986,
+   "grad_s0": 3.451147780450022,
+   "nac_01": 3.2159825925167147,
+   "grad_s1": 2.9140533714834116
+  },
+  "total_min": 10.879778539333348,
+  "peak_rss_gib": 0.7917098999023438,
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C12H14",
+  "quantity": "grad_s0",
+  "M": 256,
+  "Mz": 1024,
+  "dir": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s0",
+  "job": "1628237",
+  "threads": 16,
+  "stop_iteration": 3,
+  "stop_rho": 4.6195477393094726e-07,
+  "stop_rule": "rho",
+  "wall_to_stop_min": 14.80528964506666,
+  "setup_rhs_min": 2.111345865383434,
+  "peak_rss_gib": 2.6277847290039062,
+  "job_total_wall_min": 14.903238561450173,
+  "job_stop_reason": "converged",
+  "final_rho": 4.6195477393094726e-07,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0005992981354153496,
+    "t_min": 5.859192211733413,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 1.281423295489304e-05,
+    "t_min": 10.3016545156502,
+    "change": 8.610535682466308e-07
+   },
+   {
+    "iteration": 3,
+    "rho": 4.6195477393094726e-07,
+    "t_min": 14.80528964506666,
+    "change": 5.490805687902167e-08
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C12H14",
+  "quantity": "grad_s1",
+  "M": 256,
+  "Mz": 1024,
+  "dir": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s1",
+  "job": "1628237",
+  "threads": 16,
+  "stop_iteration": 3,
+  "stop_rho": 5.788671999629182e-07,
+  "stop_rule": "rho",
+  "wall_to_stop_min": 14.780195071266643,
+  "setup_rhs_min": 2.0116096925832,
+  "peak_rss_gib": 2.633514404296875,
+  "job_total_wall_min": 14.85788065743327,
+  "job_stop_reason": "converged",
+  "final_rho": 5.788671999629182e-07,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0007605652682650609,
+    "t_min": 5.934278436816627,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 1.6187822668331064e-05,
+    "t_min": 10.372268340066512,
+    "change": 9.058375940347585e-07
+   },
+   {
+    "iteration": 3,
+    "rho": 5.788671999629182e-07,
+    "t_min": 14.780195071266643,
+    "change": 3.9332988421847404e-08
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "prod",
+  "system": "C12H14",
+  "quantity": "nac_01",
+  "M": 256,
+  "Mz": 1024,
+  "dir": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_nac",
+  "job": "1628237",
+  "threads": 16,
+  "stop_iteration": 3,
+  "stop_rho": 7.515037809722914e-07,
+  "stop_rule": "rho",
+  "wall_to_stop_min": 16.23817935813325,
+  "setup_rhs_min": 2.9635017161667445,
+  "peak_rss_gib": 2.6043014526367188,
+  "job_total_wall_min": 16.3354992942334,
+  "job_stop_reason": "converged",
+  "final_rho": 7.515037809722914e-07,
+  "iterates": [
+   {
+    "iteration": 1,
+    "rho": 0.0011781060204250765,
+    "t_min": 7.02409587509998,
+    "change": null
+   },
+   {
+    "iteration": 2,
+    "rho": 2.372668863723981e-05,
+    "t_min": 11.614653723716765,
+    "change": 4.3939654470921685e-06
+   },
+   {
+    "iteration": 3,
+    "rho": 7.515037809722914e-07,
+    "t_min": 16.23817935813325,
+    "change": 2.734985691810188e-07
+   }
+  ],
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "ref",
+  "system": "C12H14",
+  "quantity": "SA-DMRG-CASSCF reference, M=256 (build from default guess)",
+  "wall_min": 4.1076554320832654,
+  "threads": 16,
+  "peak_rss_gib": 1.4119796752929688,
+  "job": "1628237",
+  "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "dir": "inputs/C12",
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "ref",
+  "system": "C16H18",
+  "quantity": "SA-DMRG-CASSCF reference, M=256 (build from default guess)",
+  "wall_min": 6.71010229268577,
+  "threads": 16,
+  "peak_rss_gib": 3.3493003845214844,
+  "job": "45726838",
+  "engine_commit": "78c58754bc6de0882a401d6197ad4b1637ab37b6",
+  "dir": "inputs/C16",
+  "cpu": null
+ },
+ {
+  "kind": "ref",
+  "system": "C20H22",
+  "quantity": "SA-DMRG-CASSCF reference, M=256",
+  "wall_min": 35.12673031991969,
+  "threads": 8,
+  "peak_rss_gib": 2.3521575927734375,
+  "job": "45817985",
+  "dir": "inputs/C20",
+  "cpu": null
+ },
+ {
+  "kind": "traj",
+  "system": "C16H18",
+  "quantity": "S1 trajectory step (C16_traj_s1, dt 0.5 fs, M_z 512)",
+  "n_steps": 40,
+  "threads": 32,
+  "threads_note": "reference on all cores; S1 gradient and NAC responses in parallel with half each",
+  "median_ref_min": 7.911785841764261,
+  "median_grad_min": 20.161182602324214,
+  "median_nac_min": 24.97222356274724,
+  "median_step_min": 33.47536387794341,
+  "max_step_min": 46.270222985371944,
+  "total_h": 22.907319682110618,
+  "peak_rss_gib": 3.248199462890625,
+  "mean_iter_grad": 2.0,
+  "mean_iter_nac": 2.375,
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "traj",
+  "system": "C16H18",
+  "quantity": "S1 trajectory step (C16_traj_half, dt 0.25 fs, M_z 512)",
+  "n_steps": 20,
+  "threads": 32,
+  "threads_note": "reference on all cores; S1 gradient and NAC responses in parallel with half each",
+  "median_ref_min": 8.20091522433019,
+  "median_grad_min": 20.49189888111626,
+  "median_nac_min": 22.73915626547144,
+  "median_step_min": 29.66575139898341,
+  "max_step_min": 34.39659824158686,
+  "total_h": 9.993669946215427,
+  "peak_rss_gib": 3.7695846557617188,
+  "mean_iter_grad": 2.0,
+  "mean_iter_nac": 3.0,
+  "cpu": "Intel Cascade Lake (48 cores/node)"
+ },
+ {
+  "kind": "traj",
+  "system": "C20H22",
+  "quantity": "S1 trajectory step (C20_traj_s1_mz1024, dt 0.5 fs, M_z 1024)",
+  "n_steps": 40,
+  "threads": 32,
+  "threads_note": "reference on all cores; S1 gradient and NAC responses in parallel with half each",
+  "median_ref_min": 17.74328299982735,
+  "median_grad_min": 124.36977532979411,
+  "median_nac_min": 133.21980639612303,
+  "median_step_min": 152.40106539458503,
+  "max_step_min": 193.68794515569073,
+  "total_h": 102.1251790030631,
+  "peak_rss_gib": 16.693939208984375,
+  "mean_iter_grad": 1.975,
+  "mean_iter_nac": 2.25,
+  "cpu": "Intel Cascade Lake (48 cores/node);Intel Ice Lake (64 cores/node)"
+ },
+ {
+  "kind": "opt",
+  "system": "C16H18",
+  "quantity": "S0/S1 minimisation step (reference + gradient)",
+  "points_by_phase": {
+   "S0MIN": 16,
+   "S1MIN": 19
+  },
+  "threads": 32,
+  "median_ref_min": 9.702026575431228,
+  "median_grad_min": 15.921143463921423,
+  "median_step_min": 27.064335893133343,
+  "cpu": "Intel Cascade Lake (48 cores/node);Intel Sapphire Rapids (112 cores/node)"
+ }
+]

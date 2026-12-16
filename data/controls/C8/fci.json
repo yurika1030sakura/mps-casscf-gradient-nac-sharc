@@ -1,0 +1,53 @@
+{
+ "complete": true,
+ "exact_reference_converged": true,
+ "source": "Independent FCI optimization from the original HF/localized guess; not from MPS-optimized orbitals",
+ "ncas": 8,
+ "nelecas": [
+  4,
+  4
+ ],
+ "nroots": 3,
+ "reference": "archived/pi8_corrected_v1",
+ "attempts": [
+  {
+   "method": "casscf",
+   "converged": true,
+   "orbital_gradient_norm": 6.313759417414596e-10,
+   "e_states": [
+    -305.07022064847547,
+    -304.857157040388,
+    -304.81593063047234
+   ]
+  }
+ ],
+ "solver": "direct_spin0",
+ "wall_s": 60.12517033307813,
+ "driver_sha256": "e9208d72ad1bfbdac8da5fd8f141825bb4e2e74d6334da83434f1efdfc281010",
+ "ci_eigen_residuals_Eh": [
+  3.528482559780294e-11,
+  4.512047273800563e-11,
+  2.464784129976109e-11
+ ],
+ "state_spin_squared": [
+  7.267617747620138e-26,
+  1.5664963197607286e-24,
+  3.501406459477774e-25
+ ],
+ "gradient_response_converged": true,
+ "nac_response_converged": true,
+ "state_assignment": [
+  0,
+  1,
+  2
+ ],
+ "state_energy_differences_Eh": [
+  -4.1950443119276315e-11,
+  3.893774191965349e-11,
+  3.126388037344441e-12
+ ],
+ "gradient_max_difference_Eh_Bohr": 2.605849601725052e-08,
+ "gradient_l2_difference_Eh_Bohr": 6.065708023575931e-08,
+ "nac_phase_aware_l2_difference_Bohr_inv": null,
+ "orbital_gradient_norm": 6.313759417414596e-10
+}

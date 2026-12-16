@@ -1,0 +1,130 @@
+{
+ "directions": {
+  "bla": {
+   "estimates": [
+    {
+     "h_Bohr": 0.002,
+     "tight": false,
+     "FD_per_Bohr": 0.7162990905269994,
+     "reverse_FD_per_Bohr": -0.716302171908062,
+     "antisymmetry_defect_per_Bohr": -3.081381062641775e-06,
+     "analytic_minus_FD_per_Bohr": -7.228639910761281e-06
+    },
+    {
+     "h_Bohr": 0.001,
+     "tight": false,
+     "FD_per_Bohr": 0.716294048287993,
+     "reverse_FD_per_Bohr": -0.7162944756100705,
+     "antisymmetry_defect_per_Bohr": -4.2732207750084683e-07,
+     "analytic_minus_FD_per_Bohr": -2.1864009044358923e-06
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": false,
+     "FD_per_Bohr": 0.716292372991722,
+     "reverse_FD_per_Bohr": -0.7162925708135963,
+     "antisymmetry_defect_per_Bohr": -1.978218743259319e-07,
+     "analytic_minus_FD_per_Bohr": -5.111046333938774e-07
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": true,
+     "FD_per_Bohr": 0.7162923344292632,
+     "reverse_FD_per_Bohr": -0.7162925431963285,
+     "antisymmetry_defect_per_Bohr": -2.0876706530170708e-07,
+     "analytic_minus_FD_per_Bohr": -4.725421746121228e-07
+    }
+   ],
+   "fine_Richardson_per_Bohr": 0.7162918145596316,
+   "Richardson_change_per_Bohr": -5.529820259475571e-07,
+   "tight_minus_standard_per_Bohr": -3.856245878175457e-08,
+   "raw_analytic_projection_per_Bohr": 0.7162918618870886,
+   "phase_aligned_projection_per_Bohr": 0.7162918618870886,
+   "analytic_minus_fine_Richardson_per_Bohr": 4.732745695346097e-08
+  },
+  "central_cc": {
+   "estimates": [
+    {
+     "h_Bohr": 0.002,
+     "tight": false,
+     "FD_per_Bohr": -0.39786443529494847,
+     "reverse_FD_per_Bohr": 0.3978676223699222,
+     "antisymmetry_defect_per_Bohr": 3.187074973709514e-06,
+     "analytic_minus_FD_per_Bohr": -2.715717210555191e-07
+    },
+    {
+     "h_Bohr": 0.001,
+     "tight": false,
+     "FD_per_Bohr": -0.39786493462527467,
+     "reverse_FD_per_Bohr": 0.397865455896625,
+     "antisymmetry_defect_per_Bohr": 5.212713503066624e-07,
+     "analytic_minus_FD_per_Bohr": 2.277586051424585e-07
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": false,
+     "FD_per_Bohr": -0.3978649298069228,
+     "reverse_FD_per_Bohr": 0.39786501491658777,
+     "antisymmetry_defect_per_Bohr": 8.510966498231909e-08,
+     "analytic_minus_FD_per_Bohr": 2.2294025325830802e-07
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": true,
+     "FD_per_Bohr": -0.3978647046153274,
+     "reverse_FD_per_Bohr": 0.39786490930963925,
+     "antisymmetry_defect_per_Bohr": 2.046943118338973e-07,
+     "analytic_minus_FD_per_Bohr": -2.251342112735699e-09
+    }
+   ],
+   "fine_Richardson_per_Bohr": -0.3978649282008055,
+   "Richardson_change_per_Bohr": 1.728679112448598e-07,
+   "tight_minus_standard_per_Bohr": 2.2519159537104372e-07,
+   "raw_analytic_projection_per_Bohr": -0.3978647068666695,
+   "phase_aligned_projection_per_Bohr": -0.3978647068666695,
+   "analytic_minus_fine_Richardson_per_Bohr": 2.213341359635912e-07
+  },
+  "single_cc": {
+   "estimates": [
+    {
+     "h_Bohr": 0.002,
+     "tight": false,
+     "FD_per_Bohr": 0.37075321214053314,
+     "reverse_FD_per_Bohr": -0.3707609237652608,
+     "antisymmetry_defect_per_Bohr": -7.711624727679833e-06,
+     "analytic_minus_FD_per_Bohr": 7.136115191708203e-06
+    },
+    {
+     "h_Bohr": 0.001,
+     "tight": false,
+     "FD_per_Bohr": 0.37075949476750997,
+     "reverse_FD_per_Bohr": -0.37076051215469485,
+     "antisymmetry_defect_per_Bohr": -1.0173871848873084e-06,
+     "analytic_minus_FD_per_Bohr": 8.534882148802936e-07
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": false,
+     "FD_per_Bohr": 0.37076075700880146,
+     "reverse_FD_per_Bohr": -0.3707605394035491,
+     "antisymmetry_defect_per_Bohr": 2.1760525237279893e-07,
+     "analytic_minus_FD_per_Bohr": -4.0875307660837024e-07
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": true,
+     "FD_per_Bohr": 0.3707599816436084,
+     "reverse_FD_per_Bohr": -0.3707604125327696,
+     "antisymmetry_defect_per_Bohr": -4.308891611848331e-07,
+     "analytic_minus_FD_per_Bohr": 3.666121164425107e-07
+    }
+   ],
+   "fine_Richardson_per_Bohr": 0.3707611777558986,
+   "Richardson_change_per_Bohr": -4.1122060364292185e-07,
+   "tight_minus_standard_per_Bohr": -7.753651930508809e-07,
+   "raw_analytic_projection_per_Bohr": 0.37076034825572485,
+   "phase_aligned_projection_per_Bohr": 0.37076034825572485,
+   "analytic_minus_fine_Richardson_per_Bohr": -8.295001737712582e-07
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "engine": {
+  "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0"
+ },
+ "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "arguments": {
+  "ncarbon": 12,
+  "layout": "localized",
+  "state_m": 64,
+  "nroots": 3,
+  "seed": 20260909,
+  "threads": 8,
+  "stack_mb": 6000,
+  "orbital_tol": 1e-07,
+  "sweep_tol": 1e-10,
+  "davidson_tol": null,
+  "basis": "sto-3g",
+  "out": "data/runs/p1p2_20261211/P1a_C12/M64/ref"
+ },
+ "pass": true,
+ "complete": true,
+ "reference_qualified": true,
+ "system": {
+  "basis": "sto-3g",
+  "charge": 0,
+  "spin": 0
+ },
+ "build": {
+  "det_dim": 853776.0,
+  "beyond_fci": false,
+  "fci_free_required": true,
+  "ncas": 12,
+  "nelecas": 12,
+  "spin": 0,
+  "active_nelec": [
+   6,
+   6
+  ],
+  "orbital_reference": "RHF orbital reference",
+  "orbital_source": "dmrg-casscf",
+  "fci_certified": false,
+  "dense_fci_seed_used": false,
+  "pre_refinement_energies": [
+   -457.040904848976,
+   -456.8542479460453,
+   -456.82471392797834
+  ],
+  "refined_root_norms": [
+   0.9999999999999976,
+   1.0000000000000016,
+   0.9999999999999997
+  ],
+  "dmrg_seed": 20260909,
+  "dmrg_davidson_tol": 1e-12,
+  "mps_persistent_dir": "archived/mps0",
+  "orbital_gradient_norm": 4.158239523555851e-09,
+  "orbital_gradient_tolerance": 1e-07,
+  "tight_orbital_inner_settings": true,
+  "orbital_optimizer_settings": {
+   "ah_start_tol": 1e-09,
+   "ah_conv_tol": 1e-18,
+   "ah_lindep": 9.999999999999999e-23,
+   "max_cycle_micro": 10
+  },
+  "stationarity_source": "Stored-state RDMs; no CASCI refresh",
+  "stages": [
+   {
+    "M": 64,
+    "converged": true,
+    "effective_solver_M": 64,
+    "wall_s": 154.29705924913287,
+    "e_states": [
+     -457.0409050260484,
+     -456.8542483592785,
+     -456.8247139686884
+    ]
+   }
+  ],
+  "converged": true,
+  "escalated": false,
+  "level_shift_used": 0.0,
+  "level_shift_warning": false,
+  "s2_per_state": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "e_states": [
+   -457.0409050260484,
+   -456.8542483592785,
+   -456.8247139686884
+  ],
+  "wall_s": 159.4188086465001,
+  "active_space_selection": null,
+  "build_health": {
+   "overall": "PASS",
+   "trustworthy": true,
+   "checks": [
+    {
+     "name": "scf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "casscf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "spin_purity",
+     "status": "PASS",
+     "value": 0.0,
+     "message": "all states in the target sector (S^2~0, max dev 0.00e+00)"
+    },
+    {
+     "name": "near_degeneracy",
+     "status": "PASS",
+     "value": 0.18665666676992032,
+     "message": "gap 1.87e-01 Eh"
+    }
+   ]
+  }
+ },
+ "wall_s": 187.60492278262973,
+ "build_call_wall_s": 160.56288816593587,
+ "max_rss_KiB": 579324,
+ "initial_active_projector_sigma_min": 0.9999999999999982,
+ "active_selection": "engine select_pi_active (C-pz Mulliken > 0.5)"
+}

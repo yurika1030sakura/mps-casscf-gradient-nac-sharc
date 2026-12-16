@@ -1,0 +1,36 @@
+{
+ "path": "data/runs/C8_ladder/nac_M512/derivatives/iter_003.npz",
+ "sha256": "783c77e00d8310db7403fa187a3643c57f5515f5502e1481b72b6e1131324a82",
+ "norm": 0.806755821566193,
+ "max_abs": 0.4125309143702693,
+ "translation_sum": [
+  -3.973042246325359e-09,
+  -7.167750273255179e-09,
+  -4.675034462351575e-15
+ ],
+ "iteration": 3,
+ "label": "iter_003",
+ "response_M": 512,
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "true_residual_relative": 2.2301507469727233e-07,
+ "root_projector_leakage": 4.4604755002411456e-18,
+ "assembly_wall_s": 23.752493076957762,
+ "wall_since_start_s": 387.8076046090573,
+ "reference": "inputs/C8/mps",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "1289123",
+ "comparison_to_target": {
+  "kind": "NAC (global phase aligned)",
+  "phase": -1,
+  "L2_error": 3.3900753439104174e-08,
+  "max_abs_error": 1.90570087349462e-08,
+  "target_L2": 0.8067558274393165,
+  "relative_L2_error": 4.2021082818461774e-08
+ },
+ "change_vs_previous_iterate_max_abs": 2.2791868013738448e-07
+}

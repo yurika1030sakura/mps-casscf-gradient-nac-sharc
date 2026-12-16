@@ -1,35 +1,18 @@
-"""Single-site sigma vector kernel for Freitag-Reiher CP-DMRG-CASSCF.
+"""Active-space Hamiltonian-vector products for projected CASSCF response.
 
-Implements σ = H_loc · v at one chosen "linear response site" l. This is the
-new DMRG primitive needed for the Freitag-Reiher 2019 approximate analytic
-gradient/NAC formulation.
-
-Two implementations
--------------------
-1. **`single_site_sigma_fci_fallback`** — FCI projection. Converts the MPS to
-   an FCI ndarray, applies PySCF's FCI sigma vector, projects back. Exact for
-   CAS small enough that the FCI tensor fits, which is the validation regime
-   (CAS(2,2)/CAS(4,4) where DMRG = FCI). This is what the validation tests
-   need to verify the rest of the Freitag-Reiher response solver.
-
-2. **`single_site_sigma_mps_native`** — TODO. Production-scale path that uses
-   pyblock2's MovingEnvironment + EffectiveHamiltonian internals to construct
-   H_loc directly without going through FCI. Initial attempt segfaulted at
-   the SimplifiedMPO/NoTransposeRule construction step; a proper fix requires
-   matching block2's internal symmetry-handling contract more carefully than
-   the high-level docs cover. Documented here as the natural extension once
-   the FCI-fallback validates the algorithm structure.
-
-For the Freitag-Reiher algorithm itself, the validation regime where we need
-to compare against PySCF's FCI baseline IS the CAS(2,2)/(4,4) regime, so the
-FCI fallback is sufficient to validate Steps 2-5 of the implementation plan.
-The MPS-native version is required only for production large-CAS NAC.
+The dense FCI helper is an independent small-space validation route. The
+MPS-native helper fits an MPO product using block2 without a determinant
+expansion, with an explicit rank cap and absolute truncation cutoff. Its
+historical ``single_site`` name does not imply a single-tensor tangent-space
+response formulation: the returned object is a whole MPS. Fitting convergence
+alone does not certify the operator-product or nuclear-derivative error.
 """
 
 from __future__ import annotations
 
 import numpy as np
 from pyscf import fci
+from uuid import uuid4
 
 
 def single_site_sigma_fci_fallback(
@@ -83,6 +66,7 @@ def single_site_sigma_mps_native(
     tol: float = 1e-10,
     iprint: int = 0,
     M_compress: int | None = None,
+    cutoff: float = 0.0,
 ):
     """MPS-native sigma vector σ = MPO · |mps⟩, returned as a *new* MPS.
 
@@ -127,6 +111,11 @@ def single_site_sigma_mps_native(
         Maximum number of fitting sweeps. Default 10.
     tol
         Convergence tolerance for ``|sigma|``. Default 1e-10.
+    cutoff
+        Absolute truncation cutoff in the fit. Zero by default so that tiny
+        response amplitudes are not discarded independently of their scale.
+        The bond-dimension cap remains in effect. Use 1e-24 explicitly only
+        when reproducing the historical block2 default.
     iprint
         Verbosity. 0 = silent.
 
@@ -145,14 +134,17 @@ def single_site_sigma_mps_native(
     yield σ ≈ E · mps to fitting precision. Cross-check by comparing
     expectations or via FCI conversion (see ``test_single_site_sigma_mps``).
     """
+    if not np.isfinite(cutoff) or cutoff < 0:
+        raise ValueError('Sigma fitting cutoff must be finite and nonnegative')
     if mps.info.tag == out_tag:
         raise ValueError(
             f"out_tag {out_tag!r} collides with input MPS tag; pick a different out_tag."
         )
 
-    # Initial guess: a copy of the input MPS, retagged. driver.multiply
-    # overwrites its bra in-place with the fitted result.
-    sigma_mps = driver.copy_mps(mps, tag=out_tag)
+    # Native sweeps may move both operands' canonical centers. Protect the
+    # caller's tensor representation as well as creating a separate output.
+    ket = driver.copy_mps(mps, tag=f'{out_tag}-INPUT-{uuid4().hex[:12]}')
+    sigma_mps = driver.copy_mps(ket, tag=out_tag)
 
     # Bond dimension of the output. For an eigenstate σ = E·ψ the bond
     # dimension is identical to ψ. For non-eigenstate trials, MPO·MPS can in
@@ -164,11 +156,12 @@ def single_site_sigma_mps_native(
     norm = driver.multiply(
         sigma_mps,
         mpo,
-        mps,
+        ket,
         n_sweeps=n_sweeps,
         tol=tol,
-        bond_dims=[mps.info.bond_dim],
+        bond_dims=[ket.info.bond_dim],
         bra_bond_dims=[int(bra_bond_dim)],
+        cutoff=float(cutoff),
         iprint=iprint,
     )
     # Optional post-fit compression to a target bond-dim cap. This is

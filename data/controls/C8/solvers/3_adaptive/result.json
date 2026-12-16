@@ -1,0 +1,1395 @@
+{
+ "protocol": "frozen_reference_response_v1",
+ "method": "adaptive",
+ "quantity": "gradient",
+ "response_M": 256,
+ "ci_loop_M": 128,
+ "ci_normalize_rhs": true,
+ "mps_fit_rank_policy": "response",
+ "mps_fit_tol": 1e-10,
+ "mps_fit_sweeps": 10,
+ "reference_residual_mode": "shifted",
+ "complete": true,
+ "pass": true,
+ "job": "47362945",
+ "engine_commit": "bfe7d80efd40e33876d4bac74ac32c4f4e85eb09",
+ "restoration": {
+  "reference": "archived/pi8_corrected_v1",
+  "source_npz_sha256": "9c126f4612dbcbc95647cb10babfa4e3bbfce5af5532dd588d7a94ace84f3070",
+  "root_archive_sha256": "8f442a5fd986794e0cd782748fececb035bd645130b64f5261866f9cb44c1970",
+  "max_energy_identity_error_Eh": 0.0,
+  "root_norms": [
+   0.9999999999999982,
+   0.9999999999999996,
+   0.9999999999999998
+  ],
+  "orbital_gradient_norm": 9.443071655055545e-08,
+  "orbital_gradient_tolerance": 1e-06,
+  "orbital_reoptimization_performed": false,
+  "ci_reoptimization_performed": false,
+  "stationarity_source": "RDMs of the stored REFROOT MPSs; no CASCI refresh",
+  "dense_bridge": {
+   "dense_bridge_used": false,
+   "calls": []
+  }
+ },
+ "setup_wall_s": 2.558313307003118,
+ "adaptive_target": 1e-08,
+ "adaptive_max_attempts": null,
+ "adaptive_inner_solver": "cr",
+ "adaptive_progress": {
+  "stages": [
+   {
+    "name": "coarse",
+    "inner_rank": 128,
+    "orbital_tol": 0.0001,
+    "ci_rtol": 0.001,
+    "ci_max_iter": 25,
+    "orbital_max_iter": 12,
+    "attempts": 2
+   },
+   {
+    "name": "medium",
+    "inner_rank": 256,
+    "orbital_tol": 1e-06,
+    "ci_rtol": 1e-05,
+    "ci_max_iter": 60,
+    "orbital_max_iter": 30,
+    "attempts": 2
+   },
+   {
+    "name": "tight",
+    "inner_rank": 256,
+    "orbital_tol": 1e-09,
+    "ci_rtol": 1e-09,
+    "ci_max_iter": 100,
+    "orbital_max_iter": 80,
+    "attempts": 2
+   }
+  ],
+  "final_response_rank": 256,
+  "target_relative_residual": 1e-08,
+  "poor_contraction": 0.5,
+  "initial_certificate": {
+   "state": 0,
+   "solver": "adaptive_defect_correction",
+   "converged": false,
+   "rhs_norm": 0.04088062929522127,
+   "true_residual_norm": 0.04088062929522127,
+   "true_residual_relative": 1.0,
+   "residual_tol": 1e-08,
+   "orbital_dim": 761,
+   "response_bond_dim": 128,
+   "root_projector_leakage": 0.0,
+   "wall_s": null,
+   "extra": {},
+   "health": {
+    "overall": "FAIL",
+    "trustworthy": false,
+    "checks": [
+     {
+      "name": "response_converged",
+      "status": "FAIL",
+      "value": false,
+      "message": "did NOT converge — result unreliable"
+     },
+     {
+      "name": "response_certificate",
+      "status": "FAIL",
+      "value": 1.0,
+      "message": "true residual 1.00e+00 EXCEEDS tol 1.0e-08"
+     },
+     {
+      "name": "root_leakage",
+      "status": "PASS",
+      "value": 0.0,
+      "message": "root-projector leakage 0.00e+00 within tol 1.0e-06"
+     }
+    ]
+   }
+  },
+  "history": [
+   {
+    "attempt": 1,
+    "stage": "coarse",
+    "input_defect_norm": 0.04088062929522127,
+    "previous_relative_residual": 1.0,
+    "settings": {
+     "name": "coarse",
+     "inner_rank": 128,
+     "orbital_tol": 0.0001,
+     "ci_rtol": 0.001,
+     "ci_max_iter": 25,
+     "orbital_max_iter": 12,
+     "attempts": 2
+    },
+    "retained": true,
+    "complete": true,
+    "inner_info": 1,
+    "inner_solver_metadata": {
+     "method": "sweep_schur",
+     "orb_dim": 761,
+     "orb_gmres_info": 0,
+     "orb_preconditioning": "left",
+     "schur_applies": 4,
+     "true_residual_rel": 1.1409138239421897e-05,
+     "residual_tol_used": 1e-08,
+     "hcc_weight_scaling": true,
+     "ci_inner_solver": "cr",
+     "ci_thrds": [
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12
+     ],
+     "ci_cr_rtol": 0.001,
+     "ci_cr_max_iter": 25,
+     "ci_proj_all_roots": true,
+     "ci_normalize_rhs": true,
+     "proj_weight": 1000.0,
+     "ci_solver_type": "MinRes",
+     "ci_sweeps": 50,
+     "ci_tol": 1e-11,
+     "ci_m_loop": 128,
+     "ci_loop_effective_compression_M": 128,
+     "ci_schedule_final": [
+      256,
+      256
+     ],
+     "m_compress": 256,
+     "combine_zero_safe": true,
+     "ci_inner_stats": {
+      "n_slot_solves": 16,
+      "rhs_norm_min": 3.9713142655600885e-05,
+      "rhs_norm_max": 0.32125911528567125,
+      "normalized_slot_solves": 16,
+      "cr_iters_total": 214,
+      "cr_iters_max": 18,
+      "cr_rel_resid_worst": 0.0009986407456762185,
+      "cr_recurrence_resid_worst": 0.0009986407456676943,
+      "cr_residual_replacements": 0,
+      "cr_false_convergence_events": 0
+     },
+     "HOO_eig_min_abs": 0.11986132190495172,
+     "HOO_eig_max_abs": 48.05354333942421,
+     "HOO_rank_eff": 761,
+     "HOO_cond_eff": 400.9095058832237
+    },
+    "candidate_certificate": {
+     "state": 0,
+     "solver": "adaptive_defect_correction",
+     "converged": false,
+     "rhs_norm": 0.04088062929522127,
+     "true_residual_norm": 4.6641264005771206e-07,
+     "true_residual_relative": 1.1409135526987428e-05,
+     "residual_tol": 1e-08,
+     "orbital_dim": 761,
+     "response_bond_dim": 187,
+     "root_projector_leakage": 8.665553626226175e-16,
+     "wall_s": null,
+     "extra": {},
+     "health": {
+      "overall": "FAIL",
+      "trustworthy": false,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "FAIL",
+        "value": false,
+        "message": "did NOT converge — result unreliable"
+       },
+       {
+        "name": "response_certificate",
+        "status": "FAIL",
+        "value": 1.1409135526987428e-05,
+        "message": "true residual 1.14e-05 EXCEEDS tol 1.0e-08"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 8.665553626226175e-16,
+        "message": "root-projector leakage 8.67e-16 within tol 1.0e-06"
+       }
+      ]
+     }
+    },
+    "nonfinite_candidate": false,
+    "contraction": 1.1409135526987428e-05,
+    "wall_s": 468.45435185101815
+   },
+   {
+    "attempt": 2,
+    "stage": "coarse",
+    "input_defect_norm": 4.6641264005771206e-07,
+    "previous_relative_residual": 1.1409135526987428e-05,
+    "settings": {
+     "name": "coarse",
+     "inner_rank": 128,
+     "orbital_tol": 0.0001,
+     "ci_rtol": 0.001,
+     "ci_max_iter": 25,
+     "orbital_max_iter": 12,
+     "attempts": 2
+    },
+    "retained": true,
+    "complete": true,
+    "inner_info": 1,
+    "inner_solver_metadata": {
+     "method": "sweep_schur",
+     "orb_dim": 761,
+     "orb_gmres_info": 0,
+     "orb_preconditioning": "left",
+     "schur_applies": 4,
+     "true_residual_rel": 0.0006365634913526565,
+     "residual_tol_used": 1e-08,
+     "hcc_weight_scaling": true,
+     "ci_inner_solver": "cr",
+     "ci_thrds": [
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12,
+      1e-12
+     ],
+     "ci_cr_rtol": 0.001,
+     "ci_cr_max_iter": 25,
+     "ci_proj_all_roots": true,
+     "ci_normalize_rhs": true,
+     "proj_weight": 1000.0,
+     "ci_solver_type": "MinRes",
+     "ci_sweeps": 50,
+     "ci_tol": 1e-11,
+     "ci_m_loop": 128,
+     "ci_loop_effective_compression_M": 128,
+     "ci_schedule_final": [
+      256,
+      256
+     ],
+     "m_compress": 256,
+     "combine_zero_safe": true,
+     "ci_inner_stats": {
+      "n_slot_solves": 18,
+      "rhs_norm_min": 0.019355275155924605,
+      "rhs_norm_max": 0.5223596434225548,
+      "normalized_slot_solves": 18,
+      "cr_iters_total": 267,
+      "cr_iters_max": 24,
+      "cr_rel_resid_worst": 0.0009037995908519328,
+      "cr_recurrence_resid_worst": 0.0009037995908388278,
+      "cr_residual_replacements": 0,
+      "cr_false_convergence_events": 0
+     },
+     "HOO_eig_min_abs": 0.11986132190494479,
+     "HOO_eig_max_abs": 48.05354333942419,
+     "HOO_rank_eff": 761,
+     "HOO_cond_eff": 400.90950588324665
+    },
+    "candidate_certificate": {
+     "state": 0,
+     "solver": "adaptive_defect_correction",
+     "converged": true,
+     "rhs_norm": 0.04088062929522127,
+     "true_residual_norm": 2.96915282791832e-10,
+     "true_residual_relative": 7.262982197452127e-09,
+     "residual_tol": 1e-08,
+     "orbital_dim": 761,
+     "response_bond_dim": 187,
+     "root_projector_leakage": 6.7088634723554835e-15,
+     "wall_s": null,
+     "extra": {},
+     "health": {
+      "overall": "PASS",
+      "trustworthy": true,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "PASS",
+        "value": true,
+        "message": "converged"
+       },
+       {
+        "name": "response_certificate",
+        "status": "PASS",
+        "value": 7.262982197452127e-09,
+        "message": "true residual 7.26e-09 within tol 1.0e-08"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 6.7088634723554835e-15,
+        "message": "root-projector leakage 6.71e-15 within tol 1.0e-06"
+       }
+      ]
+     }
+    },
+    "nonfinite_candidate": false,
+    "contraction": 0.000636593559632288,
+    "wall_s": 572.5352110420354
+   }
+  ],
+  "complete": true,
+  "initial_vector_supplied": false,
+  "start_stage": "coarse",
+  "max_attempts": null,
+  "ci_inner_solver": "cr",
+  "current_certificate": {
+   "state": 0,
+   "solver": "adaptive_defect_correction",
+   "converged": true,
+   "rhs_norm": 0.04088062929522127,
+   "true_residual_norm": 2.96915282791832e-10,
+   "true_residual_relative": 7.262982197452127e-09,
+   "residual_tol": 1e-08,
+   "orbital_dim": 761,
+   "response_bond_dim": 187,
+   "root_projector_leakage": 6.7088634723554835e-15,
+   "wall_s": null,
+   "extra": {},
+   "health": {
+    "overall": "PASS",
+    "trustworthy": true,
+    "checks": [
+     {
+      "name": "response_converged",
+      "status": "PASS",
+      "value": true,
+      "message": "converged"
+     },
+     {
+      "name": "response_certificate",
+      "status": "PASS",
+      "value": 7.262982197452127e-09,
+      "message": "true residual 7.26e-09 within tol 1.0e-08"
+     },
+     {
+      "name": "root_leakage",
+      "status": "PASS",
+      "value": 6.7088634723554835e-15,
+      "message": "root-projector leakage 6.71e-15 within tol 1.0e-06"
+     }
+    ]
+   }
+  },
+  "active_stage": null,
+  "algorithm_wall_s": 1041.8779149079928,
+  "accepted": true,
+  "stop_reason": "converged"
+ },
+ "certificate": {
+  "state": 0,
+  "solver": "adaptive_defect_correction",
+  "converged": true,
+  "rhs_norm": 0.04088062929522127,
+  "true_residual_norm": 2.96915282791832e-10,
+  "true_residual_relative": 7.262982197452127e-09,
+  "residual_tol": 1e-08,
+  "orbital_dim": 761,
+  "response_bond_dim": 187,
+  "root_projector_leakage": 6.7088634723554835e-15,
+  "wall_s": 1041.8788103539846,
+  "extra": {
+   "adaptive": {
+    "stages": [
+     {
+      "name": "coarse",
+      "inner_rank": 128,
+      "orbital_tol": 0.0001,
+      "ci_rtol": 0.001,
+      "ci_max_iter": 25,
+      "orbital_max_iter": 12,
+      "attempts": 2
+     },
+     {
+      "name": "medium",
+      "inner_rank": 256,
+      "orbital_tol": 1e-06,
+      "ci_rtol": 1e-05,
+      "ci_max_iter": 60,
+      "orbital_max_iter": 30,
+      "attempts": 2
+     },
+     {
+      "name": "tight",
+      "inner_rank": 256,
+      "orbital_tol": 1e-09,
+      "ci_rtol": 1e-09,
+      "ci_max_iter": 100,
+      "orbital_max_iter": 80,
+      "attempts": 2
+     }
+    ],
+    "final_response_rank": 256,
+    "target_relative_residual": 1e-08,
+    "poor_contraction": 0.5,
+    "initial_certificate": {
+     "state": 0,
+     "solver": "adaptive_defect_correction",
+     "converged": false,
+     "rhs_norm": 0.04088062929522127,
+     "true_residual_norm": 0.04088062929522127,
+     "true_residual_relative": 1.0,
+     "residual_tol": 1e-08,
+     "orbital_dim": 761,
+     "response_bond_dim": 128,
+     "root_projector_leakage": 0.0,
+     "wall_s": null,
+     "extra": {},
+     "health": {
+      "overall": "FAIL",
+      "trustworthy": false,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "FAIL",
+        "value": false,
+        "message": "did NOT converge — result unreliable"
+       },
+       {
+        "name": "response_certificate",
+        "status": "FAIL",
+        "value": 1.0,
+        "message": "true residual 1.00e+00 EXCEEDS tol 1.0e-08"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 0.0,
+        "message": "root-projector leakage 0.00e+00 within tol 1.0e-06"
+       }
+      ]
+     }
+    },
+    "history": [
+     {
+      "attempt": 1,
+      "stage": "coarse",
+      "input_defect_norm": 0.04088062929522127,
+      "previous_relative_residual": 1.0,
+      "settings": {
+       "name": "coarse",
+       "inner_rank": 128,
+       "orbital_tol": 0.0001,
+       "ci_rtol": 0.001,
+       "ci_max_iter": 25,
+       "orbital_max_iter": 12,
+       "attempts": 2
+      },
+      "retained": true,
+      "complete": true,
+      "inner_info": 1,
+      "inner_solver_metadata": {
+       "method": "sweep_schur",
+       "orb_dim": 761,
+       "orb_gmres_info": 0,
+       "orb_preconditioning": "left",
+       "schur_applies": 4,
+       "true_residual_rel": 1.1409138239421897e-05,
+       "residual_tol_used": 1e-08,
+       "hcc_weight_scaling": true,
+       "ci_inner_solver": "cr",
+       "ci_thrds": [
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12
+       ],
+       "ci_cr_rtol": 0.001,
+       "ci_cr_max_iter": 25,
+       "ci_proj_all_roots": true,
+       "ci_normalize_rhs": true,
+       "proj_weight": 1000.0,
+       "ci_solver_type": "MinRes",
+       "ci_sweeps": 50,
+       "ci_tol": 1e-11,
+       "ci_m_loop": 128,
+       "ci_loop_effective_compression_M": 128,
+       "ci_schedule_final": [
+        256,
+        256
+       ],
+       "m_compress": 256,
+       "combine_zero_safe": true,
+       "ci_inner_stats": {
+        "n_slot_solves": 16,
+        "rhs_norm_min": 3.9713142655600885e-05,
+        "rhs_norm_max": 0.32125911528567125,
+        "normalized_slot_solves": 16,
+        "cr_iters_total": 214,
+        "cr_iters_max": 18,
+        "cr_rel_resid_worst": 0.0009986407456762185,
+        "cr_recurrence_resid_worst": 0.0009986407456676943,
+        "cr_residual_replacements": 0,
+        "cr_false_convergence_events": 0
+       },
+       "HOO_eig_min_abs": 0.11986132190495172,
+       "HOO_eig_max_abs": 48.05354333942421,
+       "HOO_rank_eff": 761,
+       "HOO_cond_eff": 400.9095058832237
+      },
+      "candidate_certificate": {
+       "state": 0,
+       "solver": "adaptive_defect_correction",
+       "converged": false,
+       "rhs_norm": 0.04088062929522127,
+       "true_residual_norm": 4.6641264005771206e-07,
+       "true_residual_relative": 1.1409135526987428e-05,
+       "residual_tol": 1e-08,
+       "orbital_dim": 761,
+       "response_bond_dim": 187,
+       "root_projector_leakage": 8.665553626226175e-16,
+       "wall_s": null,
+       "extra": {},
+       "health": {
+        "overall": "FAIL",
+        "trustworthy": false,
+        "checks": [
+         {
+          "name": "response_converged",
+          "status": "FAIL",
+          "value": false,
+          "message": "did NOT converge — result unreliable"
+         },
+         {
+          "name": "response_certificate",
+          "status": "FAIL",
+          "value": 1.1409135526987428e-05,
+          "message": "true residual 1.14e-05 EXCEEDS tol 1.0e-08"
+         },
+         {
+          "name": "root_leakage",
+          "status": "PASS",
+          "value": 8.665553626226175e-16,
+          "message": "root-projector leakage 8.67e-16 within tol 1.0e-06"
+         }
+        ]
+       }
+      },
+      "nonfinite_candidate": false,
+      "contraction": 1.1409135526987428e-05,
+      "wall_s": 468.45435185101815
+     },
+     {
+      "attempt": 2,
+      "stage": "coarse",
+      "input_defect_norm": 4.6641264005771206e-07,
+      "previous_relative_residual": 1.1409135526987428e-05,
+      "settings": {
+       "name": "coarse",
+       "inner_rank": 128,
+       "orbital_tol": 0.0001,
+       "ci_rtol": 0.001,
+       "ci_max_iter": 25,
+       "orbital_max_iter": 12,
+       "attempts": 2
+      },
+      "retained": true,
+      "complete": true,
+      "inner_info": 1,
+      "inner_solver_metadata": {
+       "method": "sweep_schur",
+       "orb_dim": 761,
+       "orb_gmres_info": 0,
+       "orb_preconditioning": "left",
+       "schur_applies": 4,
+       "true_residual_rel": 0.0006365634913526565,
+       "residual_tol_used": 1e-08,
+       "hcc_weight_scaling": true,
+       "ci_inner_solver": "cr",
+       "ci_thrds": [
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12,
+        1e-12
+       ],
+       "ci_cr_rtol": 0.001,
+       "ci_cr_max_iter": 25,
+       "ci_proj_all_roots": true,
+       "ci_normalize_rhs": true,
+       "proj_weight": 1000.0,
+       "ci_solver_type": "MinRes",
+       "ci_sweeps": 50,
+       "ci_tol": 1e-11,
+       "ci_m_loop": 128,
+       "ci_loop_effective_compression_M": 128,
+       "ci_schedule_final": [
+        256,
+        256
+       ],
+       "m_compress": 256,
+       "combine_zero_safe": true,
+       "ci_inner_stats": {
+        "n_slot_solves": 18,
+        "rhs_norm_min": 0.019355275155924605,
+        "rhs_norm_max": 0.5223596434225548,
+        "normalized_slot_solves": 18,
+        "cr_iters_total": 267,
+        "cr_iters_max": 24,
+        "cr_rel_resid_worst": 0.0009037995908519328,
+        "cr_recurrence_resid_worst": 0.0009037995908388278,
+        "cr_residual_replacements": 0,
+        "cr_false_convergence_events": 0
+       },
+       "HOO_eig_min_abs": 0.11986132190494479,
+       "HOO_eig_max_abs": 48.05354333942419,
+       "HOO_rank_eff": 761,
+       "HOO_cond_eff": 400.90950588324665
+      },
+      "candidate_certificate": {
+       "state": 0,
+       "solver": "adaptive_defect_correction",
+       "converged": true,
+       "rhs_norm": 0.04088062929522127,
+       "true_residual_norm": 2.96915282791832e-10,
+       "true_residual_relative": 7.262982197452127e-09,
+       "residual_tol": 1e-08,
+       "orbital_dim": 761,
+       "response_bond_dim": 187,
+       "root_projector_leakage": 6.7088634723554835e-15,
+       "wall_s": null,
+       "extra": {},
+       "health": {
+        "overall": "PASS",
+        "trustworthy": true,
+        "checks": [
+         {
+          "name": "response_converged",
+          "status": "PASS",
+          "value": true,
+          "message": "converged"
+         },
+         {
+          "name": "response_certificate",
+          "status": "PASS",
+          "value": 7.262982197452127e-09,
+          "message": "true residual 7.26e-09 within tol 1.0e-08"
+         },
+         {
+          "name": "root_leakage",
+          "status": "PASS",
+          "value": 6.7088634723554835e-15,
+          "message": "root-projector leakage 6.71e-15 within tol 1.0e-06"
+         }
+        ]
+       }
+      },
+      "nonfinite_candidate": false,
+      "contraction": 0.000636593559632288,
+      "wall_s": 572.5352110420354
+     }
+    ],
+    "complete": true,
+    "initial_vector_supplied": false,
+    "start_stage": "coarse",
+    "max_attempts": null,
+    "ci_inner_solver": "cr",
+    "current_certificate": {
+     "state": 0,
+     "solver": "adaptive_defect_correction",
+     "converged": true,
+     "rhs_norm": 0.04088062929522127,
+     "true_residual_norm": 2.96915282791832e-10,
+     "true_residual_relative": 7.262982197452127e-09,
+     "residual_tol": 1e-08,
+     "orbital_dim": 761,
+     "response_bond_dim": 187,
+     "root_projector_leakage": 6.7088634723554835e-15,
+     "wall_s": null,
+     "extra": {},
+     "health": {
+      "overall": "PASS",
+      "trustworthy": true,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "PASS",
+        "value": true,
+        "message": "converged"
+       },
+       {
+        "name": "response_certificate",
+        "status": "PASS",
+        "value": 7.262982197452127e-09,
+        "message": "true residual 7.26e-09 within tol 1.0e-08"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 6.7088634723554835e-15,
+        "message": "root-projector leakage 6.71e-15 within tol 1.0e-06"
+       }
+      ]
+     }
+    },
+    "active_stage": null,
+    "algorithm_wall_s": 1041.8779149079928,
+    "accepted": true,
+    "stop_reason": "converged"
+   }
+  },
+  "health": {
+   "overall": "PASS",
+   "trustworthy": true,
+   "checks": [
+    {
+     "name": "response_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "response_certificate",
+     "status": "PASS",
+     "value": 7.262982197452127e-09,
+     "message": "true residual 7.26e-09 within tol 1.0e-08"
+    },
+    {
+     "name": "root_leakage",
+     "status": "PASS",
+     "value": 6.7088634723554835e-15,
+     "message": "root-projector leakage 6.71e-15 within tol 1.0e-06"
+    }
+   ]
+  }
+ },
+ "response_vectors": {
+  "initial": {
+   "complete": true,
+   "kappa_file": "initialresp.npz",
+   "kappa_sha256": "cf6c7a36bcad7b36be6c857c8b917ee3ce1bce6ac3647c5b36fc661e49fa62c9",
+   "ci_tags": [
+    "INITIALRESPCI0",
+    "INITIALRESPCI1",
+    "INITIALRESPCI2"
+   ],
+   "meaning": "Response iterate only; downstream use requires a fresh certificate."
+  },
+  "final": {
+   "complete": true,
+   "kappa_file": "finalresp.npz",
+   "kappa_sha256": "3afaec33fefcf0c2ac686da59d7b84848f3dc37fe9ed963809db501aa82d6de0",
+   "ci_tags": [
+    "FINALRESPCI0",
+    "FINALRESPCI1",
+    "FINALRESPCI2"
+   ],
+   "meaning": "Response iterate only; downstream use requires a fresh certificate."
+  }
+ },
+ "initial_certificate": {
+  "state": 0,
+  "solver": "adaptive_defect_correction",
+  "converged": false,
+  "rhs_norm": 0.04088062929522127,
+  "true_residual_norm": 4.6641264005771206e-07,
+  "true_residual_relative": 1.1409135526987428e-05,
+  "residual_tol": 1e-08,
+  "orbital_dim": 761,
+  "response_bond_dim": 187,
+  "root_projector_leakage": 8.665553626226175e-16,
+  "wall_s": null,
+  "extra": {},
+  "health": {
+   "overall": "FAIL",
+   "trustworthy": false,
+   "checks": [
+    {
+     "name": "response_converged",
+     "status": "FAIL",
+     "value": false,
+     "message": "did NOT converge — result unreliable"
+    },
+    {
+     "name": "response_certificate",
+     "status": "FAIL",
+     "value": 1.1409135526987428e-05,
+     "message": "true residual 1.14e-05 EXCEEDS tol 1.0e-08"
+    },
+    {
+     "name": "root_leakage",
+     "status": "PASS",
+     "value": 8.665553626226175e-16,
+     "message": "root-projector leakage 8.67e-16 within tol 1.0e-06"
+    }
+   ]
+  }
+ },
+ "zero_initializer_certificate": {
+  "state": 0,
+  "solver": "adaptive_defect_correction",
+  "converged": false,
+  "rhs_norm": 0.04088062929522127,
+  "true_residual_norm": 0.04088062929522127,
+  "true_residual_relative": 1.0,
+  "residual_tol": 1e-08,
+  "orbital_dim": 761,
+  "response_bond_dim": 128,
+  "root_projector_leakage": 0.0,
+  "wall_s": null,
+  "extra": {},
+  "health": {
+   "overall": "FAIL",
+   "trustworthy": false,
+   "checks": [
+    {
+     "name": "response_converged",
+     "status": "FAIL",
+     "value": false,
+     "message": "did NOT converge — result unreliable"
+    },
+    {
+     "name": "response_certificate",
+     "status": "FAIL",
+     "value": 1.0,
+     "message": "true residual 1.00e+00 EXCEEDS tol 1.0e-08"
+    },
+    {
+     "name": "root_leakage",
+     "status": "PASS",
+     "value": 0.0,
+     "message": "root-projector leakage 0.00e+00 within tol 1.0e-06"
+    }
+   ]
+  }
+ },
+ "total_solver_wall_s": 1041.8788103539846,
+ "adaptive_history": [
+  {
+   "attempt": 1,
+   "stage": "coarse",
+   "input_defect_norm": 0.04088062929522127,
+   "previous_relative_residual": 1.0,
+   "settings": {
+    "name": "coarse",
+    "inner_rank": 128,
+    "orbital_tol": 0.0001,
+    "ci_rtol": 0.001,
+    "ci_max_iter": 25,
+    "orbital_max_iter": 12,
+    "attempts": 2
+   },
+   "retained": true,
+   "complete": true,
+   "inner_info": 1,
+   "inner_solver_metadata": {
+    "method": "sweep_schur",
+    "orb_dim": 761,
+    "orb_gmres_info": 0,
+    "orb_preconditioning": "left",
+    "schur_applies": 4,
+    "true_residual_rel": 1.1409138239421897e-05,
+    "residual_tol_used": 1e-08,
+    "hcc_weight_scaling": true,
+    "ci_inner_solver": "cr",
+    "ci_thrds": [
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12
+    ],
+    "ci_cr_rtol": 0.001,
+    "ci_cr_max_iter": 25,
+    "ci_proj_all_roots": true,
+    "ci_normalize_rhs": true,
+    "proj_weight": 1000.0,
+    "ci_solver_type": "MinRes",
+    "ci_sweeps": 50,
+    "ci_tol": 1e-11,
+    "ci_m_loop": 128,
+    "ci_loop_effective_compression_M": 128,
+    "ci_schedule_final": [
+     256,
+     256
+    ],
+    "m_compress": 256,
+    "combine_zero_safe": true,
+    "ci_inner_stats": {
+     "n_slot_solves": 16,
+     "rhs_norm_min": 3.9713142655600885e-05,
+     "rhs_norm_max": 0.32125911528567125,
+     "normalized_slot_solves": 16,
+     "cr_iters_total": 214,
+     "cr_iters_max": 18,
+     "cr_rel_resid_worst": 0.0009986407456762185,
+     "cr_recurrence_resid_worst": 0.0009986407456676943,
+     "cr_residual_replacements": 0,
+     "cr_false_convergence_events": 0
+    },
+    "HOO_eig_min_abs": 0.11986132190495172,
+    "HOO_eig_max_abs": 48.05354333942421,
+    "HOO_rank_eff": 761,
+    "HOO_cond_eff": 400.9095058832237
+   },
+   "candidate_certificate": {
+    "state": 0,
+    "solver": "adaptive_defect_correction",
+    "converged": false,
+    "rhs_norm": 0.04088062929522127,
+    "true_residual_norm": 4.6641264005771206e-07,
+    "true_residual_relative": 1.1409135526987428e-05,
+    "residual_tol": 1e-08,
+    "orbital_dim": 761,
+    "response_bond_dim": 187,
+    "root_projector_leakage": 8.665553626226175e-16,
+    "wall_s": null,
+    "extra": {},
+    "health": {
+     "overall": "FAIL",
+     "trustworthy": false,
+     "checks": [
+      {
+       "name": "response_converged",
+       "status": "FAIL",
+       "value": false,
+       "message": "did NOT converge — result unreliable"
+      },
+      {
+       "name": "response_certificate",
+       "status": "FAIL",
+       "value": 1.1409135526987428e-05,
+       "message": "true residual 1.14e-05 EXCEEDS tol 1.0e-08"
+      },
+      {
+       "name": "root_leakage",
+       "status": "PASS",
+       "value": 8.665553626226175e-16,
+       "message": "root-projector leakage 8.67e-16 within tol 1.0e-06"
+      }
+     ]
+    }
+   },
+   "nonfinite_candidate": false,
+   "contraction": 1.1409135526987428e-05,
+   "wall_s": 468.45435185101815
+  },
+  {
+   "attempt": 2,
+   "stage": "coarse",
+   "input_defect_norm": 4.6641264005771206e-07,
+   "previous_relative_residual": 1.1409135526987428e-05,
+   "settings": {
+    "name": "coarse",
+    "inner_rank": 128,
+    "orbital_tol": 0.0001,
+    "ci_rtol": 0.001,
+    "ci_max_iter": 25,
+    "orbital_max_iter": 12,
+    "attempts": 2
+   },
+   "retained": true,
+   "complete": true,
+   "inner_info": 1,
+   "inner_solver_metadata": {
+    "method": "sweep_schur",
+    "orb_dim": 761,
+    "orb_gmres_info": 0,
+    "orb_preconditioning": "left",
+    "schur_applies": 4,
+    "true_residual_rel": 0.0006365634913526565,
+    "residual_tol_used": 1e-08,
+    "hcc_weight_scaling": true,
+    "ci_inner_solver": "cr",
+    "ci_thrds": [
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12,
+     1e-12
+    ],
+    "ci_cr_rtol": 0.001,
+    "ci_cr_max_iter": 25,
+    "ci_proj_all_roots": true,
+    "ci_normalize_rhs": true,
+    "proj_weight": 1000.0,
+    "ci_solver_type": "MinRes",
+    "ci_sweeps": 50,
+    "ci_tol": 1e-11,
+    "ci_m_loop": 128,
+    "ci_loop_effective_compression_M": 128,
+    "ci_schedule_final": [
+     256,
+     256
+    ],
+    "m_compress": 256,
+    "combine_zero_safe": true,
+    "ci_inner_stats": {
+     "n_slot_solves": 18,
+     "rhs_norm_min": 0.019355275155924605,
+     "rhs_norm_max": 0.5223596434225548,
+     "normalized_slot_solves": 18,
+     "cr_iters_total": 267,
+     "cr_iters_max": 24,
+     "cr_rel_resid_worst": 0.0009037995908519328,
+     "cr_recurrence_resid_worst": 0.0009037995908388278,
+     "cr_residual_replacements": 0,
+     "cr_false_convergence_events": 0
+    },
+    "HOO_eig_min_abs": 0.11986132190494479,
+    "HOO_eig_max_abs": 48.05354333942419,
+    "HOO_rank_eff": 761,
+    "HOO_cond_eff": 400.90950588324665
+   },
+   "candidate_certificate": {
+    "state": 0,
+    "solver": "adaptive_defect_correction",
+    "converged": true,
+    "rhs_norm": 0.04088062929522127,
+    "true_residual_norm": 2.96915282791832e-10,
+    "true_residual_relative": 7.262982197452127e-09,
+    "residual_tol": 1e-08,
+    "orbital_dim": 761,
+    "response_bond_dim": 187,
+    "root_projector_leakage": 6.7088634723554835e-15,
+    "wall_s": null,
+    "extra": {},
+    "health": {
+     "overall": "PASS",
+     "trustworthy": true,
+     "checks": [
+      {
+       "name": "response_converged",
+       "status": "PASS",
+       "value": true,
+       "message": "converged"
+      },
+      {
+       "name": "response_certificate",
+       "status": "PASS",
+       "value": 7.262982197452127e-09,
+       "message": "true residual 7.26e-09 within tol 1.0e-08"
+      },
+      {
+       "name": "root_leakage",
+       "status": "PASS",
+       "value": 6.7088634723554835e-15,
+       "message": "root-projector leakage 6.71e-15 within tol 1.0e-06"
+      }
+     ]
+    }
+   },
+   "nonfinite_candidate": false,
+   "contraction": 0.000636593559632288,
+   "wall_s": 572.5352110420354
+  }
+ ],
+ "higher_M_reapplication": {
+  "M": 512,
+  "certificate": {
+   "state": 0,
+   "solver": "higher_M_reapplication",
+   "converged": true,
+   "rhs_norm": 0.040880629296721066,
+   "true_residual_norm": 4.654102087899954e-09,
+   "true_residual_relative": 1.1384614591227068e-07,
+   "residual_tol": 1e-06,
+   "orbital_dim": 761,
+   "response_bond_dim": 187,
+   "root_projector_leakage": 7.0238208153307335e-15,
+   "wall_s": 8.048788087035064,
+   "extra": {},
+   "health": {
+    "overall": "PASS",
+    "trustworthy": true,
+    "checks": [
+     {
+      "name": "response_converged",
+      "status": "PASS",
+      "value": true,
+      "message": "converged"
+     },
+     {
+      "name": "response_certificate",
+      "status": "PASS",
+      "value": 1.1384614591227068e-07,
+      "message": "true residual 1.14e-07 within tol 1.0e-06"
+     },
+     {
+      "name": "root_leakage",
+      "status": "PASS",
+      "value": 7.0238208153307335e-15,
+      "message": "root-projector leakage 7.02e-15 within tol 1.0e-06"
+     }
+    ]
+   }
+  }
+ },
+ "dense_bridge": {
+  "dense_bridge_used": false,
+  "calls": []
+ },
+ "execution_wall_s": 1071.90704443102,
+ "process_cpu_s": 1868.334101622
+}

@@ -1,0 +1,28 @@
+{
+ "path": "data/runs/prod_20261211/C20_NAC_Mz1024/derivatives/iter_005.npz",
+ "sha256": "06947c40619e82f7983c4bd1e141efbe5f872e48131577b5904cc0153f21e594",
+ "norm": 0.7881596847019248,
+ "max_abs": 0.2806382146640114,
+ "translation_sum": [
+  1.5938635131126412e-09,
+  8.644984507240523e-10,
+  -1.4185638939713855e-14
+ ],
+ "iteration": 5,
+ "label": "iter_005",
+ "response_M": 1024,
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "true_residual_relative": 0.00016209428759512813,
+ "root_projector_leakage": 7.42670017823098e-16,
+ "assembly_wall_s": 215.6049974905327,
+ "wall_since_start_s": 11966.313407397829,
+ "reference": "inputs/C20",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "1615783",
+ "change_vs_previous_iterate_max_abs": 2.929553993835654e-08
+}

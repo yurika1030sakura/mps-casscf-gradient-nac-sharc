@@ -1,0 +1,104 @@
+{
+ "engine_commit": "cb71f7f76522fc324809bb5e7200d1af1d2750dd",
+ "stored_orbital_gradient_norm": 2.2824834232425194e-13,
+ "build": {
+  "det_dim": 36.0,
+  "beyond_fci": false,
+  "fci_free_required": true,
+  "ncas": 4,
+  "nelecas": 4,
+  "spin": 0,
+  "active_nelec": [
+   2,
+   2
+  ],
+  "orbital_reference": "RHF orbital reference",
+  "orbital_source": "dmrg-casscf",
+  "fci_certified": false,
+  "dense_fci_seed_used": false,
+  "pre_refinement_energies": [
+   -153.09928113953762,
+   -152.82276215356967,
+   -152.68307614494188
+  ],
+  "refined_root_norms": [
+   1.0000000000000009,
+   0.9999999999999993,
+   0.9999999999999997
+  ],
+  "dmrg_seed": 20260909,
+  "dmrg_davidson_tol": 1e-14,
+  "mps_persistent_dir": "archived/mps",
+  "orbital_gradient_norm": 2.3065667330755605e-13,
+  "orbital_gradient_tolerance": 1e-09,
+  "tight_orbital_inner_settings": true,
+  "orbital_optimizer_settings": {
+   "ah_start_tol": 1.0000000000000001e-11,
+   "ah_conv_tol": 1.0000000000000002e-22,
+   "ah_lindep": 1.0000000000000003e-26,
+   "max_cycle_micro": 10
+  },
+  "stationarity_source": "Stored-state RDMs; no CASCI refresh",
+  "stages": [
+   {
+    "M": 64,
+    "converged": true,
+    "effective_solver_M": 64,
+    "wall_s": 4.49635690706782,
+    "e_states": [
+     -153.0992811395376,
+     -152.82276215356964,
+     -152.68307614494188
+    ]
+   }
+  ],
+  "converged": true,
+  "escalated": false,
+  "level_shift_used": 0.0,
+  "level_shift_warning": false,
+  "s2_per_state": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "e_states": [
+   -153.0992811395376,
+   -152.82276215356964,
+   -152.68307614494188
+  ],
+  "wall_s": 4.560190499993041,
+  "active_space_selection": null,
+  "build_health": {
+   "overall": "PASS",
+   "trustworthy": true,
+   "checks": [
+    {
+     "name": "scf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "casscf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "spin_purity",
+     "status": "PASS",
+     "value": 0.0,
+     "message": "all states in the target sector (S^2~0, max dev 0.00e+00)"
+    },
+    {
+     "name": "near_degeneracy",
+     "status": "PASS",
+     "value": 0.27651898596795377,
+     "message": "gap 2.77e-01 Eh"
+    }
+   ]
+  }
+ },
+ "passed": true,
+ "wall_s": 6.344939060974866
+}

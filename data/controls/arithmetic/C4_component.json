@@ -1,0 +1,217 @@
+{
+ "complete": true,
+ "passed": true,
+ "response_qualified": false,
+ "derivatives_qualified": false,
+ "production_qualified": false,
+ "diagnostic_only": true,
+ "plan_sha256": "d7aa0eefee2322fd33ec7aec8eec419900012921c85c05c31c8484dc2505f1d4",
+ "fits": [
+  {
+   "label": "CENTER0-standard",
+   "tol": 1e-10,
+   "max_sweeps": 10,
+   "norm": 3.1235623479062846e-07,
+   "wall_s": 1.0917809740058146
+  },
+  {
+   "label": "CENTER0-tight1",
+   "tol": 1e-18,
+   "max_sweeps": 20,
+   "norm": 3.1235623460514747e-07,
+   "wall_s": 4.964857005979866
+  },
+  {
+   "label": "CENTER0-tight2",
+   "tol": 1e-18,
+   "max_sweeps": 20,
+   "norm": 3.1235623455981156e-07,
+   "wall_s": 5.05353204801213
+  },
+  {
+   "label": "CENTER2-standard",
+   "tol": 1e-10,
+   "max_sweeps": 10,
+   "norm": 3.1235623455433814e-07,
+   "wall_s": 1.2331368410377763
+  },
+  {
+   "label": "CENTER2-tight1",
+   "tol": 1e-18,
+   "max_sweeps": 20,
+   "norm": 3.1235623443827663e-07,
+   "wall_s": 3.7917557380278595
+  },
+  {
+   "label": "CENTER2-tight2",
+   "tol": 1e-18,
+   "max_sweeps": 20,
+   "norm": 3.123562344588095e-07,
+   "wall_s": 4.407092242967337
+  }
+ ],
+ "comparisons": [
+  {
+   "label": "standard_center_spread",
+   "norm": 8.14383433545104e-16,
+   "direct_sum_tensor_bytes": 2200,
+   "truncated": false,
+   "determinant_expansion": false,
+   "scope": "Norm of supplied real MPS combination only; not an operator or derivative error bound",
+   "rhs_component_difference": 1.628766867090208e-15
+  },
+  {
+   "label": "tight_center_spread",
+   "norm": 1.8954823191227604e-15,
+   "direct_sum_tensor_bytes": 1376,
+   "truncated": false,
+   "determinant_expansion": false,
+   "scope": "Norm of supplied real MPS combination only; not an operator or derivative error bound",
+   "rhs_component_difference": 3.790964638245521e-15
+  },
+  {
+   "label": "center0_additional_sweep_change",
+   "norm": 4.931059243086985e-16,
+   "direct_sum_tensor_bytes": 1376,
+   "truncated": false,
+   "determinant_expansion": false,
+   "scope": "Norm of supplied real MPS combination only; not an operator or derivative error bound",
+   "rhs_component_difference": 9.86211848617397e-16
+  },
+  {
+   "label": "last_center_additional_sweep_change",
+   "norm": 6.657370028313603e-16,
+   "direct_sum_tensor_bytes": 1376,
+   "truncated": false,
+   "determinant_expansion": false,
+   "scope": "Norm of supplied real MPS combination only; not an operator or derivative error bound",
+   "rhs_component_difference": 1.3314740056627207e-15
+  },
+  {
+   "label": "center0_standard_to_tight",
+   "norm": 1.284481853085585e-15,
+   "direct_sum_tensor_bytes": 1376,
+   "truncated": false,
+   "determinant_expansion": false,
+   "scope": "Norm of supplied real MPS combination only; not an operator or derivative error bound",
+   "rhs_component_difference": 2.56896370617117e-15
+  }
+ ],
+ "wall_s": 39.349642995977774,
+ "allocation": {
+  "job_id": "50466979",
+  "state": "RUNNING",
+  "cpus": 2,
+  "requested_threads": 2
+ },
+ "restoration": {
+  "reference": "archived/pi4_corrected_v1",
+  "source_npz_sha256": "0a2b8a1c2c74d736a587a1d4febf1b10e95eedabc9cbb0c5783cb9dd1e0e4a65",
+  "root_archive_sha256": "238a76b88dc2a9480683764e930a3fd1395a59b9b501061a7e126cd68b3a10cb",
+  "max_energy_identity_error_Eh": 5.684341886080802e-14,
+  "root_norms": [
+   0.9999999999999902,
+   0.9999999999999996,
+   1.0000000000000004
+  ],
+  "orbital_gradient_norm": 5.274248928456052e-07,
+  "orbital_gradient_tolerance": 1e-06,
+  "reference_root_gram": [
+   [
+    0.9999999999999902,
+    1.429412144204889e-15,
+    3.7470027081099033e-16
+   ],
+   [
+    1.3739009929736312e-15,
+    0.9999999999999996,
+    6.314393452555578e-16
+   ],
+   [
+    3.608224830031759e-16,
+    6.522560269672795e-16,
+    1.0000000000000004
+   ]
+  ],
+  "root_orthogonality_error": 1.4294121442048963e-15,
+  "root_orthogonality_tolerance": 1e-06,
+  "orbital_reoptimization_performed": false,
+  "ci_reoptimization_performed": false,
+  "stationarity_source": "RDMs of the stored REFROOT MPSs; no CASCI refresh",
+  "dense_bridge": {
+   "dense_bridge_used": false,
+   "calls": []
+  }
+ },
+ "M": 128,
+ "fixed_shift_Eh": -3.289400389121053,
+ "shift_scope": "One measured shift shared by both center experiments; independent full cold reconstruction still required later.",
+ "input_gauge_checks": [
+  {
+   "center": 0,
+   "norm": 7.678419160165772e-16,
+   "dot": 2
+  },
+  {
+   "center": 2,
+   "norm": 3.1274105996973164e-16,
+   "dot": 2
+  }
+ ],
+ "native_decomposition": [
+  {
+   "label": "CENTER0",
+   "index": 1,
+   "original_decomposition": "DecompositionTypes.DensityMatrix",
+   "selected_decomposition": "DecompositionTypes.SVD",
+   "cutoff": 0.0,
+   "rank": 128,
+   "tolerance": 1e-18,
+   "max_sweeps": 20,
+   "inverse_MPO": false,
+   "noise": false
+  },
+  {
+   "label": "CENTER0",
+   "index": 2,
+   "original_decomposition": "DecompositionTypes.DensityMatrix",
+   "selected_decomposition": "DecompositionTypes.SVD",
+   "cutoff": 0.0,
+   "rank": 128,
+   "tolerance": 1e-18,
+   "max_sweeps": 20,
+   "inverse_MPO": false,
+   "noise": false
+  },
+  {
+   "label": "CENTER2",
+   "index": 1,
+   "original_decomposition": "DecompositionTypes.DensityMatrix",
+   "selected_decomposition": "DecompositionTypes.SVD",
+   "cutoff": 0.0,
+   "rank": 128,
+   "tolerance": 1e-18,
+   "max_sweeps": 20,
+   "inverse_MPO": false,
+   "noise": false
+  },
+  {
+   "label": "CENTER2",
+   "index": 2,
+   "original_decomposition": "DecompositionTypes.DensityMatrix",
+   "selected_decomposition": "DecompositionTypes.SVD",
+   "cutoff": 0.0,
+   "rank": 128,
+   "tolerance": 1e-18,
+   "max_sweeps": 20,
+   "inverse_MPO": false,
+   "noise": false
+  }
+ ],
+ "rhs_difference_tolerance": 1e-11,
+ "dense_bridge": {
+  "dense_bridge_used": false,
+  "calls": []
+ },
+ "scope": "Component fit sensitivity only. No residual certificate, source archive rebase, response continuation or derivative is authorized by this result alone."
+}

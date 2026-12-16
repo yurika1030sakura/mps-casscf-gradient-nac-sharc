@@ -1,0 +1,169 @@
+{
+ "tool": "prod_driver.py",
+ "engine": {
+  "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "manifest_files_checked": 703,
+  "manifest_mismatches": []
+ },
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "threads": 16,
+ "reference_sha256": {
+  "reference.npz": "baa14a397ddba75304e2d055014f1c9fc8dded4eada5e2f8c10bc6d8843c1ea7",
+  "reference_mps.tar.gz": "6151b09b30017d81a83357ea7db0e1eba101414da7d96919f16da35b9a51b209",
+  "result.json": "2ec0725f8a0f7aae0cd6d54284e5697cbc9a29e91cc0d4c1704040e66f024818"
+ },
+ "response_M": 512,
+ "inner_rank": 256,
+ "tol": 1e-05,
+ "max_iter": 8,
+ "restart": 8,
+ "check_every": 1,
+ "preconditioner": {
+  "kind": "block_factorization",
+  "inner_rank": 256,
+  "ci_max_iter": null,
+  "ci_rtol": null,
+  "ci_inner_solver": "multiply",
+  "ci_sweeps": 2,
+  "ci_local_threshold": 1e-12,
+  "orbital_dim": 4541,
+  "orbital_rank": 4541,
+  "orbital_solver": "dense",
+  "orbital": {
+   "kind": "regularized_dense_pseudoinverse"
+  },
+  "setup_wall_s": 237.5925551140681,
+  "calls": 8,
+  "application_wall_s": 965.9260842334479,
+  "ci_stats": {
+   "n_slot_solves": 24,
+   "rhs_norm_min": 0.00516868690318969,
+   "rhs_norm_max": 0.7991010612684717,
+   "normalized_slot_solves": 24,
+   "n_multiply": 24
+  }
+ },
+ "solver_options": {
+  "tol": 1e-05,
+  "max_iter": 8,
+  "restart": 8,
+  "check_every": 1,
+  "inner_rank": 256,
+  "ci_max_iter": 8,
+  "ci_rtol": 0.05,
+  "ci_inner_solver": "multiply",
+  "orbital_solver": "dense",
+  "residual_direction": "exact_normalized",
+  "exact_import_validation": true,
+  "precondition": "engine block_factorization"
+ },
+ "complete": true,
+ "iterations": 8,
+ "stop_reason": "max_iter",
+ "final_true_residual_relative": 0.0006257974423480969,
+ "converged_to_tol": false,
+ "peak_rss_gib": 4.750530242919922,
+ "solve_wall_s": 6362.69498043973,
+ "total_wall_s": 6432.583575746976,
+ "stages": {
+  "reference_restore": {
+   "calls": 1,
+   "wall_s": 43.646013273857534,
+   "cpu_s": 433.632144,
+   "effective_cores": 9.935206253069872
+  },
+  "response_setup": {
+   "calls": 1,
+   "wall_s": 2.096665215678513,
+   "cpu_s": 4.241530999999952,
+   "effective_cores": 2.022989158346545
+  },
+  "checkpoint_io": {
+   "calls": 7,
+   "wall_s": 14.923295428045094,
+   "cpu_s": 13.033265000005485,
+   "effective_cores": 0.8733503308868558
+  },
+  "derivative_assembly": {
+   "calls": 7,
+   "wall_s": 1292.8267398225144,
+   "cpu_s": 11884.808989000008,
+   "effective_cores": 9.192886117618215
+  },
+  "response_solve": {
+   "calls": 1,
+   "wall_s": 6362.688736866228,
+   "cpu_s": 76284.79905,
+   "effective_cores": 11.989396653649921
+  }
+ },
+ "runtime": {
+  "slurm_job_id": "1647576"
+ },
+ "meter": {
+  "effective_cores_total": 11.905473932951068
+ },
+ "solver_history": [
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 256,
+    "true_residual_relative": 0.0011729283250301041
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 512,
+    "true_residual_relative": 0.0007316930925257724
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 512,
+    "true_residual_relative": 0.0006512186776880092
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 512,
+    "true_residual_relative": 0.0006335079823477506
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 512,
+    "true_residual_relative": 0.0006269504172392759
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 512,
+    "true_residual_relative": 0.0006258276022168108
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 512,
+    "true_residual_relative": 0.0006257974423480969
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 512,
+    "true_residual_relative": 0.0006259864519695265
+   }
+  }
+ ]
+}

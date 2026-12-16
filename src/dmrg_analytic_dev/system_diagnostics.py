@@ -28,6 +28,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any, List, Optional
+import math
+import numpy as np
 
 PASS, WARN, FAIL = "PASS", "WARN", "FAIL"
 _RANK = {PASS: 0, WARN: 1, FAIL: 2}
@@ -125,10 +127,48 @@ def assess_point(
     """
     h = SystemHealth()
 
+    thresholds = dict(s2_tol=s2_tol, gap_warn=gap_warn, sigma_warn=sigma_warn,
+                      sigma_fail=sigma_fail, response_residual_tol=response_residual_tol,
+                      leakage_tol=leakage_tol, fci_free_threshold=fci_free_threshold,
+                      discarded_weight_warn=discarded_weight_warn)
+    for name, value in thresholds.items():
+        if not math.isfinite(float(value)) or float(value) <= 0:
+            raise ValueError(f"{name} must be positive and finite")
+    if not sigma_fail <= sigma_warn <= 1:
+        raise ValueError("Require 0 < sigma_fail <= sigma_warn <= 1")
+
+    def finite(value):
+        try:
+            return not isinstance(value, (bool, np.bool_)) and math.isfinite(float(value))
+        except (TypeError, ValueError):
+            return False
+
+    # NaN comparisons are false, so a threshold-only implementation can mark
+    # missing numerical evidence PASS. Validate supplied measurements first.
+    invalid = []
+    for name, value, nonnegative in [
+            ("gap_eh", gap_eh, False),
+            ("active_subspace_sigma_min", active_subspace_sigma_min, True),
+            ("response_true_residual_rel", response_true_residual_rel, True),
+            ("root_projector_leakage", root_projector_leakage, True),
+            ("det_dim", det_dim, True),
+            ("discarded_weight", discarded_weight, True)]:
+        if value is not None and (not finite(value) or (nonnegative and float(value) < 0)):
+            invalid.append((name, value))
+    if s2_per_state is not None and (not len(s2_per_state) or not all(finite(x) for x in s2_per_state)):
+        invalid.append(("s2_per_state", s2_per_state))
+    for name, value in invalid:
+        h.add(name, FAIL, repr(value), "Nonfinite, malformed or invalid diagnostic measurement")
+    if invalid:
+        return h
+
     for flag, name in [(scf_converged, "scf_converged"),
                        (casscf_converged, "casscf_converged"),
                        (response_converged, "response_converged")]:
         if flag is not None:
+            if not isinstance(flag, (bool, np.bool_)):
+                h.add(name, FAIL, repr(flag), "Convergence must be a measured boolean")
+                continue
             h.add(name, PASS if flag else FAIL, bool(flag),
                   "converged" if flag else "did NOT converge — result unreliable")
 
@@ -143,7 +183,7 @@ def assess_point(
                   f"a root left the target spin sector (S^2 target {tgt:.3g}, "
                   f"max dev {worst:.2e}); enforce fix_spin / SU2 twos")
 
-    if gap_eh is not None and gap_eh < gap_warn:
+    if gap_eh is not None and abs(gap_eh) < gap_warn:
         h.add("near_degeneracy", WARN, float(gap_eh),
               f"gap {gap_eh:.2e} Eh < {gap_warn:.1e}: adiabatic labels are "
               f"gauge-dependent; use the subspace-continuity diagnostic, not root identity")
@@ -176,6 +216,10 @@ def assess_point(
               + ("within" if lk <= leakage_tol else "EXCEEDS") + f" tol {leakage_tol:.1e}")
 
     if det_dim is not None and dense_bridge_used is not None:
+        if not isinstance(dense_bridge_used, (bool, np.bool_)):
+            h.add("fci_free_integrity", FAIL, repr(dense_bridge_used),
+                  "Dense-bridge usage must be a boolean measurement")
+            return h
         beyond = det_dim >= fci_free_threshold
         if beyond and dense_bridge_used:
             h.add("fci_free_integrity", FAIL, True,
@@ -193,4 +237,7 @@ def assess_point(
         h.add("bond_dimension", PASS, float(discarded_weight),
               f"discarded weight {discarded_weight:.2e}")
 
+    if not h.checks:
+        h.add("diagnostic_coverage", FAIL, None,
+              "No diagnostic evidence supplied; no validation was performed")
     return h

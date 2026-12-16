@@ -1,0 +1,77 @@
+{
+ "complete": true,
+ "comparison_qualified": true,
+ "job": "47362945",
+ "engine_commit": "bfe7d80efd40e33876d4bac74ac32c4f4e85eb09",
+ "plan_sha256": "c4fe1c269d700078337dff11ee1f6f1948ea6d95888a110e9542f603b86675c3",
+ "C8_gate_sha256": "880bd96a87e8a924b4593cde7ef0ce669368138cb710e711f26036fe0346474a",
+ "records": [
+  {
+   "index": 0,
+   "method": "adaptive",
+   "source": "archived/0_adaptive",
+   "returncode": 0,
+   "qualified": true,
+   "whole_process_wall_s": 1016.6168329089996,
+   "result_sha256": "9a823cdf940fe6eb1d20a6410ee487b4ac2fd5a67574683151534ac243c32266",
+   "error": null,
+   "execution_wall_s": 1011.1889677030267,
+   "process_cpu_s": 1815.8519918880002,
+   "FCI_max_error": 5.390683264355767e-10,
+   "full_relative": 7.2627146818129985e-09,
+   "higher_relative": 1.2040411136794085e-07
+  },
+  {
+   "index": 1,
+   "method": "flexible",
+   "source": "archived/1_flexible",
+   "returncode": 0,
+   "qualified": true,
+   "whole_process_wall_s": 454.02797925297637,
+   "result_sha256": "6c0153fa7cbd6c13affad3b6741f12eb0158b26244fa33ce2ba45a658b3b8645",
+   "error": null,
+   "execution_wall_s": 450.24783681798726,
+   "process_cpu_s": 814.684312392,
+   "FCI_max_error": 5.396108004873668e-10,
+   "full_relative": 2.2449514683382706e-09,
+   "higher_relative": 5.1979478149472376e-08
+  },
+  {
+   "index": 2,
+   "method": "flexible",
+   "source": "archived/2_flexible",
+   "returncode": 0,
+   "qualified": true,
+   "whole_process_wall_s": 494.0266715970356,
+   "result_sha256": "c296595c401023e3b61ed588c50614d98b7b7b8a592c35981f5717fe052f6a97",
+   "error": null,
+   "execution_wall_s": 489.8329447329743,
+   "process_cpu_s": 852.9089138659999,
+   "FCI_max_error": 5.39615858073661e-10,
+   "full_relative": 2.2448814810433715e-09,
+   "higher_relative": 5.48094891286747e-08
+  },
+  {
+   "index": 3,
+   "method": "adaptive",
+   "source": "archived/3_adaptive",
+   "returncode": 0,
+   "qualified": true,
+   "whole_process_wall_s": 1076.8787821060396,
+   "result_sha256": "6c7d6ded72adf6c3cc32c693a7d28b56804ba8fa524a21347887134be1a8ef28",
+   "error": null,
+   "execution_wall_s": 1071.90704443102,
+   "process_cpu_s": 1868.334101622,
+   "FCI_max_error": 5.390728922277654e-10,
+   "full_relative": 7.262982197452127e-09,
+   "higher_relative": 1.1384614591227068e-07
+  }
+ ],
+ "active_case": null,
+ "median_execution_wall_s": {
+  "flexible": 470.0403907754808,
+  "adaptive": 1041.5480060670234
+ },
+ "adaptive_over_flexible": 2.2158691604112137,
+ "scope": "One C8 gradient/reference, two repeats per method on one node; no large-space or universal speedup claim."
+}

@@ -1,0 +1,31 @@
+{
+ "path": "data/runs/C8_ladder/grad_M256/derivatives/iter_004.npz",
+ "sha256": "4b6541c234f86e14c4eb551dc23f3081f365fa8f19a477333170256260fec150",
+ "norm": 0.04830142146889934,
+ "max_abs": 0.01958732873948639,
+ "translation_sum": [
+  1.5756927013166333e-14,
+  1.569577801063815e-14,
+  -2.1851735008852433e-24
+ ],
+ "iteration": 4,
+ "label": "iter_004",
+ "response_M": 256,
+ "quantity": "gradient",
+ "state": 0,
+ "pair": null,
+ "true_residual_relative": 1.3572774554481933e-08,
+ "root_projector_leakage": 1.2151534661310193e-17,
+ "assembly_wall_s": 18.698167878203094,
+ "wall_since_start_s": 433.96778795775026,
+ "reference": "inputs/C8/mps",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "1289123",
+ "comparison_to_target": {
+  "kind": "gradient",
+  "max_abs_error": 7.25477762933413e-10,
+  "L2_error": 1.4345472538154214e-09,
+  "target_max_abs": 0.01958732855346778
+ },
+ "change_vs_previous_iterate_max_abs": 4.0141559798367865e-09
+}

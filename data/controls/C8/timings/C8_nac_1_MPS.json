@@ -1,0 +1,27 @@
+{
+ "engine_commit": "cb71f7f76522fc324809bb5e7200d1af1d2750dd",
+ "complete": true,
+ "passed": true,
+ "timings": {
+  "reference_restoration_and_validation": {
+   "wall_s": 0.8646676300559193,
+   "cpu_s": 1.4963355649999999
+  },
+  "primary_derivative": {
+   "wall_s": 128.5361636520829,
+   "cpu_s": 233.232457605
+  },
+  "extra_response_audits": {
+   "wall_s": 16.529348897980526,
+   "cpu_s": 31.401255166999988
+  },
+  "response_artifact_export": {
+   "wall_s": 0.3924256309401244,
+   "cpu_s": 0.37212178499999027
+  }
+ },
+ "quantity": "nac",
+ "method": "MPS",
+ "threads": 2,
+ "peak_process_rss_KiB": 352332
+}

@@ -1,0 +1,31 @@
+{
+ "path": "data/runs/p1p2_20261211/P1a_C12/M256/cells/grad_s1_Mz512/derivatives/iter_006.npz",
+ "sha256": "a6dd5a6848dead44c883892506a5f28c9b91ed893e1b3870a446987a3d8b2348",
+ "norm": 0.4771149237709975,
+ "max_abs": 0.17679888568561464,
+ "translation_sum": [
+  -3.9186535960578084e-14,
+  2.0539125955565396e-15,
+  1.322890155771691e-26
+ ],
+ "iteration": 6,
+ "label": "iter_006",
+ "response_M": 512,
+ "quantity": "gradient",
+ "state": 1,
+ "pair": null,
+ "true_residual_relative": 8.593598625491495e-06,
+ "root_projector_leakage": 9.900121087508262e-18,
+ "assembly_wall_s": 37.98996886797249,
+ "wall_since_start_s": 1579.8472646120936,
+ "reference": "data/runs/fci_benchmark_20261211/C12_sto3g/ref",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "1656636",
+ "comparison_to_target": {
+  "kind": "gradient",
+  "max_abs_error": 1.4857212404795206e-09,
+  "L2_error": 3.6242169876715037e-09,
+  "target_max_abs": 0.17679888449895506
+ },
+ "change_vs_previous_iterate_max_abs": 3.5933367392715354e-10
+}

@@ -1,0 +1,34 @@
+{
+ "engine_commit": "cb71f7f76522fc324809bb5e7200d1af1d2750dd",
+ "complete": true,
+ "passed": true,
+ "timings": {
+  "reference_restoration_and_validation": {
+   "wall_s": 0.5325471039395779,
+   "cpu_s": 0.8173911260000001
+  },
+  "primary_derivative": {
+   "wall_s": 20.877195777138695,
+   "cpu_s": 27.789765518
+  },
+  "extra_response_audits": {
+   "wall_s": 0.11351535213179886,
+   "cpu_s": 0.22057338700000173
+  }
+ },
+ "fci_reapplication": {
+  "complete": true,
+  "response_dimension": 15461,
+  "same_operator_residual_norm": 1.872804427832549e-12,
+  "fresh_operator_residual_norm": 1.8723139795807e-12,
+  "fresh_rhs_norm": 0.02482253680044672,
+  "fresh_relative_residual": 7.542798685857946e-11,
+  "target": 1e-08,
+  "passed": true,
+  "scope": "projected SA-CASSCF Lagrange equation from installed PySCF"
+ },
+ "quantity": "nac",
+ "method": "FCI",
+ "threads": 2,
+ "peak_process_rss_KiB": 260944
+}

@@ -1,0 +1,157 @@
+{
+  "commit": "78c58754bc6de0882a401d6197ad4b1637ab37b6",
+  "runtime": {
+    "benchmarks/reproducible_derivatives/run_pi_displacement.py": {
+      "path": "src/versions/78c5875/run_pi_displacement.py",
+      "sha256": "5219f53c6bbf04cf25e7773890363fe13f64a8555fd7f580a240b0f3d062c11f"
+    },
+    "benchmarks/reproducible_derivatives/run_pi_reference.py": {
+      "path": "src/versions/78c5875/run_pi_reference.py",
+      "sha256": "4c4e29aa9178162e7bc1111c349322b392ad12c4395f7bc39bf2a0221a68736f"
+    },
+    "sharc_interface/SHARC_PYSCF_ext.py": {
+      "path": "src/versions/78c5875/SHARC_PYSCF_ext.py",
+      "sha256": "5a0687c1a7250790ddf4b24c3ac6909f453c95c040da4e5c8981e588205640c5"
+    },
+    "sharc_interface/analytic_cp_sharc.py": {
+      "path": "src/versions/78c5875/analytic_cp_sharc.py",
+      "sha256": "8407ceb42ac76178897e4f653784dc69250b5eaf7a30f43bfc61084f65e0d294"
+    },
+    "sharc_interface/dmrg_gap_gradient_driver.py": {
+      "path": "sharc_interface/dmrg_gap_gradient_driver.py",
+      "sha256": "9f4744c025fefb8c132423030baaf8220da4ee0582978962037a8fdcb2891e5a"
+    },
+    "sharc_interface/dmrg_sharc_bridge.py": {
+      "path": "sharc_interface/dmrg_sharc_bridge.py",
+      "sha256": "025e4b7bb5d2a84ba147ac95766fe5e7c87c42ca14c56e5482ce0c747bf65244"
+    },
+    "sharc_interface/make_geom_veloc.py": {
+      "path": "sharc_interface/make_geom_veloc.py",
+      "sha256": "eaa116153f23e558d923465dfafdba551d3d030695a661b4901be9e72b714ef7"
+    },
+    "sharc_interface/make_init_chk.py": {
+      "path": "sharc_interface/make_init_chk.py",
+      "sha256": "65ff249712d6512427ccc4732734155af185e5d2a3b82f65cb5eaac9f69890dc"
+    },
+    "sharc_interface/summarize_sharc_smoke.py": {
+      "path": "sharc_interface/summarize_sharc_smoke.py",
+      "sha256": "5a4479d258e13a888d1242a7907b91238f8571d55ac4f92cd510624671b5d466"
+    },
+    "sharc_interface/validate_dmrg_multistate_backend.py": {
+      "path": "sharc_interface/validate_dmrg_multistate_backend.py",
+      "sha256": "24e36e07d91e2061245abe2da182d419e8e2e68d690c9508a47d3968cb14e956"
+    },
+    "src/dmrg_analytic_dev/__init__.py": {
+      "path": "src/dmrg_analytic_dev/__init__.py",
+      "sha256": "ff55ea66bb8de844349f3cffaa66ebf91ac046a6a9f4e51aa21c982b6dac64bd"
+    },
+    "src/dmrg_analytic_dev/active_space.py": {
+      "path": "src/dmrg_analytic_dev/active_space.py",
+      "sha256": "4aa9cf6c1d327de5b2432ca3b4a82956cfd57c9e0cb93c626cd9ef9f68c4657f"
+    },
+    "src/dmrg_analytic_dev/auto_response.py": {
+      "path": "src/versions/78c5875/auto_response.py",
+      "sha256": "12bad15c8cbb86a872e006ac3645ce546bf0691c1dbcee94c3ef232e8fa0dd51"
+    },
+    "src/dmrg_analytic_dev/casci_derivative_coupling.py": {
+      "path": "src/dmrg_analytic_dev/casci_derivative_coupling.py",
+      "sha256": "1fb3ab3d111e76212cc63abac9e57863739e5b9caa93507a5666104c0c9a11e8"
+    },
+    "src/dmrg_analytic_dev/casscf_convergence.py": {
+      "path": "src/dmrg_analytic_dev/casscf_convergence.py",
+      "sha256": "c98141389622fbdde3257d43adab95c3084e7bb8194655714f2973a2a01c0ac4"
+    },
+    "src/dmrg_analytic_dev/certified_engine.py": {
+      "path": "src/versions/78c5875/certified_engine.py",
+      "sha256": "e569ff43849bb6326e802a7110c1a75236335dc57c6f4fb0c9559d0ec1da900c"
+    },
+    "src/dmrg_analytic_dev/certified_response.py": {
+      "path": "src/versions/da4607a/certified_response.py",
+      "sha256": "f690cac5d1ab30f25b187d2c3f89136e10cdb1557c2c9530b6e39fc6433fd950"
+    },
+    "src/dmrg_analytic_dev/cp_casscf_response.py": {
+      "path": "src/dmrg_analytic_dev/cp_casscf_response.py",
+      "sha256": "79887e7aacd9d07547d4f3f18733a1cbf3581c8111ded2c788e2f44833c95f56"
+    },
+    "src/dmrg_analytic_dev/cp_dmrg_response_mps.py": {
+      "path": "src/dmrg_analytic_dev/cp_dmrg_response_mps.py",
+      "sha256": "fff2cfb51106fd38894959dea1d9b9ce8f5af898d811f4718a5796c1193b75bc"
+    },
+    "src/dmrg_analytic_dev/cp_dmrg_response_mps_krylov.py": {
+      "path": "src/versions/78c5875/cp_dmrg_response_mps_krylov.py",
+      "sha256": "1e1af79627c0bd7a29139383f936463a8686033e200f84653108f9a6549a329b"
+    },
+    "src/dmrg_analytic_dev/cross_geometry_overlap.py": {
+      "path": "src/dmrg_analytic_dev/cross_geometry_overlap.py",
+      "sha256": "ef1df99851c113b65c3b2f902dfa49bc8cd3fb7365bcbcb61c23bcf83addc797"
+    },
+    "src/dmrg_analytic_dev/dmrg_fcisolver.py": {
+      "path": "src/versions/bfe7d80/dmrg_fcisolver.py",
+      "sha256": "0c035c19b1e5ff244553b795d005e11837d83df68523d0372b349110be6ebbad"
+    },
+    "src/dmrg_analytic_dev/dmrg_sharc_preflight.py": {
+      "path": "src/dmrg_analytic_dev/dmrg_sharc_preflight.py",
+      "sha256": "a7731c83dad7b2768f02a49023382d79f3a19a9c76239c1444115758f45fbb8f"
+    },
+    "src/dmrg_analytic_dev/fci_free_guard.py": {
+      "path": "src/dmrg_analytic_dev/fci_free_guard.py",
+      "sha256": "a425aa0de4c5307a7b4f580039fbd64ce5ba76dfbcc8aa65fab6f0e09c8487d3"
+    },
+    "src/dmrg_analytic_dev/fci_sacasscf_nac_baseline.py": {
+      "path": "src/dmrg_analytic_dev/fci_sacasscf_nac_baseline.py",
+      "sha256": "d088f01a85b64f41704fd276a33ed23b497cba229dde6544231ece9add47d080"
+    },
+    "src/dmrg_analytic_dev/fd_validation.py": {
+      "path": "src/dmrg_analytic_dev/fd_validation.py",
+      "sha256": "f5b1099cdca6544d47e83726ec17dceff04b0707a040928328f6f22a44e8f3a8"
+    },
+    "src/dmrg_analytic_dev/mps_dense_bridge.py": {
+      "path": "src/versions/bfe7d80/mps_dense_bridge.py",
+      "sha256": "848bb3da5de4563083b41d9c764bf0426fc1ede0b8a4f27e6d9a5da21e36332b"
+    },
+    "src/dmrg_analytic_dev/mps_lagrange_assembly.py": {
+      "path": "src/dmrg_analytic_dev/mps_lagrange_assembly.py",
+      "sha256": "7e2dea2a1ce0c60fd61ef6480713a9ab26f3585429950a3cac1990171dacdb9f"
+    },
+    "src/dmrg_analytic_dev/nac_validation.py": {
+      "path": "src/dmrg_analytic_dev/nac_validation.py",
+      "sha256": "5f16154d063a9f8885659d24e7c3d098fa87ff968a66fbf2181d9df891563dac"
+    },
+    "src/dmrg_analytic_dev/overlap_fci_reference.py": {
+      "path": "src/dmrg_analytic_dev/overlap_fci_reference.py",
+      "sha256": "af56baa360d13af58d983b689f68cf98218046929b021c253240288f6ba8b95e"
+    },
+    "src/dmrg_analytic_dev/response_checkpoint.py": {
+      "path": "src/versions/78c5875/response_checkpoint.py",
+      "sha256": "b233cb7c0a7271481ba614e23139e13669be47bfc8e0b49e9e3939778d8af62b"
+    },
+    "src/dmrg_analytic_dev/response_timing_log.py": {
+      "path": "src/dmrg_analytic_dev/response_timing_log.py",
+      "sha256": "2daa6f1ba54a210d8a7c58abca9de0f15bb7ced1718376995202f44ca193614b"
+    },
+    "src/dmrg_analytic_dev/single_site_sigma.py": {
+      "path": "src/versions/bfe7d80/single_site_sigma.py",
+      "sha256": "7acee038a93cdc9fcbfea6515f27e0da089425d47628078fd97d1ac72a219ec1"
+    },
+    "src/dmrg_analytic_dev/site_replacement_density.py": {
+      "path": "src/dmrg_analytic_dev/site_replacement_density.py",
+      "sha256": "b508b9432338e5c367d12ef46df14e74cc5befa5242b7dc7a9beb4945eea6cfe"
+    },
+    "src/dmrg_analytic_dev/sweep_coupled_response.py": {
+      "path": "src/versions/78c5875/sweep_coupled_response.py",
+      "sha256": "83a3baf74bf4bc8ff5b8b72420681c9458509e1f2d39f61ce48cca228e71bca9"
+    },
+    "src/dmrg_analytic_dev/system_diagnostics.py": {
+      "path": "src/dmrg_analytic_dev/system_diagnostics.py",
+      "sha256": "41c14470516e106272e949d1446097497c2da3ef3c45a7e9c7b8e39812e0dca9"
+    },
+    "benchmarks/large_active_space/run_cas_directional_fd.py": {
+      "path": "benchmarks/large_active_space/run_cas_directional_fd.py",
+      "sha256": "a477938508819b8db8cf1ddd2aef4840ee5885f0cd4a5964ea4ae232dfff37e4"
+    },
+    "benchmarks/large_active_space/run_polyene_beyond_fci.py": {
+      "path": "benchmarks/large_active_space/run_polyene_beyond_fci.py",
+      "sha256": "7c7330b2e9ddb24125825e8ab305f9aa7adf904b789a1453aacb7a7679d3515f"
+    }
+  }
+}

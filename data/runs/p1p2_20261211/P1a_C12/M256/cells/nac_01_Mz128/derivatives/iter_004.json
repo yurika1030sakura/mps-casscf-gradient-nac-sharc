@@ -1,0 +1,36 @@
+{
+ "path": "data/runs/p1p2_20261211/P1a_C12/M256/cells/nac_01_Mz128/derivatives/iter_004.npz",
+ "sha256": "79bcfae3f53a129ba28a5aa2a11622b1e5c27a92defe39bf34e7fc561f46c42f",
+ "norm": 0.827277991667593,
+ "max_abs": 0.3641109622280165,
+ "translation_sum": [
+  4.208348846674757e-10,
+  2.0580729118537325e-10,
+  2.0178739716051788e-15
+ ],
+ "iteration": 4,
+ "label": "iter_004",
+ "response_M": 128,
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "true_residual_relative": 7.044700721563884e-05,
+ "root_projector_leakage": 7.394597629530042e-18,
+ "assembly_wall_s": 43.47541194409132,
+ "wall_since_start_s": 505.8601711727679,
+ "reference": "data/runs/fci_benchmark_20261211/C12_sto3g/ref",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "1656608",
+ "comparison_to_target": {
+  "kind": "NAC (global phase aligned)",
+  "phase": 1,
+  "L2_error": 2.6646494167593123e-07,
+  "max_abs_error": 1.1426827423166586e-07,
+  "target_L2": 0.8272780978196368,
+  "relative_L2_error": 3.2209838792810144e-07
+ },
+ "change_vs_previous_iterate_max_abs": 1.4357888766802773e-07
+}

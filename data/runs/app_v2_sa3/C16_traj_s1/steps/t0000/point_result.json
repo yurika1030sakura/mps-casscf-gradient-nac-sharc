@@ -1,0 +1,69 @@
+{
+ "step": "t0000",
+ "tag": "T0000",
+ "e_states": [
+  -609.0115966553282,
+  -608.8365650539627,
+  -608.8159831213761
+ ],
+ "displacement_from_prev_bohr": null,
+ "cross_geometry_warm_start": false,
+ "overlap_prev_new": null,
+ "overlap_diag_abs": null,
+ "root_signs_applied": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "root_character_swap": null,
+ "active_sigma_min_vs_seed": 0.9999999999852659,
+ "ref_build_wall_s": 177.30031728744507,
+ "dmrg_warm_start": false,
+ "quantities": {
+  "g1": {
+   "derivative": "g1",
+   "residual": 0.0003698107691814438,
+   "accepted_loose": false,
+   "stop": "derivative_converged",
+   "iterations": 2,
+   "initial_residual": 0.9999999999999967,
+   "solve_wall_s": 1101.7231314759701,
+   "total_wall_s": 1120.108987281099,
+   "peak_rss_gib": 2.9097862243652344,
+   "engine": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+   "source_sha256": "181c57037550729370b349c63c879cac99b847bab5016b5fb22827db48dac5ab"
+  },
+  "nac": {
+   "derivative": "nac",
+   "residual": 0.0001717993048465226,
+   "accepted_loose": false,
+   "stop": "derivative_converged",
+   "iterations": 3,
+   "initial_residual": 0.9999999999999971,
+   "solve_wall_s": 1293.1702409703285,
+   "total_wall_s": 1311.6223625075072,
+   "peak_rss_gib": 2.907958984375,
+   "engine": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+   "source_sha256": "8a57c7c991044609b230bb19d3126c3e1298e1fc75c129f10aaee9d55c047bf4"
+  }
+ },
+ "point_wall_s_this_run": 1503.4791400283575,
+ "reference": {
+  "engine": {
+   "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0"
+  },
+  "nroots": 3,
+  "state_m": 256,
+  "threads": 32,
+  "e_states": [
+   -609.0115966553282,
+   -608.8365650539627,
+   -608.8159831213761
+  ],
+  "root_signs_applied": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+}

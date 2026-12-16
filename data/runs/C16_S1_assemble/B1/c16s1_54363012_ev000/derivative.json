@@ -1,0 +1,112 @@
+{
+ "label": "c16s1_54363012_ev000",
+ "source": "push_20261020/C16_S1_driver_v2/run_54363012/case/checkpoints/event_000",
+ "quantity": "gradient",
+ "state": 1,
+ "pair": null,
+ "response_M": 3072,
+ "stages": {
+  "load": {
+   "calls": 1,
+   "wall_s": 0.307937603443861,
+   "cpu_s": 0.16278799999997773,
+   "effective_cores": 0.5286395626237801
+  },
+  "zero_check": {
+   "calls": 1,
+   "wall_s": 0.3575874101370573,
+   "cpu_s": 3.75014299999998,
+   "effective_cores": 10.487346292652228
+  },
+  "assembly": {
+   "calls": 1,
+   "wall_s": 88.27766245603561,
+   "cpu_s": 934.7595160000001,
+   "effective_cores": 10.588856682351922
+  }
+ },
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "reference": "inputs/C16/mps",
+ "job": "1289084",
+ "input": {
+  "source": "push_20261020/C16_S1_driver_v2/run_54363012/case/checkpoints/event_000",
+  "kappa_file": "push_20261020/C16_S1_driver_v2/run_54363012/case/checkpoints/event_000/finalresp.npz",
+  "kappa_sha256": "509d3a346e7b61d909df81abdc1a17c4297d8684dd1a9e029a7690f3c5f626fe",
+  "archive": "push_20261020/C16_S1_driver_v2/run_54363012/case/checkpoints/event_000/response_mps.tar.gz",
+  "archive_sha256": "58a2caca1536ce8e166c87a6972ae045d6b29b5495aa57be7abeda4e35b3c508",
+  "archive_bytes": 4580456,
+  "kappa_antisymmetry_error": 0.0,
+  "ci_bond_dims": [
+   301,
+   273,
+   256
+  ],
+  "layout": "progress.json",
+  "stored_relative_residual": 0.9999999999999983,
+  "stored_response_bond_dim": 301,
+  "stored_state": 1,
+  "stored_operator_contract": {
+   "schema": "mps_response_operator_v1",
+   "response_M": 3072,
+   "fit_rank_policy": "response",
+   "fit_sweeps": 10,
+   "fit_tol": 1e-10,
+   "fit_cutoff": 0.0,
+   "reference_residual_mode": "shifted",
+   "reference_residual_fit": "svd_refine",
+   "reference_residual_svd_sweeps": 20,
+   "reference_residual_svd_tol": 1e-18,
+   "certificate_norm_mode": "direct_sum",
+   "mps_addition_method": "svd_round",
+   "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+  },
+  "stored_rhs_kind": "grad",
+  "stored_nac_pair": null,
+  "stored_iterations": 0
+ },
+ "zero_vector": true,
+ "derivative": {
+  "path": "data/runs/C16_S1_assemble/B1/c16s1_54363012_ev000/derivative.npz",
+  "sha256": "c1dcbcb919739599af6a1e589228a8b9f8186317d22138ef580a43dec8b75e45",
+  "norm": 0.4581662568795819,
+  "max_abs": 0.1570448233259355,
+  "translation_sum": [
+   -2.969846590872294e-14,
+   9.303668946358812e-14,
+   6.946307758947654e-23
+  ]
+ },
+ "derivative_finite": true,
+ "peak_rss_gib_after_assembly": 0.9032707214355469,
+ "scratch_after_assembly": {
+  "wall_s": 187.34573792666197,
+  "cpu_s": 1723.7260050000002,
+  "effective_cores_total": 9.200775123449922,
+  "rss_gib": 0.7163124084472656,
+  "peak_rss_gib": 0.9032707214355469,
+  "interval_wall_s": 187.34573792666197,
+  "interval_cpu_s": 1723.7260050000002,
+  "interval_effective_cores": 9.200775123449922,
+  "scratch_free_gib": 387.28166580200195,
+  "scratch_used_by_job_gib": 0.16378402709960938
+ },
+ "residual": {
+  "measured": true,
+  "true_residual_relative": 1.0,
+  "method": "exact: zero response vector, b - A*0 = b"
+ },
+ "complete": true,
+ "scratch_after_residual": {
+  "wall_s": 388.03627446480095,
+  "cpu_s": 2963.197003,
+  "effective_cores_total": 7.636391744784659,
+  "rss_gib": 1.7575874328613281,
+  "peak_rss_gib": 2.136199951171875,
+  "interval_wall_s": 0.15977083891630173,
+  "interval_cpu_s": 0.05104800000026444,
+  "interval_effective_cores": 0.31950761695009106,
+  "scratch_free_gib": 385.06385803222656,
+  "scratch_used_by_job_gib": 2.3868751525878906
+ },
+ "peak_rss_gib": 2.136199951171875
+}

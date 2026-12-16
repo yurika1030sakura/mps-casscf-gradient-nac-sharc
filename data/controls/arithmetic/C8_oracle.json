@@ -1,0 +1,112 @@
+{
+ "complete": true,
+ "diagnostic_only": true,
+ "explicit_dense_oracle": true,
+ "FCI_free_claim": false,
+ "derivatives_released": false,
+ "production_qualified": false,
+ "plan_sha256": "e41773bbd90b491b646c05146b313abf890466acb37060c1b1961da78a7f4c92",
+ "cases": [
+  {
+   "label": "SVD_v4",
+   "source": "archived/result.json",
+   "source_sha256": "5cc162de4a6aa92e37f07bdb19fe1534bc4a32e40d3c6f0fc598d830284229ed",
+   "input_norm": 0.9999999999999991,
+   "exact_sigma_norm": 8.117484499296971e-07,
+   "dense_expectation_Eh": -8.642147320891619,
+   "fits": [
+    {
+     "label": "center0_standard",
+     "physical_norm": 8.117488638131796e-07,
+     "sigma_error_norm": 8.912817425551205e-12,
+     "RHS_error_norm": 1.782563485110241e-11
+    },
+    {
+     "label": "center0_tight1",
+     "physical_norm": 8.117484498498443e-07,
+     "sigma_error_norm": 4.6343990608432307e-14,
+     "RHS_error_norm": 9.268798121686461e-14
+    },
+    {
+     "label": "center0_tight2",
+     "physical_norm": 8.117484498132105e-07,
+     "sigma_error_norm": 4.7999082420579985e-14,
+     "RHS_error_norm": 9.599816484115997e-14
+    },
+    {
+     "label": "center6_standard",
+     "physical_norm": 8.117486935492635e-07,
+     "sigma_error_norm": 6.029212554410566e-12,
+     "RHS_error_norm": 1.2058425108821132e-11
+    },
+    {
+     "label": "center6_tight1",
+     "physical_norm": 8.117484498604483e-07,
+     "sigma_error_norm": 4.3130042027388784e-14,
+     "RHS_error_norm": 8.626008405477757e-14
+    },
+    {
+     "label": "center6_tight2",
+     "physical_norm": 8.117484498476268e-07,
+     "sigma_error_norm": 4.3634505636573184e-14,
+     "RHS_error_norm": 8.726901127314637e-14
+    }
+   ],
+   "tight_center_difference": 1.4472246688751736e-14
+  }
+ ],
+ "wall_s": 31.84863264602609,
+ "allocation": {
+  "job_id": "50467415",
+  "state": "RUNNING",
+  "cpus": 2,
+  "requested_threads": 2
+ },
+ "restoration": {
+  "reference": "archived/pi8_corrected_v1",
+  "source_npz_sha256": "9c126f4612dbcbc95647cb10babfa4e3bbfce5af5532dd588d7a94ace84f3070",
+  "root_archive_sha256": "8f442a5fd986794e0cd782748fececb035bd645130b64f5261866f9cb44c1970",
+  "max_energy_identity_error_Eh": 1.7053025658242404e-13,
+  "root_norms": [
+   0.9999999999999982,
+   0.9999999999999996,
+   0.9999999999999998
+  ],
+  "orbital_gradient_norm": 9.443068834242937e-08,
+  "orbital_gradient_tolerance": 1e-06,
+  "reference_root_gram": [
+   [
+    0.9999999999999982,
+    4.2396641752873165e-15,
+    7.632783294297951e-16
+   ],
+   [
+    3.941291737419306e-15,
+    0.9999999999999996,
+    1.0269562977782698e-15
+   ],
+   [
+    8.465450562766819e-16,
+    9.783840404509192e-16,
+    0.9999999999999998
+   ]
+  ],
+  "root_orthogonality_error": 4.239664175287321e-15,
+  "root_orthogonality_tolerance": 1e-06,
+  "orbital_reoptimization_performed": false,
+  "ci_reoptimization_performed": false,
+  "stationarity_source": "RDMs of the stored REFROOT MPSs; no CASCI refresh",
+  "dense_bridge": {
+   "dense_bridge_used": false,
+   "calls": []
+  }
+ },
+ "dense_bridge": {
+  "dense_bridge_used": true,
+  "calls": [
+   "mps_dense_bridge.su2_roots_to_fci"
+  ]
+ },
+ "source_files_unchanged": true,
+ "scope": "Independent CAS(8,8) Hamiltonian application only. This cannot qualify a C16 operator, response solution or derivative."
+}

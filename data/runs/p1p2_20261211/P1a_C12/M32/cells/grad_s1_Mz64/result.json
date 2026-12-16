@@ -1,0 +1,176 @@
+{
+ "tool": "prod_driver_p1.py",
+ "engine": {
+  "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "manifest_files_checked": 703,
+  "manifest_mismatches": []
+ },
+ "quantity": "gradient",
+ "state": 1,
+ "pair": null,
+ "threads": 4,
+ "reference_sha256": {
+  "reference.npz": "88f9b822cd88e2cab6a07e11a7edd274b4d617f0f3b390186998cf2b84e5b0d5",
+  "reference_mps.tar.gz": "072d43462ca4c1d3626206503de07a64382d07b2dc6970a495e63f75b4f315ed",
+  "result.json": "978e5c2ca44a34196cf01ee185b3234542bff0ed216bf80a40517d8d2db017bc"
+ },
+ "response_M": 64,
+ "inner_rank": 32,
+ "tol": 1e-08,
+ "max_iter": 14,
+ "restart": 8,
+ "check_every": 1,
+ "preconditioner": {
+  "kind": "block_factorization",
+  "inner_rank": 32,
+  "ci_max_iter": null,
+  "ci_rtol": null,
+  "ci_inner_solver": "multiply",
+  "ci_sweeps": 2,
+  "ci_local_threshold": 1e-12,
+  "orbital_dim": 1669,
+  "orbital_rank": 1669,
+  "orbital_solver": "dense",
+  "orbital": {
+   "kind": "regularized_dense_pseudoinverse"
+  },
+  "setup_wall_s": 17.59615871310234,
+  "calls": 4,
+  "application_wall_s": 24.299678307957947,
+  "ci_stats": {
+   "n_slot_solves": 12,
+   "rhs_norm_min": 0.002515583623511833,
+   "rhs_norm_max": 0.8003800735221829,
+   "normalized_slot_solves": 12,
+   "n_multiply": 12
+  }
+ },
+ "stall_factor": 2.0,
+ "stall_window": 3,
+ "stall": {
+  "iteration": 4,
+  "r_now": 0.10760424645805927,
+  "r_before": 0.1681066981668103,
+  "window": 3,
+  "factor": 2.0
+ },
+ "runtime_patch": {
+  "name": "sigma_fit_without_post_compression",
+  "active": true,
+  "response_M": 64,
+  "state_M_nominal": 68,
+  "calls": 66,
+  "tags": [
+   "KRY-ac1a8d2db3a5-HCI0-0-6",
+   "KRY-ac1a8d2db3a5-CORR-SHIFT-SEED-0-8",
+   "KRY-ac1a8d2db3a5-HCI0-1-11",
+   "KRY-ac1a8d2db3a5-CORR-SHIFT-SEED-1-13",
+   "KRY-ac1a8d2db3a5-HCI0-2-16",
+   "KRY-ac1a8d2db3a5-CORR-SHIFT-SEED-2-18",
+   "KRY-ac1a8d2db3a5-HCO-SIG-0-53",
+   "KRY-ac1a8d2db3a5-HCO-SIG-1-57",
+   "KRY-ac1a8d2db3a5-HCO-SIG-2-61",
+   "KRY-ac1a8d2db3a5-HCO-SIG-0-125",
+   "KRY-ac1a8d2db3a5-HCO-SIG-1-129",
+   "KRY-ac1a8d2db3a5-HCO-SIG-2-133",
+   "KRY-ac1a8d2db3a5-HCC-SIG-0-137",
+   "KRY-ac1a8d2db3a5-HCC-SIG-1-141",
+   "KRY-ac1a8d2db3a5-HCC-SIG-2-145",
+   "KRY-ac1a8d2db3a5-HCO-SIG-0-207",
+   "KRY-ac1a8d2db3a5-HCO-SIG-1-211",
+   "KRY-ac1a8d2db3a5-HCO-SIG-2-215",
+   "KRY-ac1a8d2db3a5-HCC-SIG-0-219",
+   "KRY-ac1a8d2db3a5-HCC-SIG-1-223"
+  ]
+ },
+ "solver_options": {
+  "tol": 1e-08,
+  "max_iter": 14,
+  "restart": 8,
+  "check_every": 1,
+  "inner_rank": 32,
+  "ci_max_iter": 8,
+  "ci_rtol": 0.05,
+  "ci_inner_solver": "multiply",
+  "orbital_solver": "dense",
+  "residual_direction": "exact_normalized",
+  "exact_import_validation": true,
+  "precondition": "engine block_factorization"
+ },
+ "complete": true,
+ "iterations": 4,
+ "stop_reason": "stalled",
+ "final_true_residual_relative": 0.10760424645805927,
+ "converged_to_tol": false,
+ "peak_rss_gib": 0.5220184326171875,
+ "solve_wall_s": 307.0688828229904,
+ "total_wall_s": 330.78471305873245,
+ "stages": {
+  "reference_restore": {
+   "calls": 1,
+   "wall_s": 10.759029678069055,
+   "cpu_s": 24.576066,
+   "effective_cores": 2.2842269921510914
+  },
+  "response_setup": {
+   "calls": 1,
+   "wall_s": 0.6217268025502563,
+   "cpu_s": 0.4659700000000022,
+   "effective_cores": 0.7494770984436308
+  },
+  "checkpoint_io": {
+   "calls": 4,
+   "wall_s": 1.4968781610950828,
+   "cpu_s": 0.9912440000000515,
+   "effective_cores": 0.6622075368344471
+  },
+  "derivative_assembly": {
+   "calls": 4,
+   "wall_s": 145.5388576388359,
+   "cpu_s": 390.39573899999994,
+   "effective_cores": 2.682415853289107
+  },
+  "response_solve": {
+   "calls": 1,
+   "wall_s": 307.0640291813761,
+   "cpu_s": 885.9367430000001,
+   "effective_cores": 2.8851856903001045
+  }
+ },
+ "runtime": {
+  "slurm_job_id": "1657285"
+ },
+ "meter": {
+  "effective_cores_total": 2.7440825053586453
+ },
+ "solver_history": [
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 32,
+    "true_residual_relative": 0.1681066981668103
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 64,
+    "true_residual_relative": 0.11951677000470791
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 64,
+    "true_residual_relative": 0.10969726675059038
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 64,
+    "true_residual_relative": 0.10760424645805927
+   }
+  }
+ ]
+}

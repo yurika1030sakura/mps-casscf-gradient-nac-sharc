@@ -1,0 +1,47 @@
+{
+  "schema": "jpc_c4_user_workflow_v1",
+  "name": "C4_original",
+  "basis": "sto-3g",
+  "charge": 0,
+  "spin": 0,
+  "ncas": 4,
+  "nelecas": [
+    2,
+    2
+  ],
+  "nroots": 3,
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "state_M": 64,
+  "response_M": 128,
+  "inner_M": 64,
+  "higher_M": 256,
+  "seed": 20260909,
+  "threads": 2,
+  "stack_mb": 6000,
+  "orbital_solver_target": 1e-09,
+  "criteria": {
+    "orbital_gradient": 1e-06,
+    "root_norm": 1e-08,
+    "root_orthogonality": 1e-06,
+    "reference_energy_identity_Eh": 1e-08,
+    "response": 1e-08,
+    "higher_response": 1e-06,
+    "FCI_orbital_gradient": 1e-08,
+    "FCI_CI_residual_Eh": 1e-08,
+    "FCI_state_energy_difference_Eh": 1e-08,
+    "FCI_gradient_max_Eh_Bohr": 1e-08,
+    "FCI_nac_l2_Bohr_inv": 1e-06
+  },
+  "geometry": "C4_original.xyz",
+  "geometry_unit": "Angstrom",
+  "geometry_sha256": "163322b8d7fc41ae2e66bb77933324bea8dff64f51a54539bf808c91fe149f9a",
+  "perturbation": null,
+  "dmrg_sweep_tol": 1e-12,
+  "dmrg_davidson_tol": 1e-14,
+  "fci_orbital_solver_target": 1e-11,
+  "fci_ci_residual_solver_target": 1e-12
+}

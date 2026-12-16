@@ -1,0 +1,45 @@
+{
+ "timestamp": "2026-10-14T22:55:37.485817+00:00",
+ "complete": true,
+ "mode": "resolution",
+ "full_vector_accuracy_qualified": false,
+ "NAC_qualified": false,
+ "production_qualified": false,
+ "tight_endpoints_qualified": true,
+ "standard_result_sha256": "55b9ceb8a91cc5cf9c540211863754914286aa154eeb3217b864ea73f4f2971b",
+ "tight_endpoints": [
+  {
+   "path": "data/C20/energy_fd/BLA_tight_53030396_0",
+   "result_sha256": "ef3759fa27a51620d3bba5137dde632fec2ac6e726ef7fbafeb88f4b6d951159",
+   "orbital_gradient": 5.948766113318893e-09,
+   "source_sha256": "e1068a28297ca702e76045b2df568b02e717bee46cdf616ed11940d1022d8305"
+  },
+  {
+   "path": "data/C20/energy_fd/BLA_tight_53030396_1",
+   "result_sha256": "90f1ed47dc8fa964e7e749935fcadf58bf1cca5f980efd74d81c0d26b987a8fa",
+   "orbital_gradient": 5.946848418717467e-09,
+   "source_sha256": "b5e83357b49fccac9d608f44f248ca8d2d9f993820ff251875f5db6711627966"
+  }
+ ],
+ "tight_central_difference_Eh_Bohr": [
+  -0.01966774868833454,
+  -0.4078034500025751,
+  -0.3694306717534346
+ ],
+ "tight_minus_standard_Eh_Bohr": [
+  1.1368683772161603e-09,
+  -6.0254023992456496e-09,
+  7.275957614183426e-09
+ ],
+ "Richardson_fine_Eh_Bohr": [
+  -0.01966766975177355,
+  -0.4078033776977463,
+  -0.3694306278324196
+ ],
+ "Richardson_fine_minus_coarse_Eh_Bohr": [
+  7.143322971331356e-09,
+  7.171744698108995e-09,
+  5.5517072605759665e-09
+ ],
+ "scope": "BLA directional energy-difference resolution at fixed state M256. Step and solver changes are empirical, not error bounds."
+}

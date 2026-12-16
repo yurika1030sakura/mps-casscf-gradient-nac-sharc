@@ -1,0 +1,843 @@
+{
+ "complete": true,
+ "job": "55420121",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "quantity": "gradient",
+ "certificate": {
+  "state": 1,
+  "solver": "diagnostic_saved_vector",
+  "converged": false,
+  "rhs_norm": 0.024246849368062547,
+  "true_residual_norm": 5.519705425267596e-10,
+  "true_residual_relative": 2.276462950496999e-08,
+  "residual_tol": 1e-08,
+  "orbital_dim": 2929,
+  "response_bond_dim": 3072,
+  "root_projector_leakage": 6.475024780672883e-16,
+  "wall_s": null,
+  "extra": {
+   "residual_arithmetic": {
+    "mode": "direct_sum",
+    "fitted_residual_constructed": false,
+    "fitted_residual_norm": null,
+    "orbital_residual_norm": 1.894670963582366e-13,
+    "ci_slots": [
+     {
+      "norm": 1.456740833029355e-11,
+      "exact_zero_operands": 1,
+      "truncated": false,
+      "variational_compression": false,
+      "normalization_before_compression": true,
+      "determinant_expansion": false,
+      "direct_sum_tensor_bytes": 277912336,
+      "exact_zero": false,
+      "normalized_center_norm": 0.9999999999999999,
+      "required_dot": 2,
+      "n_sites": 16,
+      "import_native_checks": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        2.122093854615058e-22,
+        2.122093854615058e-22,
+        2.122093854615058e-22,
+        2.122093854615058e-22
+       ]
+      ],
+      "state_requested": false,
+      "target": "< N=16 S=0 PG=0 >",
+      "boundary": [
+       [
+        "< N=0 S=0 PG=0 >"
+       ],
+       [
+        "< N=0 S=0 PG=0 >"
+       ]
+      ]
+     },
+     {
+      "norm": 5.514261682076607e-10,
+      "exact_zero_operands": 0,
+      "truncated": false,
+      "variational_compression": false,
+      "normalization_before_compression": true,
+      "determinant_expansion": false,
+      "direct_sum_tensor_bytes": 1052812776,
+      "exact_zero": false,
+      "normalized_center_norm": 1.0,
+      "required_dot": 2,
+      "n_sites": 16,
+      "import_native_checks": [
+       [
+        8.049190369744138e-10,
+        8.049190369744138e-10,
+        8.049190369744138e-10,
+        8.049190369744138e-10
+       ],
+       [
+        8.049190320130468e-10,
+        8.049190320130468e-10,
+        8.049190320130468e-10,
+        8.049190320130468e-10
+       ]
+      ],
+      "state_requested": false,
+      "target": "< N=16 S=0 PG=0 >",
+      "boundary": [
+       [
+        "< N=0 S=0 PG=0 >"
+       ],
+       [
+        "< N=0 S=0 PG=0 >"
+       ]
+      ]
+     },
+     {
+      "norm": 1.9708260954735378e-11,
+      "exact_zero_operands": 1,
+      "truncated": false,
+      "variational_compression": false,
+      "normalization_before_compression": true,
+      "determinant_expansion": false,
+      "direct_sum_tensor_bytes": 86083064,
+      "exact_zero": false,
+      "normalized_center_norm": 1.0,
+      "required_dot": 2,
+      "n_sites": 16,
+      "import_native_checks": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        3.884155498599474e-22,
+        3.884155498599469e-22,
+        3.884155498599469e-22,
+        3.8841554985994697e-22
+       ]
+      ],
+      "state_requested": false,
+      "target": "< N=16 S=0 PG=0 >",
+      "boundary": [
+       [
+        "< N=0 S=0 PG=0 >"
+       ],
+       [
+        "< N=0 S=0 PG=0 >"
+       ]
+      ]
+     }
+    ],
+    "direct_sum_max_tensor_bytes": 8589934592,
+    "direction_mode": "exact_normalized",
+    "scope": "Untruncated difference of supplied fitted RHS/operator images; no bound on their construction error.",
+    "rhs_norm_arithmetic": {
+     "mode": "native_overlap",
+     "extreme_scale_fallback": false
+    }
+   },
+   "operator_contract": {
+    "schema": "mps_response_operator_v1",
+    "response_M": 3072,
+    "fit_rank_policy": "response",
+    "fit_sweeps": 10,
+    "fit_tol": 1e-10,
+    "fit_cutoff": 0.0,
+    "reference_residual_mode": "shifted",
+    "reference_residual_fit": "svd_refine",
+    "reference_residual_svd_sweeps": 20,
+    "reference_residual_svd_tol": 1e-18,
+    "certificate_norm_mode": "direct_sum"
+   },
+   "reference_residual_refinement": [
+    {
+     "root": 0,
+     "decomposition": "SVD",
+     "cutoff": 0.0,
+     "rank": 3072,
+     "sweeps": 20,
+     "tol": 1e-18,
+     "native_fit_value": 6.589226000798589e-07,
+     "wall_s": 279.1473805329297,
+     "scope": "Reference-residual construction only; not a response or derivative certificate"
+    },
+    {
+     "root": 1,
+     "decomposition": "SVD",
+     "cutoff": 0.0,
+     "rank": 3072,
+     "sweeps": 20,
+     "tol": 1e-18,
+     "native_fit_value": 1.4185547620284431e-05,
+     "wall_s": 254.79481883498374,
+     "scope": "Reference-residual construction only; not a response or derivative certificate"
+    },
+    {
+     "root": 2,
+     "decomposition": "SVD",
+     "cutoff": 0.0,
+     "rank": 3072,
+     "sweeps": 20,
+     "tol": 1e-18,
+     "native_fit_value": 2.213166472914383e-05,
+     "wall_s": 240.46425285399891,
+     "scope": "Reference-residual construction only; not a response or derivative certificate"
+    }
+   ],
+   "reference_roots": {
+    "passed": true,
+    "roots": 3,
+    "norm_error": 3.552713678800501e-15,
+    "orthogonality_error": 4.248666488071438e-09,
+    "norm_tolerance": 1e-08,
+    "orthogonality_tolerance": 1e-06,
+    "scope": "Stored reference overlaps only; not eigenstate or orbital stationarity."
+   }
+  },
+  "health": {
+   "overall": "FAIL",
+   "trustworthy": false,
+   "checks": [
+    {
+     "name": "response_converged",
+     "status": "FAIL",
+     "value": false,
+     "message": "did NOT converge — result unreliable"
+    },
+    {
+     "name": "response_certificate",
+     "status": "FAIL",
+     "value": 2.276462950496999e-08,
+     "message": "true residual 2.28e-08 EXCEEDS tol 1.0e-08"
+    },
+    {
+     "name": "root_leakage",
+     "status": "PASS",
+     "value": 6.475024780672883e-16,
+     "message": "root-projector leakage 6.48e-16 within tol 1.0e-06"
+    }
+   ]
+  }
+ },
+ "directional_comparisons": {
+  "bla": {
+   "analytic_Eh_Bohr": -0.4300202278446976,
+   "fine_Richardson_Eh_Bohr": -0.430020210994068,
+   "analytic_minus_fine_Eh_Bohr": -1.6850629613873735e-08,
+   "fine_minus_coarse_Eh_Bohr": 5.807502589938451e-09,
+   "tighter_minus_standard_Eh_Bohr": -1.0345502232667059e-08
+  },
+  "central_cc": {
+   "analytic_Eh_Bohr": 0.1881333496451618,
+   "fine_Richardson_Eh_Bohr": 0.18813330406904546,
+   "analytic_minus_fine_Eh_Bohr": 4.5576116325385385e-08,
+   "fine_minus_coarse_Eh_Bohr": -4.131569159016024e-08,
+   "tighter_minus_standard_Eh_Bohr": 2.9899638320785016e-08
+  },
+  "single_cc": {
+   "analytic_Eh_Bohr": -0.20483349457841157,
+   "fine_Richardson_Eh_Bohr": -0.2048334564506149,
+   "analytic_minus_fine_Eh_Bohr": -3.812779666989563e-08,
+   "fine_minus_coarse_Eh_Bohr": 3.201231871252652e-08,
+   "tighter_minus_standard_Eh_Bohr": -2.467004378559068e-08
+  }
+ },
+ "peak_RSS_KiB": 70153136,
+ "phase_profiles": {
+  "after_restore": {
+   "schema": "wall_profile_v1",
+   "rows": {
+    "stage:source_and_driver_hash_verification": {
+     "calls": 1,
+     "inclusive_wall_s": 3.948428368079476,
+     "exclusive_instrumented_wall_s": 3.948428368079476
+    },
+    "stage:engine_imports_and_live_allocation": {
+     "calls": 1,
+     "inclusive_wall_s": 3.4818900119280443,
+     "exclusive_instrumented_wall_s": 3.4818900119280443
+    },
+    "stage:target_and_scratch_preflight": {
+     "calls": 1,
+     "inclusive_wall_s": 0.4059840919217095,
+     "exclusive_instrumented_wall_s": 0.4059840919217095
+    },
+    "native_driver.get_qc_mpo": {
+     "calls": 1,
+     "inclusive_wall_s": 0.16805855697020888,
+     "exclusive_instrumented_wall_s": 0.16805855697020888
+    },
+    "native_driver.copy_mps": {
+     "calls": 18,
+     "inclusive_wall_s": 0.06809883122332394,
+     "exclusive_instrumented_wall_s": 0.06809883122332394
+    },
+    "native_driver.align_mps_center": {
+     "calls": 18,
+     "inclusive_wall_s": 0.009591293055564165,
+     "exclusive_instrumented_wall_s": 0.009591293055564165
+    },
+    "native_driver.expectation": {
+     "calls": 12,
+     "inclusive_wall_s": 1.3149344460107386,
+     "exclusive_instrumented_wall_s": 1.308323597186245
+    },
+    "native_driver.get_npdm": {
+     "calls": 6,
+     "inclusive_wall_s": 5.207004812080413,
+     "exclusive_instrumented_wall_s": 5.2040243678493425
+    },
+    "stage:reference_restore": {
+     "calls": 1,
+     "inclusive_wall_s": 7.599782280041836,
+     "exclusive_instrumented_wall_s": 0.8416856337571517
+    }
+   },
+   "stages": [
+    {
+     "name": "source_and_driver_hash_verification",
+     "wall_s": 3.948461846099235,
+     "process_cpu_s": 0.080474998,
+     "peak_rss_KiB": 40008,
+     "input_blocks": 35728,
+     "output_blocks": 0
+    },
+    {
+     "name": "engine_imports_and_live_allocation",
+     "wall_s": 3.4819144220091403,
+     "process_cpu_s": 0.668605373,
+     "peak_rss_KiB": 203304,
+     "input_blocks": 30176,
+     "output_blocks": 8
+    },
+    {
+     "name": "target_and_scratch_preflight",
+     "wall_s": 0.40600357204675674,
+     "process_cpu_s": 0.01066606400000003,
+     "peak_rss_KiB": 203528,
+     "input_blocks": 2496,
+     "output_blocks": 0
+    },
+    {
+     "name": "reference_restore",
+     "wall_s": 7.599814143963158,
+     "process_cpu_s": 63.718047166,
+     "peak_rss_KiB": 929072,
+     "input_blocks": 1472,
+     "output_blocks": 1534912
+    }
+   ],
+   "inclusive_times_are_nested": true,
+   "exclusive_time_means": "Excludes only nested instrumented calls, not all child work.",
+   "native_io_separable": false,
+   "peak_rss_KiB": 929072
+  },
+  "after_primary": {
+   "schema": "wall_profile_v1",
+   "rows": {
+    "stage:source_and_driver_hash_verification": {
+     "calls": 1,
+     "inclusive_wall_s": 3.948428368079476,
+     "exclusive_instrumented_wall_s": 3.948428368079476
+    },
+    "stage:engine_imports_and_live_allocation": {
+     "calls": 1,
+     "inclusive_wall_s": 3.4818900119280443,
+     "exclusive_instrumented_wall_s": 3.4818900119280443
+    },
+    "stage:target_and_scratch_preflight": {
+     "calls": 1,
+     "inclusive_wall_s": 0.4059840919217095,
+     "exclusive_instrumented_wall_s": 0.4059840919217095
+    },
+    "native_driver.get_qc_mpo": {
+     "calls": 6,
+     "inclusive_wall_s": 0.883971526985988,
+     "exclusive_instrumented_wall_s": 0.883971526985988
+    },
+    "native_driver.copy_mps": {
+     "calls": 417,
+     "inclusive_wall_s": 36.93603194353636,
+     "exclusive_instrumented_wall_s": 36.93603194353636
+    },
+    "native_driver.align_mps_center": {
+     "calls": 228,
+     "inclusive_wall_s": 36.991138279554434,
+     "exclusive_instrumented_wall_s": 36.991138279554434
+    },
+    "native_driver.expectation": {
+     "calls": 143,
+     "inclusive_wall_s": 166.60372736817226,
+     "exclusive_instrumented_wall_s": 150.20572462771088
+    },
+    "native_driver.get_npdm": {
+     "calls": 24,
+     "inclusive_wall_s": 83.24889051623177,
+     "exclusive_instrumented_wall_s": 65.36228139384184
+    },
+    "stage:reference_restore": {
+     "calls": 1,
+     "inclusive_wall_s": 7.599782280041836,
+     "exclusive_instrumented_wall_s": 0.8416856337571517
+    },
+    "response._copy_mps": {
+     "calls": 319,
+     "inclusive_wall_s": 33.263959800009616,
+     "exclusive_instrumented_wall_s": 0.022835280746221542
+    },
+    "stage:response_setup": {
+     "calls": 1,
+     "inclusive_wall_s": 0.29929139791056514,
+     "exclusive_instrumented_wall_s": 0.004115320392884314
+    },
+    "response._build_eris_cache": {
+     "calls": 10,
+     "inclusive_wall_s": 4.155022364109755,
+     "exclusive_instrumented_wall_s": 0.48732090822886676
+    },
+    "native_driver.multiply": {
+     "calls": 12,
+     "inclusive_wall_s": 3144.349745624233,
+     "exclusive_instrumented_wall_s": 3144.342274512397
+    },
+    "response._sigma_mps": {
+     "calls": 12,
+     "inclusive_wall_s": 3144.751581622171,
+     "exclusive_instrumented_wall_s": 0.006564734969288111
+    },
+    "response._mps_overlap": {
+     "calls": 119,
+     "inclusive_wall_s": 191.7048247376224,
+     "exclusive_instrumented_wall_s": 4.382840613252483
+    },
+    "response._build_hcc_state_cache": {
+     "calls": 2,
+     "inclusive_wall_s": 1562.3233319909777,
+     "exclusive_instrumented_wall_s": 773.8481648219749
+    },
+    "response.build_rhs_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 1566.6470094710821,
+     "exclusive_instrumented_wall_s": 0.10758399299811572
+    },
+    "native_driver.addition": {
+     "calls": 20,
+     "inclusive_wall_s": 3566.2130762278102,
+     "exclusive_instrumented_wall_s": 3565.0773875819286
+    },
+    "response._combine_mps": {
+     "calls": 19,
+     "inclusive_wall_s": 3676.466734873131,
+     "exclusive_instrumented_wall_s": 1.770134977530688
+    },
+    "response.project_ci_mps_list": {
+     "calls": 1,
+     "inclusive_wall_s": 420.3360746339895,
+     "exclusive_instrumented_wall_s": 0.0003053788095712662
+    },
+    "response.project_vector_ci_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 420.3361119030742,
+     "exclusive_instrumented_wall_s": 3.7269084714353085e-05
+    },
+    "response.vector_inner": {
+     "calls": 1,
+     "inclusive_wall_s": 3.060312706977129,
+     "exclusive_instrumented_wall_s": 0.000385223887860775
+    },
+    "native_driver.get_trans_1pdm": {
+     "calls": 6,
+     "inclusive_wall_s": 23.696660787798464,
+     "exclusive_instrumented_wall_s": 0.00019806448835879564
+    },
+    "native_driver.get_trans_2pdm": {
+     "calls": 6,
+     "inclusive_wall_s": 50.69020820292644,
+     "exclusive_instrumented_wall_s": 0.00019521999638527632
+    },
+    "response.H_OC_apply_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 40.20318421605043,
+     "exclusive_instrumented_wall_s": 0.042124837171286345
+    },
+    "response.H_CO_apply_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 774.9900832459098,
+     "exclusive_instrumented_wall_s": 0.007514372933655977
+    },
+    "response.H_CC_apply_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 2612.548034828971,
+     "exclusive_instrumented_wall_s": 0.0016607168363407254
+    },
+    "response.H_OO_apply": {
+     "calls": 1,
+     "inclusive_wall_s": 0.014289114973507822,
+     "exclusive_instrumented_wall_s": 0.014097492909058928
+    },
+    "response.matvec_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 5676.43449543498,
+     "exclusive_instrumented_wall_s": 0.004366943030618131
+    },
+    "stage:fixed_vector_primary_reapplication": {
+     "calls": 1,
+     "inclusive_wall_s": 7741.762948666001,
+     "exclusive_instrumented_wall_s": 8.036387624801137
+    },
+    "response.LdotJnuc_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 81.21404448500834,
+     "exclusive_instrumented_wall_s": 41.64913295523729
+    },
+    "stage:derivative_assembly": {
+     "calls": 1,
+     "inclusive_wall_s": 101.39905657689087,
+     "exclusive_instrumented_wall_s": 20.184855085797608
+    },
+    "stage:primary_derivative": {
+     "calls": 1,
+     "inclusive_wall_s": 7848.954515272984,
+     "exclusive_instrumented_wall_s": 5.342980218236335
+    }
+   },
+   "stages": [
+    {
+     "name": "source_and_driver_hash_verification",
+     "wall_s": 3.948461846099235,
+     "process_cpu_s": 0.080474998,
+     "peak_rss_KiB": 40008,
+     "input_blocks": 35728,
+     "output_blocks": 0
+    },
+    {
+     "name": "engine_imports_and_live_allocation",
+     "wall_s": 3.4819144220091403,
+     "process_cpu_s": 0.668605373,
+     "peak_rss_KiB": 203304,
+     "input_blocks": 30176,
+     "output_blocks": 8
+    },
+    {
+     "name": "target_and_scratch_preflight",
+     "wall_s": 0.40600357204675674,
+     "process_cpu_s": 0.01066606400000003,
+     "peak_rss_KiB": 203528,
+     "input_blocks": 2496,
+     "output_blocks": 0
+    },
+    {
+     "name": "reference_restore",
+     "wall_s": 7.599814143963158,
+     "process_cpu_s": 63.718047166,
+     "peak_rss_KiB": 929072,
+     "input_blocks": 1472,
+     "output_blocks": 1534912
+    },
+    {
+     "name": "response_setup",
+     "wall_s": 0.29931532498449087,
+     "process_cpu_s": 2.194821252000011,
+     "peak_rss_KiB": 929072,
+     "input_blocks": 0,
+     "output_blocks": 135560
+    },
+    {
+     "name": "fixed_vector_primary_reapplication",
+     "wall_s": 7741.763004663051,
+     "process_cpu_s": 46570.504556757995,
+     "peak_rss_KiB": 70153136,
+     "input_blocks": 1744,
+     "output_blocks": 747887608
+    },
+    {
+     "name": "derivative_assembly",
+     "wall_s": 101.39909231802449,
+     "process_cpu_s": 717.697738212999,
+     "peak_rss_KiB": 70153136,
+     "input_blocks": 10992,
+     "output_blocks": 10602288
+    },
+    {
+     "name": "primary_derivative",
+     "wall_s": 7848.954535039957,
+     "process_cpu_s": 47295.125333123,
+     "peak_rss_KiB": 70153136,
+     "input_blocks": 483840,
+     "output_blocks": 760074016
+    }
+   ],
+   "inclusive_times_are_nested": true,
+   "exclusive_time_means": "Excludes only nested instrumented calls, not all child work.",
+   "native_io_separable": false,
+   "peak_rss_KiB": 70153136
+  },
+  "after_audits": {
+   "schema": "wall_profile_v1",
+   "rows": {
+    "stage:source_and_driver_hash_verification": {
+     "calls": 1,
+     "inclusive_wall_s": 3.948428368079476,
+     "exclusive_instrumented_wall_s": 3.948428368079476
+    },
+    "stage:engine_imports_and_live_allocation": {
+     "calls": 1,
+     "inclusive_wall_s": 3.4818900119280443,
+     "exclusive_instrumented_wall_s": 3.4818900119280443
+    },
+    "stage:target_and_scratch_preflight": {
+     "calls": 1,
+     "inclusive_wall_s": 0.4059840919217095,
+     "exclusive_instrumented_wall_s": 0.4059840919217095
+    },
+    "native_driver.get_qc_mpo": {
+     "calls": 6,
+     "inclusive_wall_s": 0.883971526985988,
+     "exclusive_instrumented_wall_s": 0.883971526985988
+    },
+    "native_driver.copy_mps": {
+     "calls": 417,
+     "inclusive_wall_s": 36.93603194353636,
+     "exclusive_instrumented_wall_s": 36.93603194353636
+    },
+    "native_driver.align_mps_center": {
+     "calls": 228,
+     "inclusive_wall_s": 36.991138279554434,
+     "exclusive_instrumented_wall_s": 36.991138279554434
+    },
+    "native_driver.expectation": {
+     "calls": 143,
+     "inclusive_wall_s": 166.60372736817226,
+     "exclusive_instrumented_wall_s": 150.20572462771088
+    },
+    "native_driver.get_npdm": {
+     "calls": 24,
+     "inclusive_wall_s": 83.24889051623177,
+     "exclusive_instrumented_wall_s": 65.36228139384184
+    },
+    "stage:reference_restore": {
+     "calls": 1,
+     "inclusive_wall_s": 7.599782280041836,
+     "exclusive_instrumented_wall_s": 0.8416856337571517
+    },
+    "response._copy_mps": {
+     "calls": 319,
+     "inclusive_wall_s": 33.263959800009616,
+     "exclusive_instrumented_wall_s": 0.022835280746221542
+    },
+    "stage:response_setup": {
+     "calls": 1,
+     "inclusive_wall_s": 0.29929139791056514,
+     "exclusive_instrumented_wall_s": 0.004115320392884314
+    },
+    "response._build_eris_cache": {
+     "calls": 10,
+     "inclusive_wall_s": 4.155022364109755,
+     "exclusive_instrumented_wall_s": 0.48732090822886676
+    },
+    "native_driver.multiply": {
+     "calls": 12,
+     "inclusive_wall_s": 3144.349745624233,
+     "exclusive_instrumented_wall_s": 3144.342274512397
+    },
+    "response._sigma_mps": {
+     "calls": 12,
+     "inclusive_wall_s": 3144.751581622171,
+     "exclusive_instrumented_wall_s": 0.006564734969288111
+    },
+    "response._mps_overlap": {
+     "calls": 119,
+     "inclusive_wall_s": 191.7048247376224,
+     "exclusive_instrumented_wall_s": 4.382840613252483
+    },
+    "response._build_hcc_state_cache": {
+     "calls": 2,
+     "inclusive_wall_s": 1562.3233319909777,
+     "exclusive_instrumented_wall_s": 773.8481648219749
+    },
+    "response.build_rhs_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 1566.6470094710821,
+     "exclusive_instrumented_wall_s": 0.10758399299811572
+    },
+    "native_driver.addition": {
+     "calls": 20,
+     "inclusive_wall_s": 3566.2130762278102,
+     "exclusive_instrumented_wall_s": 3565.0773875819286
+    },
+    "response._combine_mps": {
+     "calls": 19,
+     "inclusive_wall_s": 3676.466734873131,
+     "exclusive_instrumented_wall_s": 1.770134977530688
+    },
+    "response.project_ci_mps_list": {
+     "calls": 1,
+     "inclusive_wall_s": 420.3360746339895,
+     "exclusive_instrumented_wall_s": 0.0003053788095712662
+    },
+    "response.project_vector_ci_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 420.3361119030742,
+     "exclusive_instrumented_wall_s": 3.7269084714353085e-05
+    },
+    "response.vector_inner": {
+     "calls": 1,
+     "inclusive_wall_s": 3.060312706977129,
+     "exclusive_instrumented_wall_s": 0.000385223887860775
+    },
+    "native_driver.get_trans_1pdm": {
+     "calls": 6,
+     "inclusive_wall_s": 23.696660787798464,
+     "exclusive_instrumented_wall_s": 0.00019806448835879564
+    },
+    "native_driver.get_trans_2pdm": {
+     "calls": 6,
+     "inclusive_wall_s": 50.69020820292644,
+     "exclusive_instrumented_wall_s": 0.00019521999638527632
+    },
+    "response.H_OC_apply_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 40.20318421605043,
+     "exclusive_instrumented_wall_s": 0.042124837171286345
+    },
+    "response.H_CO_apply_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 774.9900832459098,
+     "exclusive_instrumented_wall_s": 0.007514372933655977
+    },
+    "response.H_CC_apply_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 2612.548034828971,
+     "exclusive_instrumented_wall_s": 0.0016607168363407254
+    },
+    "response.H_OO_apply": {
+     "calls": 1,
+     "inclusive_wall_s": 0.014289114973507822,
+     "exclusive_instrumented_wall_s": 0.014097492909058928
+    },
+    "response.matvec_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 5676.43449543498,
+     "exclusive_instrumented_wall_s": 0.004366943030618131
+    },
+    "stage:fixed_vector_primary_reapplication": {
+     "calls": 1,
+     "inclusive_wall_s": 7741.762948666001,
+     "exclusive_instrumented_wall_s": 8.036387624801137
+    },
+    "response.LdotJnuc_mps": {
+     "calls": 1,
+     "inclusive_wall_s": 81.21404448500834,
+     "exclusive_instrumented_wall_s": 41.64913295523729
+    },
+    "stage:derivative_assembly": {
+     "calls": 1,
+     "inclusive_wall_s": 101.39905657689087,
+     "exclusive_instrumented_wall_s": 20.184855085797608
+    },
+    "stage:primary_derivative": {
+     "calls": 1,
+     "inclusive_wall_s": 7848.954515272984,
+     "exclusive_instrumented_wall_s": 5.342980218236335
+    },
+    "stage:independent_response_audits": {
+     "calls": 1,
+     "inclusive_wall_s": 4.322966560721397e-06,
+     "exclusive_instrumented_wall_s": 4.322966560721397e-06
+    }
+   },
+   "stages": [
+    {
+     "name": "source_and_driver_hash_verification",
+     "wall_s": 3.948461846099235,
+     "process_cpu_s": 0.080474998,
+     "peak_rss_KiB": 40008,
+     "input_blocks": 35728,
+     "output_blocks": 0
+    },
+    {
+     "name": "engine_imports_and_live_allocation",
+     "wall_s": 3.4819144220091403,
+     "process_cpu_s": 0.668605373,
+     "peak_rss_KiB": 203304,
+     "input_blocks": 30176,
+     "output_blocks": 8
+    },
+    {
+     "name": "target_and_scratch_preflight",
+     "wall_s": 0.40600357204675674,
+     "process_cpu_s": 0.01066606400000003,
+     "peak_rss_KiB": 203528,
+     "input_blocks": 2496,
+     "output_blocks": 0
+    },
+    {
+     "name": "reference_restore",
+     "wall_s": 7.599814143963158,
+     "process_cpu_s": 63.718047166,
+     "peak_rss_KiB": 929072,
+     "input_blocks": 1472,
+     "output_blocks": 1534912
+    },
+    {
+     "name": "response_setup",
+     "wall_s": 0.29931532498449087,
+     "process_cpu_s": 2.194821252000011,
+     "peak_rss_KiB": 929072,
+     "input_blocks": 0,
+     "output_blocks": 135560
+    },
+    {
+     "name": "fixed_vector_primary_reapplication",
+     "wall_s": 7741.763004663051,
+     "process_cpu_s": 46570.504556757995,
+     "peak_rss_KiB": 70153136,
+     "input_blocks": 1744,
+     "output_blocks": 747887608
+    },
+    {
+     "name": "derivative_assembly",
+     "wall_s": 101.39909231802449,
+     "process_cpu_s": 717.697738212999,
+     "peak_rss_KiB": 70153136,
+     "input_blocks": 10992,
+     "output_blocks": 10602288
+    },
+    {
+     "name": "primary_derivative",
+     "wall_s": 7848.954535039957,
+     "process_cpu_s": 47295.125333123,
+     "peak_rss_KiB": 70153136,
+     "input_blocks": 483840,
+     "output_blocks": 760074016
+    },
+    {
+     "name": "independent_response_audits",
+     "wall_s": 2.4591106921434402e-05,
+     "process_cpu_s": 2.399200457148254e-05,
+     "peak_rss_KiB": 70153136,
+     "input_blocks": 0,
+     "output_blocks": 0
+    }
+   ],
+   "inclusive_times_are_nested": true,
+   "exclusive_time_means": "Excludes only nested instrumented calls, not all child work.",
+   "native_io_separable": false,
+   "peak_rss_KiB": 70153136
+  }
+ },
+ "applied_response_attributes": {
+  "shared": {
+   "_cleanup_private_overlap_copies": true
+  },
+  "primary_only": {}
+ },
+ "execution_wall_s": 7866.458676925977,
+ "NAC_global_phase": null
+}

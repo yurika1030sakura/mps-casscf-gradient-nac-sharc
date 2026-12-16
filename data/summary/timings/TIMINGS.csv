@@ -1,0 +1,23 @@
+kind,system,quantity,Mz,threads,cpu,stop_iteration,stop_rho,stop_rule,wall_to_stop_min,setup_rhs_min,peak_rss_gib,wall_min,total_min,median_ref_min,median_grad_min,median_nac_min,median_step_min,n_steps,job
+prod,C16H18,grad_s0,512,16,Intel Cascade Lake (48 cores/node),3,9.12212357343495e-06,rho,23.03721114586418,4.965735367468247,2.845195770263672,,,,,,,,1615832
+prod,C16H18,grad_s0,1024,16,Intel Cascade Lake (48 cores/node),2,9.500664637008031e-06,rho,45.47299615568093,8.66276343835052,9.368904113769531,,,,,,,,1289160
+prod,C16H18,grad_s1,512,16,Intel Cascade Lake (48 cores/node),2,0.00036989225348506245,derivative change,15.798082215090593,4.799157081358135,3.0281944274902344,,,,,,,,1645581
+prod,C16H18,grad_s1,1024,16,Intel Cascade Lake (48 cores/node),2,0.00010091769619992721,derivative change,43.443041745650895,11.088038083200809,9.417709350585938,,,,,,,,1615820
+prod,C16H18,nac_01,512,16,Intel Cascade Lake (48 cores/node),3,0.00017176862723984802,derivative change,25.1768264427005,5.603211957511181,3.065185546875,,,,,,,,1645613
+prod,C16H18,nac_01,1024,16,Intel Cascade Lake (48 cores/node),3,3.983231269933466e-05,derivative change,58.92827921177571,13.455934411815058,10.164058685302734,,,,,,,,1615804
+prod,C20H22,grad_s0,1024,16,Intel Ice Lake (64 cores/node),2,9.349861708237614e-06,rho,77.38147117750098,16.095308686016747,15.236080169677734,,,,,,,,1615763
+prod,C20H22,grad_s1,512,16,Intel Cascade Lake (48 cores/node),,,,,9.22873039500167,4.699916839599609,,,,,,,,1647572
+prod,C20H22,grad_s1,1024,16,Intel Ice Lake (64 cores/node),2,0.00038892563087489625,derivative change,84.93844820455027,17.858539067286376,15.506111145019531,,,,,,,,1615773
+prod,C20H22,nac_01,512,16,Intel Ice Lake (64 cores/node),3,0.0006512186776880092,derivative change,52.959921366441996,9.967624613860002,4.750530242919922,,,,,,,,1647576
+prod,C20H22,nac_01,1024,16,Intel Cascade Lake (48 cores/node),3,0.0001848773616802115,derivative change,124.86960694763499,16.908563034096733,15.326053619384766,,,,,,,,1615783
+fci,C12H14,CASSCF + grad_s0 + nac_01 + grad_s1 (FCI-based),,16,Intel Cascade Lake (48 cores/node),,,,,,0.7917098999023438,,10.879778539333348,,,,,,
+prod,C12H14,grad_s0,1024,16,Intel Cascade Lake (48 cores/node),3,4.6195477393094726e-07,rho,14.80528964506666,2.111345865383434,2.6277847290039062,,,,,,,,1628237
+prod,C12H14,grad_s1,1024,16,Intel Cascade Lake (48 cores/node),3,5.788671999629182e-07,rho,14.780195071266643,2.0116096925832,2.633514404296875,,,,,,,,1628237
+prod,C12H14,nac_01,1024,16,Intel Cascade Lake (48 cores/node),3,7.515037809722914e-07,rho,16.23817935813325,2.9635017161667445,2.6043014526367188,,,,,,,,1628237
+ref,C12H14,"SA-DMRG-CASSCF reference, M=256 (build from default guess)",,16,Intel Cascade Lake (48 cores/node),,,,,,1.4119796752929688,4.1076554320832654,,,,,,,1628237
+ref,C16H18,"SA-DMRG-CASSCF reference, M=256 (build from default guess)",,16,,,,,,,3.3493003845214844,6.71010229268577,,,,,,,45726838
+ref,C20H22,"SA-DMRG-CASSCF reference, M=256",,8,,,,,,,2.3521575927734375,35.12673031991969,,,,,,,45817985
+traj,C16H18,"S1 trajectory step (C16_traj_s1, dt 0.5 fs, M_z 512)",,32,Intel Cascade Lake (48 cores/node),,,,,,3.248199462890625,,,7.911785841764261,20.161182602324214,24.97222356274724,33.47536387794341,40,
+traj,C16H18,"S1 trajectory step (C16_traj_half, dt 0.25 fs, M_z 512)",,32,Intel Cascade Lake (48 cores/node),,,,,,3.7695846557617188,,,8.20091522433019,20.49189888111626,22.73915626547144,29.66575139898341,20,
+traj,C20H22,"S1 trajectory step (C20_traj_s1_mz1024, dt 0.5 fs, M_z 1024)",,32,Intel Cascade Lake (48 cores/node);Intel Ice Lake (64 cores/node),,,,,,16.693939208984375,,,17.74328299982735,124.36977532979411,133.21980639612303,152.40106539458503,40,
+opt,C16H18,S0/S1 minimisation step (reference + gradient),,32,Intel Cascade Lake (48 cores/node);Intel Sapphire Rapids (112 cores/node),,,,,,,,,9.702026575431228,15.921143463921423,,27.064335893133343,,

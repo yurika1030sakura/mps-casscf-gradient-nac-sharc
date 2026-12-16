@@ -1,0 +1,8 @@
+{
+ "n_points": 78,
+ "n_above_floor": 41,
+ "c_min": 0.0002903231990712501,
+ "c_max": 0.026496043492943364,
+ "c_median": 0.0020347500042298093,
+ "note": "c = error/rho for iterates whose error exceeds 3x the reference floor of their system; rho=1 points excluded"
+}

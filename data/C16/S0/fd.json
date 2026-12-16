@@ -1,0 +1,103 @@
+{
+ "directions": {
+  "bla": {
+   "estimates": [
+    {
+     "h_Bohr": 0.002,
+     "tight": false,
+     "FD_Eh_Bohr": -0.015041671446169858,
+     "analytic_minus_FD_Eh_Bohr": 1.3545280092737422e-06
+    },
+    {
+     "h_Bohr": 0.001,
+     "tight": false,
+     "FD_Eh_Bohr": -0.015040658126963535,
+     "analytic_minus_FD_Eh_Bohr": 3.412088029515481e-07
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": false,
+     "FD_Eh_Bohr": -0.015040400171528745,
+     "analytic_minus_FD_Eh_Bohr": 8.325336816120132e-08
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": true,
+     "FD_Eh_Bohr": -0.015040401535770798,
+     "analytic_minus_FD_Eh_Bohr": 8.461761021386072e-08
+    }
+   ],
+   "fine_Richardson_Eh_Bohr": -0.015040314186383815,
+   "Richardson_change_Eh_Bohr": 6.16751094639767e-09,
+   "tight_minus_standard_Eh_Bohr": -1.3642420526593924e-09,
+   "analytic_projection_Eh_Bohr": -0.015040316918160584,
+   "analytic_minus_fine_Richardson_Eh_Bohr": -2.731776768336025e-09
+  },
+  "central_cc": {
+   "estimates": [
+    {
+     "h_Bohr": 0.002,
+     "tight": false,
+     "FD_Eh_Bohr": 0.010667608449921318,
+     "analytic_minus_FD_Eh_Bohr": 1.377903032683675e-06
+    },
+    {
+     "h_Bohr": 0.001,
+     "tight": false,
+     "FD_Eh_Bohr": 0.010668644051747833,
+     "analytic_minus_FD_Eh_Bohr": 3.4230120616804416e-07
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": false,
+     "FD_Eh_Bohr": 0.010668904451449635,
+     "analytic_minus_FD_Eh_Bohr": 8.190150436668264e-08
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": true,
+     "FD_Eh_Bohr": 0.010668902064026042,
+     "analytic_minus_FD_Eh_Bohr": 8.428892795883658e-08
+    }
+   ],
+   "fine_Richardson_Eh_Bohr": 0.010668991251350235,
+   "Richardson_change_Eh_Bohr": 1.9989935632717484e-09,
+   "tight_minus_standard_Eh_Bohr": -2.3874235921539366e-09,
+   "analytic_projection_Eh_Bohr": 0.010668986352954001,
+   "analytic_minus_fine_Richardson_Eh_Bohr": -4.898396233771196e-09
+  },
+  "single_cc": {
+   "estimates": [
+    {
+     "h_Bohr": 0.002,
+     "tight": false,
+     "FD_Eh_Bohr": -0.005798304840709534,
+     "analytic_minus_FD_Eh_Bohr": 4.032432135358047e-06
+    },
+    {
+     "h_Bohr": 0.001,
+     "tight": false,
+     "FD_Eh_Bohr": -0.005795282618237252,
+     "analytic_minus_FD_Eh_Bohr": 1.0102096630760365e-06
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": false,
+     "FD_Eh_Bohr": -0.005794539674752741,
+     "analytic_minus_FD_Eh_Bohr": 2.672661785652758e-07
+    },
+    {
+     "h_Bohr": 0.0005,
+     "tight": true,
+     "FD_Eh_Bohr": -0.005794526714453241,
+     "analytic_minus_FD_Eh_Bohr": 2.5430587906501156e-07
+    }
+   ],
+   "fine_Richardson_Eh_Bohr": -0.005794292026924571,
+   "Richardson_change_Eh_Bohr": -1.6816178079655703e-08,
+   "tight_minus_standard_Eh_Bohr": 1.2960299500264227e-08,
+   "analytic_projection_Eh_Bohr": -0.005794272408574176,
+   "analytic_minus_fine_Richardson_Eh_Bohr": 1.9618350394733086e-08
+  }
+ }
+}

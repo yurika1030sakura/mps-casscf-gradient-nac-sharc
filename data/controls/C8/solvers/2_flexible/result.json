@@ -1,0 +1,692 @@
+{
+ "protocol": "frozen_reference_response_v1",
+ "method": "flexible",
+ "quantity": "gradient",
+ "response_M": 256,
+ "ci_loop_M": 128,
+ "ci_normalize_rhs": true,
+ "mps_fit_rank_policy": "response",
+ "mps_fit_tol": 1e-10,
+ "mps_fit_sweeps": 10,
+ "reference_residual_mode": "shifted",
+ "complete": true,
+ "pass": true,
+ "job": "47362945",
+ "engine_commit": "bfe7d80efd40e33876d4bac74ac32c4f4e85eb09",
+ "restoration": {
+  "reference": "archived/pi8_corrected_v1",
+  "source_npz_sha256": "9c126f4612dbcbc95647cb10babfa4e3bbfce5af5532dd588d7a94ace84f3070",
+  "root_archive_sha256": "8f442a5fd986794e0cd782748fececb035bd645130b64f5261866f9cb44c1970",
+  "max_energy_identity_error_Eh": 1.7053025658242404e-13,
+  "root_norms": [
+   0.9999999999999982,
+   0.9999999999999996,
+   0.9999999999999998
+  ],
+  "orbital_gradient_norm": 9.443070582580291e-08,
+  "orbital_gradient_tolerance": 1e-06,
+  "orbital_reoptimization_performed": false,
+  "ci_reoptimization_performed": false,
+  "stationarity_source": "RDMs of the stored REFROOT MPSs; no CASCI refresh",
+  "dense_bridge": {
+   "dense_bridge_used": false,
+   "calls": []
+  }
+ },
+ "setup_wall_s": 2.8534320649923757,
+ "flexible_progress": {
+  "method": "flexible_coupled",
+  "complete": true,
+  "outer_rank": 256,
+  "max_iter": 24,
+  "restart": 8,
+  "check_every": 4,
+  "initial_certificate": {
+   "state": 0,
+   "solver": "flexible_coupled",
+   "converged": false,
+   "rhs_norm": 0.040880629295242554,
+   "true_residual_norm": 0.040880629295242554,
+   "true_residual_relative": 1.0,
+   "residual_tol": 1e-08,
+   "orbital_dim": 761,
+   "response_bond_dim": 128,
+   "root_projector_leakage": 0.0,
+   "wall_s": null,
+   "extra": {},
+   "health": {
+    "overall": "FAIL",
+    "trustworthy": false,
+    "checks": [
+     {
+      "name": "response_converged",
+      "status": "FAIL",
+      "value": false,
+      "message": "did NOT converge — result unreliable"
+     },
+     {
+      "name": "response_certificate",
+      "status": "FAIL",
+      "value": 1.0,
+      "message": "true residual 1.00e+00 EXCEEDS tol 1.0e-08"
+     },
+     {
+      "name": "root_leakage",
+      "status": "PASS",
+      "value": 0.0,
+      "message": "root-projector leakage 0.00e+00 within tol 1.0e-06"
+     }
+    ]
+   }
+  },
+  "history": [
+   {
+    "iteration": 1,
+    "cycle": 1,
+    "projected_relative": 0.0009929270244511523,
+    "checked": false,
+    "retained": false,
+    "arnoldi_breakdown": false,
+    "wall_s": 42.07536641904153
+   },
+   {
+    "iteration": 2,
+    "cycle": 1,
+    "projected_relative": 0.0001020360872387511,
+    "checked": false,
+    "retained": false,
+    "arnoldi_breakdown": false,
+    "wall_s": 58.31265610898845
+   },
+   {
+    "iteration": 3,
+    "cycle": 1,
+    "projected_relative": 9.877801003780913e-06,
+    "checked": false,
+    "retained": false,
+    "arnoldi_breakdown": false,
+    "wall_s": 61.79010096099228
+   },
+   {
+    "iteration": 4,
+    "cycle": 1,
+    "projected_relative": 1.0966257399579897e-06,
+    "checked": true,
+    "retained": true,
+    "arnoldi_breakdown": false,
+    "certificate": {
+     "state": 0,
+     "solver": "flexible_coupled",
+     "converged": false,
+     "rhs_norm": 0.040880629295242554,
+     "true_residual_norm": 4.4830824685857437e-08,
+     "true_residual_relative": 1.0966275583011776e-06,
+     "residual_tol": 1e-08,
+     "orbital_dim": 761,
+     "response_bond_dim": 128,
+     "root_projector_leakage": 3.1085126606014007e-15,
+     "wall_s": null,
+     "extra": {},
+     "health": {
+      "overall": "FAIL",
+      "trustworthy": false,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "FAIL",
+        "value": false,
+        "message": "did NOT converge — result unreliable"
+       },
+       {
+        "name": "response_certificate",
+        "status": "FAIL",
+        "value": 1.0966275583011776e-06,
+        "message": "true residual 1.10e-06 EXCEEDS tol 1.0e-08"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 3.1085126606014007e-15,
+        "message": "root-projector leakage 3.11e-15 within tol 1.0e-06"
+       }
+      ]
+     }
+    },
+    "wall_s": 75.62570682301885
+   },
+   {
+    "iteration": 5,
+    "cycle": 1,
+    "projected_relative": 1.3269429202982198e-07,
+    "checked": false,
+    "retained": false,
+    "arnoldi_breakdown": false,
+    "wall_s": 70.0140370799927
+   },
+   {
+    "iteration": 6,
+    "cycle": 1,
+    "projected_relative": 2.3742999606457497e-08,
+    "checked": false,
+    "retained": false,
+    "arnoldi_breakdown": false,
+    "wall_s": 63.87248099700082
+   },
+   {
+    "iteration": 7,
+    "cycle": 1,
+    "projected_relative": 2.24080002343962e-09,
+    "checked": true,
+    "retained": true,
+    "arnoldi_breakdown": false,
+    "certificate": {
+     "state": 0,
+     "solver": "flexible_coupled",
+     "converged": true,
+     "rhs_norm": 0.040880629295242554,
+     "true_residual_norm": 9.176732182153504e-11,
+     "true_residual_relative": 2.2447629452762454e-09,
+     "residual_tol": 1e-08,
+     "orbital_dim": 761,
+     "response_bond_dim": 128,
+     "root_projector_leakage": 5.684770145938933e-15,
+     "wall_s": null,
+     "extra": {},
+     "health": {
+      "overall": "PASS",
+      "trustworthy": true,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "PASS",
+        "value": true,
+        "message": "converged"
+       },
+       {
+        "name": "response_certificate",
+        "status": "PASS",
+        "value": 2.2447629452762454e-09,
+        "message": "true residual 2.24e-09 within tol 1.0e-08"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 5.684770145938933e-15,
+        "message": "root-projector leakage 5.68e-15 within tol 1.0e-06"
+       }
+      ]
+     }
+    },
+    "wall_s": 78.53841666900553
+   }
+  ],
+  "iterations": 7,
+  "cycles": 1,
+  "stop_reason": "converged",
+  "current_certificate": {
+   "state": 0,
+   "solver": "flexible_coupled",
+   "converged": true,
+   "rhs_norm": 0.040880629295242554,
+   "true_residual_norm": 9.177216763828915e-11,
+   "true_residual_relative": 2.2448814810433715e-09,
+   "residual_tol": 1e-08,
+   "orbital_dim": 761,
+   "response_bond_dim": 128,
+   "root_projector_leakage": 5.8867299056186706e-15,
+   "wall_s": null,
+   "extra": {},
+   "health": {
+    "overall": "PASS",
+    "trustworthy": true,
+    "checks": [
+     {
+      "name": "response_converged",
+      "status": "PASS",
+      "value": true,
+      "message": "converged"
+     },
+     {
+      "name": "response_certificate",
+      "status": "PASS",
+      "value": 2.2448814810433715e-09,
+      "message": "true residual 2.24e-09 within tol 1.0e-08"
+     },
+     {
+      "name": "root_leakage",
+      "status": "PASS",
+      "value": 5.8867299056186706e-15,
+      "message": "root-projector leakage 5.89e-15 within tol 1.0e-06"
+     }
+    ]
+   }
+  },
+  "wall_s": 459.196013503999,
+  "preconditioner": {
+   "kind": "block_factorization",
+   "inner_rank": 128,
+   "ci_max_iter": 8,
+   "ci_rtol": 0.05,
+   "orbital_dim": 761,
+   "orbital_rank": 761,
+   "setup_wall_s": 3.518126951996237,
+   "calls": 7,
+   "application_wall_s": 367.82429263490485,
+   "ci_stats": {
+    "n_slot_solves": 21,
+    "rhs_norm_min": 0.004864201411051967,
+    "rhs_norm_max": 0.9075682962053941,
+    "normalized_slot_solves": 21,
+    "cr_iters_total": 150,
+    "cr_iters_max": 8,
+    "cr_rel_resid_worst": 0.2165970694504479,
+    "cr_recurrence_resid_worst": 0.21659706945045312,
+    "cr_residual_replacements": 0,
+    "cr_false_convergence_events": 0
+   }
+  },
+  "accepted": true
+ },
+ "certificate": {
+  "state": 0,
+  "solver": "flexible_coupled",
+  "converged": true,
+  "rhs_norm": 0.040880629295242554,
+  "true_residual_norm": 9.177216763828915e-11,
+  "true_residual_relative": 2.2448814810433715e-09,
+  "residual_tol": 1e-08,
+  "orbital_dim": 761,
+  "response_bond_dim": 128,
+  "root_projector_leakage": 5.8867299056186706e-15,
+  "wall_s": 459.1969212880358,
+  "extra": {
+   "flexible": {
+    "method": "flexible_coupled",
+    "complete": true,
+    "outer_rank": 256,
+    "max_iter": 24,
+    "restart": 8,
+    "check_every": 4,
+    "initial_certificate": {
+     "state": 0,
+     "solver": "flexible_coupled",
+     "converged": false,
+     "rhs_norm": 0.040880629295242554,
+     "true_residual_norm": 0.040880629295242554,
+     "true_residual_relative": 1.0,
+     "residual_tol": 1e-08,
+     "orbital_dim": 761,
+     "response_bond_dim": 128,
+     "root_projector_leakage": 0.0,
+     "wall_s": null,
+     "extra": {},
+     "health": {
+      "overall": "FAIL",
+      "trustworthy": false,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "FAIL",
+        "value": false,
+        "message": "did NOT converge — result unreliable"
+       },
+       {
+        "name": "response_certificate",
+        "status": "FAIL",
+        "value": 1.0,
+        "message": "true residual 1.00e+00 EXCEEDS tol 1.0e-08"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 0.0,
+        "message": "root-projector leakage 0.00e+00 within tol 1.0e-06"
+       }
+      ]
+     }
+    },
+    "history": [
+     {
+      "iteration": 1,
+      "cycle": 1,
+      "projected_relative": 0.0009929270244511523,
+      "checked": false,
+      "retained": false,
+      "arnoldi_breakdown": false,
+      "wall_s": 42.07536641904153
+     },
+     {
+      "iteration": 2,
+      "cycle": 1,
+      "projected_relative": 0.0001020360872387511,
+      "checked": false,
+      "retained": false,
+      "arnoldi_breakdown": false,
+      "wall_s": 58.31265610898845
+     },
+     {
+      "iteration": 3,
+      "cycle": 1,
+      "projected_relative": 9.877801003780913e-06,
+      "checked": false,
+      "retained": false,
+      "arnoldi_breakdown": false,
+      "wall_s": 61.79010096099228
+     },
+     {
+      "iteration": 4,
+      "cycle": 1,
+      "projected_relative": 1.0966257399579897e-06,
+      "checked": true,
+      "retained": true,
+      "arnoldi_breakdown": false,
+      "certificate": {
+       "state": 0,
+       "solver": "flexible_coupled",
+       "converged": false,
+       "rhs_norm": 0.040880629295242554,
+       "true_residual_norm": 4.4830824685857437e-08,
+       "true_residual_relative": 1.0966275583011776e-06,
+       "residual_tol": 1e-08,
+       "orbital_dim": 761,
+       "response_bond_dim": 128,
+       "root_projector_leakage": 3.1085126606014007e-15,
+       "wall_s": null,
+       "extra": {},
+       "health": {
+        "overall": "FAIL",
+        "trustworthy": false,
+        "checks": [
+         {
+          "name": "response_converged",
+          "status": "FAIL",
+          "value": false,
+          "message": "did NOT converge — result unreliable"
+         },
+         {
+          "name": "response_certificate",
+          "status": "FAIL",
+          "value": 1.0966275583011776e-06,
+          "message": "true residual 1.10e-06 EXCEEDS tol 1.0e-08"
+         },
+         {
+          "name": "root_leakage",
+          "status": "PASS",
+          "value": 3.1085126606014007e-15,
+          "message": "root-projector leakage 3.11e-15 within tol 1.0e-06"
+         }
+        ]
+       }
+      },
+      "wall_s": 75.62570682301885
+     },
+     {
+      "iteration": 5,
+      "cycle": 1,
+      "projected_relative": 1.3269429202982198e-07,
+      "checked": false,
+      "retained": false,
+      "arnoldi_breakdown": false,
+      "wall_s": 70.0140370799927
+     },
+     {
+      "iteration": 6,
+      "cycle": 1,
+      "projected_relative": 2.3742999606457497e-08,
+      "checked": false,
+      "retained": false,
+      "arnoldi_breakdown": false,
+      "wall_s": 63.87248099700082
+     },
+     {
+      "iteration": 7,
+      "cycle": 1,
+      "projected_relative": 2.24080002343962e-09,
+      "checked": true,
+      "retained": true,
+      "arnoldi_breakdown": false,
+      "certificate": {
+       "state": 0,
+       "solver": "flexible_coupled",
+       "converged": true,
+       "rhs_norm": 0.040880629295242554,
+       "true_residual_norm": 9.176732182153504e-11,
+       "true_residual_relative": 2.2447629452762454e-09,
+       "residual_tol": 1e-08,
+       "orbital_dim": 761,
+       "response_bond_dim": 128,
+       "root_projector_leakage": 5.684770145938933e-15,
+       "wall_s": null,
+       "extra": {},
+       "health": {
+        "overall": "PASS",
+        "trustworthy": true,
+        "checks": [
+         {
+          "name": "response_converged",
+          "status": "PASS",
+          "value": true,
+          "message": "converged"
+         },
+         {
+          "name": "response_certificate",
+          "status": "PASS",
+          "value": 2.2447629452762454e-09,
+          "message": "true residual 2.24e-09 within tol 1.0e-08"
+         },
+         {
+          "name": "root_leakage",
+          "status": "PASS",
+          "value": 5.684770145938933e-15,
+          "message": "root-projector leakage 5.68e-15 within tol 1.0e-06"
+         }
+        ]
+       }
+      },
+      "wall_s": 78.53841666900553
+     }
+    ],
+    "iterations": 7,
+    "cycles": 1,
+    "stop_reason": "converged",
+    "current_certificate": {
+     "state": 0,
+     "solver": "flexible_coupled",
+     "converged": true,
+     "rhs_norm": 0.040880629295242554,
+     "true_residual_norm": 9.177216763828915e-11,
+     "true_residual_relative": 2.2448814810433715e-09,
+     "residual_tol": 1e-08,
+     "orbital_dim": 761,
+     "response_bond_dim": 128,
+     "root_projector_leakage": 5.8867299056186706e-15,
+     "wall_s": null,
+     "extra": {},
+     "health": {
+      "overall": "PASS",
+      "trustworthy": true,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "PASS",
+        "value": true,
+        "message": "converged"
+       },
+       {
+        "name": "response_certificate",
+        "status": "PASS",
+        "value": 2.2448814810433715e-09,
+        "message": "true residual 2.24e-09 within tol 1.0e-08"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 5.8867299056186706e-15,
+        "message": "root-projector leakage 5.89e-15 within tol 1.0e-06"
+       }
+      ]
+     }
+    },
+    "wall_s": 459.196013503999,
+    "preconditioner": {
+     "kind": "block_factorization",
+     "inner_rank": 128,
+     "ci_max_iter": 8,
+     "ci_rtol": 0.05,
+     "orbital_dim": 761,
+     "orbital_rank": 761,
+     "setup_wall_s": 3.518126951996237,
+     "calls": 7,
+     "application_wall_s": 367.82429263490485,
+     "ci_stats": {
+      "n_slot_solves": 21,
+      "rhs_norm_min": 0.004864201411051967,
+      "rhs_norm_max": 0.9075682962053941,
+      "normalized_slot_solves": 21,
+      "cr_iters_total": 150,
+      "cr_iters_max": 8,
+      "cr_rel_resid_worst": 0.2165970694504479,
+      "cr_recurrence_resid_worst": 0.21659706945045312,
+      "cr_residual_replacements": 0,
+      "cr_false_convergence_events": 0
+     }
+    },
+    "accepted": true
+   }
+  },
+  "health": {
+   "overall": "PASS",
+   "trustworthy": true,
+   "checks": [
+    {
+     "name": "response_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "response_certificate",
+     "status": "PASS",
+     "value": 2.2448814810433715e-09,
+     "message": "true residual 2.24e-09 within tol 1.0e-08"
+    },
+    {
+     "name": "root_leakage",
+     "status": "PASS",
+     "value": 5.8867299056186706e-15,
+     "message": "root-projector leakage 5.89e-15 within tol 1.0e-06"
+    }
+   ]
+  }
+ },
+ "response_vectors": {
+  "initial": {
+   "complete": true,
+   "kappa_file": "initialresp.npz",
+   "kappa_sha256": "228d9dafca678b0d5611d7b79396e3a29f6bdfc7ae67727e66f1495a4e7a7b85",
+   "ci_tags": [
+    "INITIALRESPCI0",
+    "INITIALRESPCI1",
+    "INITIALRESPCI2"
+   ],
+   "meaning": "Response iterate only; downstream use requires a fresh certificate."
+  },
+  "final": {
+   "complete": true,
+   "kappa_file": "finalresp.npz",
+   "kappa_sha256": "1fcf1f908b2197076d6ec32d5dc199ed0b32ff6b0af6a438b59492306e00dc4b",
+   "ci_tags": [
+    "FINALRESPCI0",
+    "FINALRESPCI1",
+    "FINALRESPCI2"
+   ],
+   "meaning": "Response iterate only; downstream use requires a fresh certificate."
+  }
+ },
+ "initial_certificate": {
+  "state": 0,
+  "solver": "flexible_coupled",
+  "converged": false,
+  "rhs_norm": 0.040880629295242554,
+  "true_residual_norm": 4.4830824685857437e-08,
+  "true_residual_relative": 1.0966275583011776e-06,
+  "residual_tol": 1e-08,
+  "orbital_dim": 761,
+  "response_bond_dim": 128,
+  "root_projector_leakage": 3.1085126606014007e-15,
+  "wall_s": null,
+  "extra": {},
+  "health": {
+   "overall": "FAIL",
+   "trustworthy": false,
+   "checks": [
+    {
+     "name": "response_converged",
+     "status": "FAIL",
+     "value": false,
+     "message": "did NOT converge — result unreliable"
+    },
+    {
+     "name": "response_certificate",
+     "status": "FAIL",
+     "value": 1.0966275583011776e-06,
+     "message": "true residual 1.10e-06 EXCEEDS tol 1.0e-08"
+    },
+    {
+     "name": "root_leakage",
+     "status": "PASS",
+     "value": 3.1085126606014007e-15,
+     "message": "root-projector leakage 3.11e-15 within tol 1.0e-06"
+    }
+   ]
+  }
+ },
+ "total_solver_wall_s": 459.1969212880358,
+ "higher_M_reapplication": {
+  "M": 512,
+  "certificate": {
+   "state": 0,
+   "solver": "higher_M_reapplication",
+   "converged": true,
+   "rhs_norm": 0.0408806292959819,
+   "true_residual_norm": 2.2406464069715003e-09,
+   "true_residual_relative": 5.48094891286747e-08,
+   "residual_tol": 1e-06,
+   "orbital_dim": 761,
+   "response_bond_dim": 128,
+   "root_projector_leakage": 6.038796036573341e-15,
+   "wall_s": 8.099439206998795,
+   "extra": {},
+   "health": {
+    "overall": "PASS",
+    "trustworthy": true,
+    "checks": [
+     {
+      "name": "response_converged",
+      "status": "PASS",
+      "value": true,
+      "message": "converged"
+     },
+     {
+      "name": "response_certificate",
+      "status": "PASS",
+      "value": 5.48094891286747e-08,
+      "message": "true residual 5.48e-08 within tol 1.0e-06"
+     },
+     {
+      "name": "root_leakage",
+      "status": "PASS",
+      "value": 6.038796036573341e-15,
+      "message": "root-projector leakage 6.04e-15 within tol 1.0e-06"
+     }
+    ]
+   }
+  }
+ },
+ "dense_bridge": {
+  "dense_bridge_used": false,
+  "calls": []
+ },
+ "execution_wall_s": 489.8329447329743,
+ "process_cpu_s": 852.9089138659999
+}

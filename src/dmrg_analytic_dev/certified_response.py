@@ -8,12 +8,13 @@ addition makes unreliable.  This module collects that check, together with the
 solution's bond dimension and its leakage out of the reference-root space, into
 a single object that can be serialized next to every gradient/NAC result.
 
-The certificate is about the linear solve: it states that the accepted vector
-satisfies the projected response equation to a stated tolerance, with an a
-posteriori error governed by the smallest non-zero singular value of the
-(gauge/root-projected) response operator.  It is deliberately separate from the
-finite-M truncation error and from the SA-DMRG-CASSCF model error, which are
-reported independently.  No solver behaviour is changed by computing it.
+The certificate records a newly evaluated full-equation residual, as distinct
+from an inner recurrence residual. MPS operator applications and residual
+assembly are themselves approximate: their unbounded errors prevent treating
+this number alone as a rigorous derivative-error bound. For an exact fixed
+linear operator, a solution-error bound would additionally require its smallest
+nonzero singular value. Finite-M reference/model errors and reapplication
+sensitivity require separate checks. No solver behaviour is changed here.
 """
 
 from __future__ import annotations
@@ -101,10 +102,13 @@ def _root_projector_leakage(obj, z) -> Optional[float]:
             continue
         for root in states:
             try:
-                worst = max(worst, abs(float(obj._mps_overlap(root, comp))))
+                overlap = abs(float(obj._mps_overlap(root, comp)))
+                if not np.isfinite(overlap):
+                    return None
+                worst = max(worst, overlap)
                 seen = True
             except Exception:
-                continue
+                return None
     return worst if seen else None
 
 
@@ -123,12 +127,16 @@ def certify_response(
     leakage_tol: float = 1.0e-6,
     check_leakage: bool = True,
     extra: Optional[dict] = None,
+    residual_out: Optional[dict] = None,
+    residual_direction: str = 'fitted',
+    exact_import_validation: bool = True,
 ) -> ResponseCertificate:
     """Build the certificate for an accepted response solution ``z``.
 
     Recomputes the explicit residual ``b - A z`` against the global coupled
-    operator (``obj.matvec_mps``); this is the same arbiter the solvers use, so
-    the certificate never disagrees with the accepted solution.
+    operator (``obj.matvec_mps``). A fresh measurement can disagree with an
+    earlier acceptance because MPS applications and additions are approximate;
+    callers must use this returned certificate rather than an inherited flag.
 
     The right-hand side must be the one the solver targeted.  When ``rhs`` is not
     supplied it is rebuilt here: a state gradient RHS for ``rhs_kind="grad"`` or
@@ -138,6 +146,12 @@ def certify_response(
     passing an already-projected RHS is harmless.
     """
     state = int(state)
+    if rhs_kind not in {"grad", "nac"}:
+        raise ValueError("rhs_kind must be 'grad' or 'nac'")
+    if residual_direction not in {'fitted', 'exact_normalized'}:
+        raise ValueError('Unknown residual direction mode')
+    if not np.isfinite(tol) or tol <= 0 or not np.isfinite(leakage_tol) or leakage_tol <= 0:
+        raise ValueError("Certificate tolerances must be positive and finite")
     if rhs is None:
         if rhs_kind == "nac":
             if nac_pair is None:
@@ -147,14 +161,68 @@ def certify_response(
             rhs = obj.build_rhs_mps(state)
     if project:
         rhs, _ = obj.project_vector_ci_mps(rhs, label="CERT-RHS-PROJ", mode="all")
-    rhs_norm = float(rhs.norm())
-    resid = rhs.add_scaled(obj.matvec_mps(z), -1.0, label=f"CERT-RES{state}")
-    r_norm = float(resid.norm())
-    rel = r_norm / max(rhs_norm, 1.0e-300)
+    if residual_direction == 'exact_normalized':
+        from exact_direction import stable_rhs_norm
+        rhs_norm, rhs_arithmetic = stable_rhs_norm(
+            obj, rhs, validate_import=exact_import_validation)
+    else:
+        rhs_norm = float(rhs.norm())
+    image = obj.matvec_mps(z)
+    norm_mode = getattr(obj, '_certificate_norm_mode', 'fitted')
+    if norm_mode not in {'fitted', 'direct_sum'}:
+        raise ValueError('Unknown certificate residual norm mode')
+    if residual_direction == 'exact_normalized':
+        if norm_mode != 'direct_sum':
+            raise ValueError('Exact residual directions require the direct-sum certificate')
+        from exact_direction import exact_residual_direction
+        r_norm, resid, arithmetic = exact_residual_direction(
+            obj, rhs, image, return_vector=residual_out is not None,
+            validate_import=exact_import_validation)
+        arithmetic['rhs_norm_arithmetic'] = rhs_arithmetic
+    else:
+        resid = rhs.add_scaled(image, -1.0, label=f"CERT-RES{state}")
+        fitted_norm = float(resid.norm())
+        r_norm = fitted_norm
+        arithmetic = {'mode': norm_mode, 'fitted_residual_norm': fitted_norm}
+    if norm_mode == 'direct_sum' and residual_direction == 'fitted':
+        # An MPS fit to b - A z can discard part of a small defect. Measure
+        # that difference with untruncated block-sparse sums and QR instead.
+        # This controls subtraction only; b and A z are still fitted MPSs.
+        from mps_combination_norm import native_sum_norm
+        if len(rhs.ci_mps) != len(image.ci_mps) or not rhs.ci_mps:
+            raise ValueError('Residual CI components are missing or mismatched')
+        slots = [native_sum_norm(obj, [(1.0, b), (-1.0, a)],
+                    max_storage_bytes=obj._certificate_norm_max_bytes)
+                 for b, a in zip(rhs.ci_mps, image.ci_mps)]
+        orbital_norm = float(np.linalg.norm(obj.mc.pack_uniq_var(rhs.kappa - image.kappa)))
+        components = np.asarray([orbital_norm] + [s['norm'] for s in slots])
+        if not np.isfinite(components).all() or np.any(components < 0):
+            raise FloatingPointError('Invalid untruncated residual norm')
+        r_norm = float(np.linalg.norm(components))
+        arithmetic.update(orbital_residual_norm=orbital_norm, ci_slots=slots,
+            direct_sum_max_tensor_bytes=obj._certificate_norm_max_bytes,
+            scope='Untruncated subtraction of supplied fitted RHS/operator image; not an error bound on their construction.')
+    if residual_direction == 'exact_normalized':
+        # A denominator floor can falsely accept a defect larger than a tiny
+        # nonzero RHS. Only literal zero has a separate definition here.
+        rel = r_norm / rhs_norm if rhs_norm > 0.0 else (0.0 if r_norm == 0.0 else float('inf'))
+    else:
+        rel = r_norm / max(rhs_norm, 1.0e-300)
+    # Optional reuse by defect-correction algorithms avoids a second expensive
+    # matvec. This is the actual residual just measured, not a recurrence.
+    if residual_out is not None:
+        residual_out['vector'] = resid
+        residual_out['vector_is_fitted'] = residual_direction == 'fitted'
+        residual_out['vector_is_normalized'] = residual_direction == 'exact_normalized' and r_norm > 0.0
+        residual_out['norm_mode'] = norm_mode
+        residual_out['certified_norm'] = r_norm
 
     leakage = _root_projector_leakage(obj, z) if check_leakage else None
-    converged = bool(rel < tol and (leakage is None or leakage < leakage_tol))
+    norms_valid = np.isfinite([rhs_norm, r_norm, rel]).all() and min(rhs_norm, r_norm, rel) >= 0
+    leakage_valid = not check_leakage or (leakage is not None and leakage < leakage_tol)
+    converged = bool(norms_valid and rel < tol and leakage_valid)
 
+    from response_contract import operator_contract
     return ResponseCertificate(
         state=state,
         solver=str(solver),
@@ -167,5 +235,10 @@ def certify_response(
         response_bond_dim=_response_bond_dim(z),
         root_projector_leakage=leakage,
         wall_s=wall_s,
-        extra=dict(extra or {}),
+        extra={**dict(extra or {}), 'residual_arithmetic': arithmetic,
+            'operator_contract': operator_contract(obj),
+            'reference_residual_refinement': list(getattr(obj, 'reference_residual_refinement', [])), **(
+            {'reference_roots': dict(obj.reference_root_certificate)}
+            if getattr(obj, 'reference_root_certificate', None) is not None else {}
+        )},
     )

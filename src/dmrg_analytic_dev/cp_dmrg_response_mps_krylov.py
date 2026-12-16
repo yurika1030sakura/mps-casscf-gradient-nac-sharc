@@ -117,11 +117,54 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
                  weights=None, m_compress=None, sz_scratch_root=None,
                  backend: str = "freitag_reiher", mps_fit_sweeps: int = 10,
                  mps_fit_tol: float = 1.0e-10, mps_only: bool = False,
+                 mps_fit_cutoff: float = 0.0,
+                 mps_fit_rank_policy: str = "input",
+                 mps_addition_method: str = "native",
+                 mps_svd_max_storage_bytes: int = 2**27,
+                 reference_residual_mode: str = "difference",
+                 reference_residual_fit: str = "legacy",
+                 reference_residual_svd_sweeps: int = 20,
+                 reference_residual_svd_tol: float = 1e-18,
+                 certificate_norm_mode: str = "fitted",
+                 certificate_norm_max_bytes: int = 2**30,
                  phase_ci_list=None, initial_guess: str = "zero",
                  initial_guess_sweeps: int = 4,
                  initial_guess_tol: float = 1.0e-6,
                  initial_guess_proj_weight: float = 20.0,
                  linear_solver: str = "gmres"):
+        mps_fit_rank_policy = str(mps_fit_rank_policy).strip().lower()
+        if mps_fit_rank_policy not in {"input", "response"}:
+            raise ValueError("mps_fit_rank_policy must be 'input' or 'response'")
+        mps_addition_method = str(mps_addition_method).strip().lower()
+        if mps_addition_method not in {"native", "svd_round"}:
+            raise ValueError("mps_addition_method must be 'native' or 'svd_round'")
+        if mps_addition_method == "svd_round" and (mps_fit_rank_policy != "response" or mps_fit_cutoff != 0.):
+            raise ValueError("SVD addition requires response rank and cutoff0")
+        if (isinstance(mps_svd_max_storage_bytes, bool)
+                or not isinstance(mps_svd_max_storage_bytes, (int, np.integer))
+                or mps_svd_max_storage_bytes <= 0):
+            raise ValueError("mps_svd_max_storage_bytes must be a positive integer")
+        reference_residual_mode = str(reference_residual_mode).strip().lower()
+        if reference_residual_mode not in {"difference", "shifted"}:
+            raise ValueError("reference_residual_mode must be 'difference' or 'shifted'")
+        from reference_residual_fit import validate_settings
+        validate_settings(reference_residual_fit, reference_residual_svd_sweeps, reference_residual_svd_tol)
+        if reference_residual_fit == 'svd_refine' and (reference_residual_mode != 'shifted' or mps_fit_rank_policy != 'response' or mps_fit_cutoff != 0.):
+            raise ValueError('SVD refinement requires shifted residuals, response-rank fitting and cutoff0')
+        self._reference_residual_fit = reference_residual_fit
+        self._reference_residual_svd_sweeps = int(reference_residual_svd_sweeps)
+        self._reference_residual_svd_tol = float(reference_residual_svd_tol)
+        self.reference_residual_refinement = []
+        if certificate_norm_mode not in {"fitted", "direct_sum"}:
+            raise ValueError("certificate_norm_mode must be 'fitted' or 'direct_sum'")
+        if (isinstance(certificate_norm_max_bytes, bool)
+                or not isinstance(certificate_norm_max_bytes, (int, np.integer))
+                or certificate_norm_max_bytes <= 0):
+            raise ValueError("certificate_norm_max_bytes must be a positive integer")
+        self._certificate_norm_mode = certificate_norm_mode
+        self._certificate_norm_max_bytes = int(certificate_norm_max_bytes)
+        if not np.isfinite(mps_fit_cutoff) or mps_fit_cutoff < 0:
+            raise ValueError('MPS fitting cutoff must be finite and nonnegative')
         if mps_only:
             self.backend = backend
             self.mc = mc
@@ -174,6 +217,22 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
             )
         self._mps_fit_sweeps = int(mps_fit_sweeps)
         self._mps_fit_tol = float(mps_fit_tol)
+        # An absolute density-matrix cutoff can erase a tiny response vector
+        # even with ample bond capacity. Keep the requested rank cap, but use
+        # no amplitude-dependent deletion by default. 1e-24 reproduces the
+        # historical block2 setting for explicit legacy reapplications.
+        self._mps_fit_cutoff = float(mps_fit_cutoff)
+        # 'input' preserves historical fitting capacity. 'response' explicitly
+        # allows MPO products and sums to grow up to the current response rank.
+        # A post-fit compression cap alone cannot request this growth.
+        self._mps_fit_rank_policy = mps_fit_rank_policy
+        # The native path remains the default. This experimental option changes
+        # only two-term addition, never the certificate metric or MPO multiply.
+        self._mps_addition_method = mps_addition_method
+        self._mps_svd_max_storage_bytes = int(mps_svd_max_storage_bytes)
+        self._svd_addition_stats = dict(calls=0, exact_zero_results=0,
+            max_discarded_norm=0., max_direct_sum_bytes=0, max_output_rank=0)
+        self._reference_residual_mode = reference_residual_mode
         # Zero-safe MPS additions (see _combine_mps): order terms largest
         # first and drop negligible ones so a block2 addition fit is never
         # initialized from a zero-norm MPS (an ALS fixed point for
@@ -199,11 +258,42 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
         self._stagnation_min_iter = 8   # never stagnation-break before this many iters
         self._wall_budget_s = None      # optional hard wall-clock ceiling for a solve
         self._tag_counter = count()
+        # Different response objects can share one driver/scratch directory
+        # (for example a higher-M reapplication). Counters alone then collide.
+        from uuid import uuid4
+        self._tag_namespace = uuid4().hex[:12]
         self._identity_mpo = None
         self._zero_state_mps_cache = {}
         self._mps_hcc_mpo = None
         self._phase_ci_list = phase_ci_list
+        from reference_stationarity import validate_stored_mps_layout, certify_stored_mps_roots
+        validate_stored_mps_layout(self._mps_states, expected_sites=self.ncas,
+                                   expected_target=self._driver_su2.target)
+        # Native contractions and fits can move an input MPS's canonical
+        # center and update its on-disk tensors. A copied Python list still
+        # shares those mutable objects with the CASSCF solver and other
+        # response owners (e.g. a higher-rank reapplication). Give this owner
+        # private native roots before phase alignment or any contractions.
+        self._mps_states = [
+            self._copy_mps(root, tag=self._new_tag(f"OWNED-REFERENCE-{i}"))
+            for i, root in enumerate(self._mps_states)
+        ]
         self._state_mps = self._build_phase_aligned_state_mps()
+        # Live CASSCF roots can arrive here without ever passing through the
+        # frozen-reference loader. Validate the actual response basis as well.
+        with self._use_su2_frame():
+            root_check = certify_stored_mps_roots(
+                self._driver_su2, self._state_mps,
+                expected_sites=self.ncas, expected_target=self._driver_su2.target,
+            )
+        self.reference_root_certificate = {
+            'passed': True, 'roots': len(self._state_mps),
+            'norm_error': root_check['norm_error'],
+            'orthogonality_error': root_check['orthogonality_error'],
+            'norm_tolerance': root_check['norm_tolerance'],
+            'orthogonality_tolerance': root_check['orthogonality_tolerance'],
+            'scope': 'Stored reference overlaps only; not eigenstate or orbital stationarity.',
+        }
         self._hci0_mps_cache = None
         self._corr_mps_cache = None
         self._eci0_mps_cache = None
@@ -243,7 +333,7 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
     # ------------------------------------------------------------------
 
     def _new_tag(self, prefix: str) -> str:
-        return f"KRY-{prefix}-{next(self._tag_counter)}"
+        return f"KRY-{self._tag_namespace}-{prefix}-{next(self._tag_counter)}"
 
     def _identity(self):
         if self._identity_mpo is None:
@@ -263,21 +353,33 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
             return self._driver_su2.copy_mps(mps, tag=tag)
 
     def _mps_overlap(self, bra, ket) -> float:
+        if getattr(self, "_cleanup_private_overlap_copies", False):
+            from owned_overlap import owned_overlap
+            return owned_overlap(self, bra, ket)
+        # Native expectation moves its private bra toward the ket center but
+        # does not normalize a left-S fusion first. Own and normalize both
+        # operands so mixed-center overlaps retain Hermitian symmetry.
         with self._use_su2_frame():
+            private_bra = self._copy_mps(bra, self._new_tag("SAFE-OV-BRA"))
+            private_ket = self._copy_mps(ket, self._new_tag("SAFE-OV-KET"))
+            private_bra, _ = self._driver_su2.adjust_mps(private_bra, dot=1)
+            private_ket, _ = self._driver_su2.adjust_mps(private_ket, dot=1)
             return float(
                 self._driver_su2.expectation(
-                    bra, self._identity(), ket, iprint=0,
+                    private_bra, self._identity(), private_ket, iprint=0,
                 )
             )
 
     def _scale_mps(self, mps, scalar: float, tag: str):
-        return self._combine_mps([(float(scalar), mps)], tag=tag)
+        from mps_linear_algebra import scale_mps_exact
+        with self._use_su2_frame():
+            return scale_mps_exact(self._driver_su2, mps, scalar, tag=tag)
 
     def _zero_like(self, ref_mps, tag: str):
         return self._scale_mps(ref_mps, 0.0, tag=tag)
 
     def _combine_mps(self, terms, tag: str):
-        """Fit a linear combination of MPS objects with block2 addition.
+        """Combine MPS objects using native fits or opt-in fixed-M SVD rounding.
 
         ZERO-SAFETY (load-bearing for correctness, not just cost): block2's
         addition fit is initialized from the FIRST term's MPS, and a
@@ -294,7 +396,13 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
         zero-initialized fit.  Setting the attribute False restores the
         historic behavior (used only by disease-pin regression tests).
         """
-        filtered = [(float(c), m) for c, m in terms if abs(float(c)) > 1.0e-15]
+        if not terms:
+            raise ValueError('An MPS combination requires at least one source')
+        if any(not np.isfinite(float(c)) for c, _m in terms):
+            raise ValueError('MPS coefficients must be finite')
+        # An absolute coefficient cutoff breaks homogeneity: a small scalar
+        # multiplying a large-norm MPS may still be a significant contribution.
+        filtered = [(float(c), m) for c, m in terms if float(c) != 0.0]
         if not filtered:
             ref = terms[0][1]
             filtered = [(0.0, ref)]
@@ -311,33 +419,105 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
                 filtered = [(c, m) for _w, c, m in kept]
 
         def add_two(ca, ma, cb, mb, out_tag):
-            bra = self._copy_mps(ma, out_tag)
-            bd = max(int(ma.info.bond_dim), int(mb.info.bond_dim), int(bra.info.bond_dim))
-            # Cap the addition fit bond dimension at the response compression bond
-            # dim.  Otherwise an addition that involves the reference state (kept
-            # at the build M, e.g. 512-800) fits at that M regardless of
-            # m_compress, so reducing m_compress never reduces the cost -- a single
-            # SU2 addition at M=512 grinds ~170 s, and there are many per matvec.
-            # This (not the eris cache) is the beyond-FCI response stall; capping
-            # at m_compress makes m_compress an effective cost lever.
+            output_scale = None
+            if (getattr(self, "_mps_combine_zero_safe", True)
+                    and any(0.0 < abs(c) < 1.0e-12 for c in (ca, cb))):
+                # block2 constructs scalar identity MPOs for ca and cb. Tiny
+                # absolute weights can disappear there even with cutoff=0.
+                # Normalize only for these small scalar weights. This is an
+                # algebraically equivalent change of units, never a pruning
+                # or convergence threshold. Ordinary fits retain their scale.
+                na = float(np.sqrt(max(self._mps_overlap(ma, ma), 0.0)))
+                nb = float(np.sqrt(max(self._mps_overlap(mb, mb), 0.0)))
+                output_scale = max(abs(ca) * na, abs(cb) * nb)
+                if not np.isfinite([na, nb, output_scale]).all():
+                    raise ValueError('Nonfinite MPS combination amplitude')
+                if output_scale == 0.0:
+                    return self._zero_like(ma, out_tag)
+                if na == 0.0 or ca == 0.0:
+                    return self._scale_mps(mb, cb, out_tag)
+                if nb == 0.0 or cb == 0.0:
+                    return self._scale_mps(ma, ca, out_tag)
+                ma = self._scale_mps(ma, 1.0 / na, self._new_tag('ADD-UNIT-A'))
+                mb = self._scale_mps(mb, 1.0 / nb, self._new_tag('ADD-UNIT-B'))
+                ca, cb = ca * na / output_scale, cb * nb / output_scale
+            working_tag = (self._new_tag('ADD-UNIT-OUT')
+                           if output_scale is not None else out_tag)
+            method = str(getattr(self, '_mps_addition_method', 'native')).strip().lower()
+            # Preserve the original native copy/cap ordering exactly. The SVD
+            # lane owns its output allocation and has no initial fitted bra.
+            bra = self._copy_mps(ma, working_tag) if method == 'native' else None
+            bd = max(int(ma.info.bond_dim), int(mb.info.bond_dim),
+                     int(bra.info.bond_dim) if bra is not None else 0)
+            # Historical policy caps input capacity. The opt-in response
+            # policy also permits growth, including during higher-rank checks.
             if self._m_compress is not None:
-                bd = min(bd, int(self._m_compress))
-            with self._use_su2_frame():
-                self._driver_su2.addition(
-                    bra, ma, mb,
-                    mpo_a=float(ca), mpo_b=float(cb),
-                    n_sweeps=self._mps_fit_sweeps,
-                    tol=self._mps_fit_tol,
-                    bra_bond_dims=[bd],
-                    iprint=0,
-                )
-            return bra
+                if getattr(self, "_mps_fit_rank_policy", "input") == "response":
+                    bd = int(self._m_compress)
+                else:
+                    bd = min(bd, int(self._m_compress))
+            if method == 'svd_round':
+                if (getattr(self, '_mps_fit_rank_policy', 'input') != 'response'
+                        or getattr(self, '_mps_fit_cutoff', 0.) != 0.):
+                    raise ValueError('SVD addition requires response rank and cutoff0')
+                refs = getattr(self, '_state_mps', None)
+                if not refs:
+                    refs = getattr(self, '_mps_states', None)
+                if not refs or len({int(r.dot) for r in refs}) != 1:
+                    raise ValueError('SVD addition requires consistent reference-projector layouts')
+                required_dot = int(refs[0].dot)
+                from mps_svd_rounding import round_native_sum
+                answer = round_native_sum(self, [(ca, ma), (cb, mb)],
+                    tag=working_tag, required_dot=required_dot,
+                    max_bond_dimension=bd,
+                    max_storage_bytes=self._mps_svd_max_storage_bytes,
+                    measure_error=False)
+                if answer.exact_zero:
+                    # Scaling an exact zero preserves its source layout. Do
+                    # not return an operand-dot1 zero to dot2 projectors (or
+                    # vice versa); no zero-state gauge sweep is assumed safe.
+                    if int(ma.dot) != required_dot:
+                        raise ValueError('SVD zero result source dot differs from reference projectors')
+                    bra = self._zero_like(ma, working_tag)
+                    if int(bra.dot) != required_dot:
+                        raise ValueError('SVD zero result changed the required projector dot')
+                else:
+                    bra = answer.state
+                stats = self._svd_addition_stats
+                stats['calls'] += 1
+                stats['verified_svd_fallbacks'] = stats.get('verified_svd_fallbacks', 0) + len(answer.metadata.get('svd_fallbacks', []))
+                stats['exact_zero_results'] += int(answer.exact_zero)
+                stats['max_discarded_norm'] = max(stats['max_discarded_norm'],
+                    answer.metadata.get('discarded_root_sum_square_original_scale', 0.)
+                    * (abs(output_scale) if output_scale is not None else 1.))
+                stats['max_direct_sum_bytes'] = max(stats['max_direct_sum_bytes'],
+                    answer.metadata['exact_sum']['direct_sum_tensor_bytes'])
+                stats['max_output_rank'] = max(stats['max_output_rank'],
+                    answer.metadata.get('output_max_bond', 0))
+                stats['support_blocks_removed'] = stats.get('support_blocks_removed', 0) + answer.metadata.get('support_blocks_removed', 0)
+            elif method == 'native':
+                # Native addition mutates private input layouts. The SVD lane
+                # owns its private imports inside round_native_sum instead.
+                ma = self._copy_mps(ma, self._new_tag('ADD-INPUT-A'))
+                mb = self._copy_mps(mb, self._new_tag('ADD-INPUT-B'))
+                with self._use_su2_frame():
+                    self._driver_su2.addition(
+                        bra, ma, mb,
+                        mpo_a=float(ca), mpo_b=float(cb),
+                        n_sweeps=self._mps_fit_sweeps,
+                        tol=self._mps_fit_tol,
+                        bra_bond_dims=[bd],
+                        cutoff=getattr(self, "_mps_fit_cutoff", 0.0),
+                        iprint=0,
+                    )
+            else:
+                raise ValueError('Unknown MPS addition method: ' + method)
+            return (self._scale_mps(bra, output_scale, out_tag)
+                    if output_scale is not None else bra)
 
         if len(filtered) == 1:
             c, m = filtered[0]
-            if abs(c - 1.0) <= 1.0e-15:
-                return self._copy_mps(m, tag)
-            return add_two(c, m, 0.0, m, tag)
+            return self._scale_mps(m, c, tag)
 
         c0, m0 = filtered[0]
         c1, m1 = filtered[1]
@@ -671,6 +851,8 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
         """Return ``sum_i coeff_i * vector_i`` in mixed orbital/MPS form."""
         if not terms:
             raise ValueError("empty vector linear combination")
+        if any(not np.isfinite(float(coeff)) for coeff, _vec in terms):
+            raise ValueError("Vector coefficients must be finite")
         kappa = np.zeros_like(terms[0][1].kappa)
         for coeff, vec in terms:
             kappa += float(coeff) * vec.kappa
@@ -678,11 +860,13 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
 
         ci_out = []
         for istate in range(self.nstates):
+            # A tiny coefficient may multiply a large MPS. Relative pruning,
+            # when needed, belongs in _combine_mps after measuring both norms.
             ci_terms = [
                 (float(coeff), vec.ci_mps[istate])
                 for coeff, vec in terms
                 if (
-                    abs(float(coeff)) > 1.0e-15
+                    float(coeff) != 0.0
                     and not self._is_cached_zero_mps(istate, vec.ci_mps[istate])
                 )
             ]
@@ -725,6 +909,9 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
         return self._hcc_shifted_mpo_cache[state]
 
     def _sigma_mps(self, mpo, mps, tag: str):
+        fit_options = {}
+        if getattr(self, "_mps_fit_rank_policy", "input") == "response":
+            fit_options["bra_bond_dim"] = self._m_compress
         with self._use_su2_frame():
             sig, _ = single_site_sigma_mps_native(
                 self._driver_su2, mpo, mps,
@@ -732,7 +919,9 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
                 n_sweeps=self._mps_fit_sweeps,
                 tol=self._mps_fit_tol,
                 M_compress=self._m_compress,
+                cutoff=getattr(self, "_mps_fit_cutoff", 0.0),
                 iprint=0,
+                **fit_options,
             )
         return sig
 
@@ -744,12 +933,45 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
         corr = []
         eci0 = []
         for i, state in enumerate(self._state_mps):
-            sig = self._sigma_mps(mpo, state, tag=self._new_tag(f"HCI0-{i}"))
-            e = self._mps_overlap(state, sig)
-            c = self._combine_mps(
-                [(1.0, sig), (-e, state)],
-                tag=self._new_tag(f"CORR-{i}"),
-            )
+            # In shifted mode E is an independent expectation and the
+            # correction is built from (H-E)|Psi>. The unshifted H|Psi>
+            # cache has no numerical consumers in this implementation.
+            # Keep the original route by default and in difference mode.
+            skip_unshifted = (getattr(self, '_skip_unused_reference_sigma', False)
+                              and getattr(self, '_reference_residual_mode', 'difference') == 'shifted')
+            sig = (None if skip_unshifted else
+                   self._sigma_mps(mpo, state, tag=self._new_tag(f"HCI0-{i}")))
+            if getattr(self, "_reference_residual_mode", "difference") == "shifted":
+                # Measure E without a fitted H|Psi> intermediate and contract
+                # (H-E)|Psi> directly. This avoids subtracting two large fitted
+                # vectors to recover a much smaller reference CI residual.
+                norm = self._mps_overlap(state, state)
+                if not np.isfinite(norm) or norm <= 0:
+                    raise ValueError("Reference MPS has invalid norm")
+                with self._use_su2_frame():
+                    e = float(self._driver_su2.expectation(state, mpo, state, iprint=0)) / norm
+                    if not np.isfinite(e):
+                        raise ValueError("Nonfinite reference expectation energy")
+                    cache = self._build_eris_cache()
+                    shifted = self._driver_su2.get_qc_mpo(
+                        np.asarray(cache["h1cas_0"]), np.asarray(cache["eri_cas"]),
+                        ecore=-e, iprint=0,
+                    )
+                self._hcc_shifted_mpo_cache[i] = shifted
+                if getattr(self, '_reference_residual_fit', 'legacy') == 'svd_refine':
+                    from reference_residual_fit import two_site_reference, refine_sigma
+                    private = two_site_reference(self, state)
+                    initial = self._sigma_mps(shifted, private, tag=self._new_tag(f"CORR-SHIFT-SEED-{i}"))
+                    c, report = refine_sigma(self, shifted, private, initial, root=i)
+                    self.reference_residual_refinement.append(report)
+                else:
+                    c = self._sigma_mps(shifted, state, tag=self._new_tag(f"CORR-SHIFT-{i}"))
+            else:
+                e = self._mps_overlap(state, sig)
+                c = self._combine_mps(
+                    [(1.0, sig), (-e, state)],
+                    tag=self._new_tag(f"CORR-{i}"),
+                )
             hci0.append(sig)
             corr.append(c)
             eci0.append(float(e))
@@ -1056,7 +1278,7 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
             )
             for j, state in enumerate(self._state_mps):
                 ovlp = self._mps_overlap(merged, state)
-                if abs(ovlp) > 1.0e-14:
+                if ovlp != 0.0:
                     merged = self._combine_mps(
                         [(1.0, merged), (-ovlp, state)],
                         tag=self._new_tag(f"MV-PROJ{i}-{j}"),
@@ -1124,7 +1346,7 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
             for j, state in refs:
                 ovlp = self._mps_overlap(state, mps)
                 max_before = max(max_before, abs(float(ovlp)))
-                if abs(ovlp) > 1.0e-14:
+                if ovlp != 0.0:
                     terms.append((-float(ovlp), state))
             if len(terms) == 1:
                 out = self._copy_mps(mps, tag=self._new_tag(f"{label}-{i}"))
@@ -1178,16 +1400,21 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
                 rhs_i,
                 tag=self._new_tag(f"X0-HCC-BRA-{i}"),
             )
+            private_rhs = self._copy_mps(rhs_i, self._new_tag(f"X0-HCC-RHS-{i}"))
+            private_roots = [self._copy_mps(root, self._new_tag(f"X0-HCC-ROOT-{i}-{j}"))
+                             for j, root in enumerate(self._state_mps)]
             with self._use_su2_frame():
+                private_roots = [self._driver_su2.adjust_mps(root, dot=root.dot)[0]
+                                 for root in private_roots]
                 self._driver_su2.multiply(
                     bra,
                     self._identity(),
-                    rhs_i,
+                    private_rhs,
                     left_mpo=self._hcc_shifted_mpo(i),
                     n_sweeps=max(self._initial_guess_sweeps, 1),
                     tol=self._initial_guess_tol,
                     bra_bond_dims=[self._m_compress],
-                    proj_mpss=list(self._state_mps),
+                    proj_mpss=private_roots,
                     proj_weights=[self._initial_guess_proj_weight]
                     * len(self._state_mps),
                     linear_max_iter=4000,
@@ -1195,7 +1422,7 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
                 )
             for j, root in enumerate(self._state_mps):
                 ovlp = self._mps_overlap(root, bra)
-                if abs(ovlp) > 1.0e-14:
+                if ovlp != 0.0:
                     bra = self._combine_mps(
                         [(1.0, bra), (-ovlp, root)],
                         tag=self._new_tag(f"X0-HCC-PROJ-{i}-{j}"),
@@ -1242,7 +1469,7 @@ class CPDMRGCASSCFResponseMPSKrylov(CPDMRGCASSCFResponseMPS):
         terms = [
             (float(c), q[i])
             for i, c in enumerate(y[:h.shape[1]])
-            if abs(float(c)) > 1.0e-14
+            if float(c) != 0.0
         ]
         self._add_timing("initial_guess_gmres_recycle_project",
                          time.perf_counter() - t0)

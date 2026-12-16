@@ -1,0 +1,112 @@
+{
+ "step": "t0031",
+ "tag": "T0031",
+ "e_states": [
+  -608.9780031580541,
+  -608.860327822614,
+  -608.8320488894797
+ ],
+ "displacement_from_prev_bohr": 0.07644203797937786,
+ "cross_geometry_warm_start": true,
+ "overlap_prev_new": [
+  [
+   0.9997818359281545,
+   0.012826731678935159,
+   7.985528197029801e-09
+  ],
+  [
+   -0.012898391240210551,
+   0.9994381664756402,
+   1.3327317680000839e-07
+  ],
+  [
+   2.7284613356853837e-08,
+   1.1550643803752425e-07,
+   0.9995701728718743
+  ]
+ ],
+ "overlap_diag_abs": [
+  0.9997818359281545,
+  0.9994381664756402,
+  0.9995701728718743
+ ],
+ "root_signs_applied": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "root_character_swap": false,
+ "active_sigma_min_vs_seed": 0.9999724249473794,
+ "ref_build_wall_s": 472.40527964010835,
+ "dmrg_warm_start": true,
+ "quantities": {
+  "g1": {
+   "derivative": "g1",
+   "residual": 0.00024877216949607204,
+   "accepted_loose": false,
+   "stop": "derivative_converged",
+   "iterations": 2,
+   "initial_residual": 0.027706201495875278,
+   "solve_wall_s": 1445.0886669419706,
+   "total_wall_s": 1469.0714318659157,
+   "peak_rss_gib": 3.1583786010742188,
+   "engine": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+   "source_sha256": "f0e14cceb646955cb745a56ff15df14e9ffba1edfc6e49dc2f8e6c338efa672c"
+  },
+  "nac": {
+   "derivative": "nac",
+   "residual": 0.00019087308405608855,
+   "accepted_loose": false,
+   "stop": "derivative_converged",
+   "iterations": 2,
+   "initial_residual": 0.053892752959656086,
+   "solve_wall_s": 1235.4649177473038,
+   "total_wall_s": 1260.4178214017302,
+   "peak_rss_gib": 3.062286376953125,
+   "engine": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+   "source_sha256": "c40552d02e19e6e9f12d1829589cd6494730743ecf97c2b84121314e920f0316"
+  }
+ },
+ "point_wall_s_this_run": 1950.483822626993,
+ "reference": {
+  "engine": {
+   "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0"
+  },
+  "nroots": 3,
+  "state_m": 256,
+  "threads": 32,
+  "e_states": [
+   -608.9780031580541,
+   -608.860327822614,
+   -608.8320488894797
+  ],
+  "root_signs_applied": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "overlap_sigma_min": 0.9995172220261118,
+  "overlap_prev_new": [
+   [
+    0.9997818359281545,
+    0.012826731678935159,
+    7.985528197029801e-09
+   ],
+   [
+    -0.012898391240210551,
+    0.9994381664756402,
+    1.3327317680000839e-07
+   ],
+   [
+    2.7284613356853837e-08,
+    1.1550643803752425e-07,
+    0.9995701728718743
+   ]
+  ],
+  "max_overlap_assignment": [
+   0,
+   1,
+   2
+  ]
+ }
+}

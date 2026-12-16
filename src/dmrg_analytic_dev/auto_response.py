@@ -3,7 +3,8 @@
 Picks a solver, accepts its result only if the a posteriori certificate
 (:mod:`certified_response`) confirms the true residual against the full coupled
 operator, and otherwise falls back to the robust global MPS-Krylov solver.  The
-returned solution is always the one that passed the certificate.
+returned solution is accompanied by its certificate, which may still fail.
+Callers must not release a derivative from a failed certificate.
 
 For a state gradient the sweep-localized Schur solver is tried first (it routes
 the active-space work through block2 sweeps); if its certified residual is not
@@ -19,6 +20,63 @@ from typing import Optional
 
 from cp_dmrg_response_mps_krylov import MPSKrylovVector
 from certified_response import certify_response
+
+
+def refine_response_normalized(obj, z, cert, *, nac_pair=None,
+                               max_refinements=2, schur_options=None):
+    """Refine an inexact response and certify against its original equation.
+
+    This is opt-in. Every attempted correction is retained in the history;
+    the returned certificate can still fail. A small correction RHS is
+    normalized before the approximate solve to reduce sensitivity to fixed
+    absolute MPS-fit thresholds. No property-error bound is inferred.
+    """
+    import time
+    import numpy as np
+    from sweep_coupled_response import solve_state_sweep_schur
+
+    if isinstance(max_refinements, bool) or int(max_refinements) != max_refinements or max_refinements < 0:
+        raise ValueError('max_refinements must be a nonnegative integer')
+    options = dict(schur_options or {})
+    if any(k in options for k in ('rhs', 'state', 'residual_tol')):
+        raise ValueError('Correction options cannot replace the original response identity or tolerance')
+    kind = 'nac' if nac_pair is not None else 'grad'
+    rhs = obj.build_rhs_nac_mps(nac_pair) if nac_pair is not None else obj.build_rhs_mps(cert.state)
+    rhs, _ = obj.project_vector_ci_mps(rhs, label='REFINE-ORIGINAL-RHS', mode='all')
+    initial = cert.to_dict()
+    history = []
+    total_wall = cert.wall_s
+    for step in range(int(max_refinements)):
+        if cert.converged:
+            break
+        residual = rhs.add_scaled(obj.matvec_mps(z), -1., label=f'REFINE-R{step}')
+        residual, _ = obj.project_vector_ci_mps(residual, label=f'REFINE-RP{step}', mode='all')
+        norm = residual.norm()
+        if not np.isfinite(norm) or norm <= 0:
+            raise RuntimeError('Cannot refine an invalid or zero residual from a failed certificate')
+        normalized = residual.scaled(1. / norm, label=f'REFINE-RN{step}')
+        start = time.perf_counter()
+        kappa, ci, _info, meta = solve_state_sweep_schur(
+            obj, cert.state, rhs=normalized, residual_tol=cert.residual_tol, **options)
+        delta = MPSKrylovVector(obj, kappa, ci, label=f'REFINE-DZ{step}')
+        candidate = z.add_scaled(delta, norm, label=f'REFINE-Z{step}')
+        new = certify_response(obj, candidate, state=cert.state, rhs_kind=kind,
+            nac_pair=nac_pair, tol=cert.residual_tol, solver='normalized_defect_correction',
+            wall_s=time.perf_counter()-start)
+        total_wall += new.wall_s
+        improved = (np.isfinite(new.true_residual_relative) and
+                    new.true_residual_relative < cert.true_residual_relative)
+        history.append({'iteration':step+1, 'input_residual_norm':norm,
+            'old_relative_residual':cert.true_residual_relative,
+            'candidate_certificate':new.to_dict(), 'inner_solver_metadata':meta,
+            'retained':bool(improved)})
+        if not improved:
+            break
+        z, cert = candidate, new
+    # Save the complete cost even when a candidate was rejected.
+    cert.extra['refinement'] = {'initial_certificate':initial, 'history':history,
+        'total_solver_wall_s':total_wall, 'accepted':bool(cert.converged)}
+    return z, cert
 
 
 def _attempt_record(label, cert):
@@ -69,7 +127,7 @@ def solve_response_auto(
         )
         attempts.append(_attempt_record("global_mps_krylov", cert))
         cert.extra["attempts"] = attempts
-        cert.extra["accepted_solver"] = "global_mps_krylov"
+        cert.extra["accepted_solver"] = "global_mps_krylov" if cert.converged else None
         return z, cert
 
     # --- state gradient: Schur first, global fallback ---
@@ -107,7 +165,7 @@ def solve_response_auto(
     )
     attempts.append(_attempt_record("global_mps_krylov", cert))
     cert.extra["attempts"] = attempts
-    cert.extra["accepted_solver"] = "global_mps_krylov"
+    cert.extra["accepted_solver"] = "global_mps_krylov" if cert.converged else None
     return z, cert
 
 

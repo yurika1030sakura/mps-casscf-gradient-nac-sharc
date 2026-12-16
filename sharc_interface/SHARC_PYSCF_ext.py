@@ -1840,13 +1840,10 @@ def run_calc(qmin):
 
     use_analytic_cp = bool(qmin.get("template", {}).get("analytic-nac", False))
     if use_analytic_cp and not _ANALYTIC_CP_AVAILABLE:
-        print(
-            "[SHARC_PYSCF_ext] WARNING: analytic-nac requested but "
-            f"analytic_cp_sharc import failed ({_ANALYTIC_CP_IMPORT_ERR}). "
-            "Falling back to default gradient/NAC path.",
-            flush=True,
+        raise RuntimeError(
+            "analytic-nac requested but analytic_cp_sharc could not be loaded: "
+            f"{_ANALYTIC_CP_IMPORT_ERR}; the requested method will not be changed."
         )
-        use_analytic_cp = False
 
     if use_analytic_cp and (qmin["gradmap"] or qmin["nacmap"]):
         # Build 0-based state lists for our CP solver
@@ -1888,6 +1885,9 @@ def run_calc(qmin):
             )),
             tol=_resp_tol,
             max_iter=_resp_max_iter,
+            require_certified=str(qmin.get("template", {}).get(
+                "dmrg-response-mode", "newton_casscf")).strip().lower() in {
+                    "mps-krylov", "mps_krylov", "mps-native", "mps_native"},
         )
         grad_list, nac_arr, e = fill_grad_nac_arrays(solver, qmin, cp_results)
         if qmin["gradmap"]:

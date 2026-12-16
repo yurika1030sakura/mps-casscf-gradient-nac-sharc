@@ -1,0 +1,30 @@
+{
+ "path": "data/runs/prod_20261211/C16_S1_Mz512/derivatives/iter_001.npz",
+ "sha256": "bfe7a86e93a9f0643c60e639c6187078a03344c6724ee950c1f84ca269b1a653",
+ "norm": 0.46995950973864753,
+ "max_abs": 0.16102484784348017,
+ "translation_sum": [
+  -2.6482288584261937e-14,
+  9.478008655694481e-14,
+  1.002473899173168e-22
+ ],
+ "iteration": 1,
+ "label": "iter_001",
+ "response_M": 512,
+ "quantity": "gradient",
+ "state": 1,
+ "pair": null,
+ "true_residual_relative": 0.0008647380829810117,
+ "root_projector_leakage": 4.187730891225261e-18,
+ "assembly_wall_s": 39.100204640068114,
+ "wall_since_start_s": 644.6735778534785,
+ "reference": "inputs/C16/mps",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "1645581",
+ "comparison_to_target": {
+  "kind": "gradient",
+  "max_abs_error": 6.371238946093621e-07,
+  "L2_error": 2.2780800305342123e-06,
+  "target_max_abs": 0.16102509455812528
+ }
+}

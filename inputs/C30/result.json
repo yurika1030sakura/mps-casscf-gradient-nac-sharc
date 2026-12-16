@@ -1,0 +1,129 @@
+{
+ "commit": "da4607a09b1edfb5e1ea6142ecc5a5e2f5cde443",
+ "arguments": {
+  "ncarbon": 30,
+  "reference_only": true,
+  "layout": "localized",
+  "state_m": 256,
+  "response_m": 256,
+  "nroots": 3,
+  "seed": 20260909,
+  "threads": 8,
+  "stack_mb": 16000,
+  "response_tol": 1e-06,
+  "orbital_tol": 1e-06,
+  "response_seconds": 3600,
+  "nac": false,
+  "out": "archived/run"
+ },
+ "pass": true,
+ "complete": true,
+ "reference_qualified": true,
+ "build": {
+  "det_dim": 2.40614450109504e+16,
+  "beyond_fci": true,
+  "fci_free_required": true,
+  "ncas": 30,
+  "nelecas": 30,
+  "spin": 0,
+  "active_nelec": [
+   15,
+   15
+  ],
+  "orbital_reference": "RHF orbital reference",
+  "orbital_source": "dmrg-casscf",
+  "fci_certified": false,
+  "dense_fci_seed_used": false,
+  "pre_refinement_energies": [
+   -1140.9090147046038,
+   -1140.744986050074,
+   -1140.7381127436188
+  ],
+  "refined_root_norms": [
+   1.000000000000027,
+   0.9999999999999896,
+   1.0000000000000024
+  ],
+  "dmrg_seed": 20260909,
+  "dmrg_davidson_tol": 1e-12,
+  "mps_persistent_dir": "archived/mps",
+  "orbital_gradient_norm": 5.763098273219442e-08,
+  "orbital_gradient_tolerance": 1e-06,
+  "tight_orbital_inner_settings": true,
+  "orbital_optimizer_settings": {
+   "ah_start_tol": 1e-08,
+   "ah_conv_tol": 1.0000000000000001e-16,
+   "ah_lindep": 1.0000000000000001e-20,
+   "max_cycle_micro": 10
+  },
+  "stationarity_source": "Stored-state RDMs; no CASCI refresh",
+  "stages": [
+   {
+    "M": 256,
+    "converged": true,
+    "effective_solver_M": 256,
+    "wall_s": 5888.983897029888,
+    "e_states": [
+     -1140.9090147100455,
+     -1140.7449860676832,
+     -1140.738112758113
+    ]
+   }
+  ],
+  "converged": true,
+  "escalated": false,
+  "level_shift_used": 0.0,
+  "level_shift_warning": false,
+  "s2_per_state": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "e_states": [
+   -1140.9090147100455,
+   -1140.7449860676832,
+   -1140.738112758113
+  ],
+  "wall_s": 5938.773836922133,
+  "active_space_selection": null,
+  "build_health": {
+   "overall": "PASS",
+   "trustworthy": true,
+   "checks": [
+    {
+     "name": "scf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "casscf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "spin_purity",
+     "status": "PASS",
+     "value": 0.0,
+     "message": "all states in the target sector (S^2~0, max dev 0.00e+00)"
+    },
+    {
+     "name": "near_degeneracy",
+     "status": "PASS",
+     "value": 0.16402864236238202,
+     "message": "gap 1.64e-01 Eh"
+    },
+    {
+     "name": "fci_free_integrity",
+     "status": "PASS",
+     "value": false,
+     "message": "det_dim 2.41e+16 beyond FCI; no dense bridge used"
+    }
+   ]
+  }
+ },
+ "wall_s": 5946.206670854008,
+ "max_rss_KiB": 5720848,
+ "initial_active_projector_sigma_min": 0.9999999999999593
+}

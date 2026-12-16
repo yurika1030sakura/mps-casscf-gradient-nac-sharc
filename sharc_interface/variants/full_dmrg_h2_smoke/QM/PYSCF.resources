@@ -1,5 +1,0 @@
-scratchdir $TMPDIR/WORK
-savedir $PWD/SAVEDIR
-ncpu 1
-memory 4000
-delay 0.0

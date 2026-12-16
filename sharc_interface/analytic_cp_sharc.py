@@ -103,6 +103,14 @@ def _make_mps_krylov_response(mc) -> CPDMRGCASSCFResponseMPSKrylov:
         ),
         mps_fit_sweeps=int(getattr(fcisolver, "mps_fit_sweeps", 10)),
         mps_fit_tol=float(getattr(fcisolver, "mps_fit_tol", 1.0e-10)),
+        mps_fit_cutoff=float(getattr(fcisolver, "mps_fit_cutoff", 0.0)),
+        mps_fit_rank_policy=str(getattr(fcisolver, "mps_fit_rank_policy", "input")),
+        reference_residual_mode=str(getattr(fcisolver, "reference_residual_mode", "difference")),
+        reference_residual_fit=str(getattr(fcisolver, "reference_residual_fit", "legacy")),
+        reference_residual_svd_sweeps=getattr(fcisolver, "reference_residual_svd_sweeps", 20),
+        reference_residual_svd_tol=getattr(fcisolver, "reference_residual_svd_tol", 1e-18),
+        certificate_norm_mode=str(getattr(fcisolver, "certificate_norm_mode", "fitted")),
+        certificate_norm_max_bytes=getattr(fcisolver, "certificate_norm_max_bytes", 2**30),
         initial_guess=str(getattr(fcisolver, "response_initial_guess", "zero")),
         initial_guess_sweeps=int(
             getattr(fcisolver, "response_initial_guess_sweeps", 4)
@@ -391,7 +399,8 @@ def assemble_grad_nac_from_mps_responses(
 
 def compute_grad_nac_analytic_cp(mc, gradient_states=None, nac_pairs=None,
                                  backend: str = "newton_casscf",
-                                 tol: float = 1e-8, max_iter: int = 500):
+                                 tol: float = 1e-8, max_iter: int = 500,
+                                 require_certified: bool = False):
     """Compute SA-CASSCF nuclear gradients and NAC vectors via analytic CP-CASSCF.
 
     Parameters
@@ -409,6 +418,10 @@ def compute_grad_nac_analytic_cp(mc, gradient_states=None, nac_pairs=None,
         GMRES residual tolerance for the response equations.
     max_iter : int
         Maximum GMRES iterations.
+    require_certified : bool
+        On the MPS path, withhold every requested property if the reference,
+        response certificates or Cartesian arrays fail qualification. The
+        default retains the low-level diagnostic API; dynamics must enable it.
 
     Returns
     -------
@@ -426,9 +439,57 @@ def compute_grad_nac_analytic_cp(mc, gradient_states=None, nac_pairs=None,
     if response_mode in {"projected-ci", "projected_ci", "fci-projected",
                          "fci_projected"}:
         backend = "newton_casscf"
+    if require_certified:
+        if not use_mps_krylov:
+            raise ValueError("Certified dispatch requires the MPS response backend")
+        if not np.isfinite(tol) or tol <= 0:
+            raise ValueError("Certified response tolerance must be finite and positive")
+        if not isinstance(mc.converged, (bool, np.bool_)) or not mc.converged:
+            raise RuntimeError("No dynamics derivatives: electronic reference did not converge")
+        from reference_stationarity import stored_reference_orbital_gradient
+        gnorm = float(np.linalg.norm(stored_reference_orbital_gradient(mc)))
+        limit = getattr(mc, "conv_tol_grad", None)
+        limit = float(limit if limit is not None else np.sqrt(mc.conv_tol))
+        if not np.isfinite(limit) or limit <= 0 or not np.isfinite(gnorm) or gnorm > limit:
+            raise RuntimeError("No dynamics derivatives: orbital stationarity not established")
+        nroots = len(mc.ci) if isinstance(mc.ci, (list, tuple)) else 1
+        requested = gradient_states + [s for pair in nac_pairs for s in pair]
+        if not requested or any(isinstance(s, (bool, np.bool_)) or
+                not isinstance(s, (int, np.integer)) or not 0 <= s < nroots
+                for s in requested) or any(len(p) != 2 or p[0] == p[1] for p in nac_pairs):
+            raise ValueError("Invalid requested derivative states")
+        energies = _state_energies(mc, min_size=nroots)
+        if not np.isfinite(energies).all():
+            raise RuntimeError("No dynamics derivatives: nonfinite state energy")
+
     cp = _make_mps_krylov_response(mc) if use_mps_krylov else _make_response(
         mc, backend=backend,
     )
+
+    if require_certified:
+        from auto_response import compute_all_responses_certified
+        solved = compute_all_responses_certified(
+            cp, gradient_states=gradient_states, nac_pairs=nac_pairs,
+            tol=tol, cert_tol=tol, max_iter=max_iter)
+        failed = {str(key): cert.to_dict() for key, (_z, cert) in solved.items()
+                  if not cert.converged or cert.health().overall == "FAIL"}
+        required = {("grad", int(s)) for s in gradient_states} | {
+            ("nac", tuple(int(x) for x in pair)) for pair in nac_pairs}
+        if failed or not required.issubset(solved):
+            raise RuntimeError(f"No dynamics derivatives: response qualification failed: {failed}")
+        values = assemble_grad_nac_from_mps_responses(
+            mc, cp, {key: z for key, (z, _cert) in solved.items()},
+            gradient_states=gradient_states, nac_pairs=nac_pairs)
+        if not set(gradient_states).issubset(values["grad"]) or not set(nac_pairs).issubset(values["nac"]):
+            raise RuntimeError("No dynamics derivatives: requested Cartesian property missing")
+        for kind in ("grad", "nac"):
+            for value in values[kind].values():
+                if np.shape(value) != (mc.mol.natm, 3) or not np.isfinite(value).all():
+                    raise RuntimeError("No dynamics derivatives: malformed Cartesian property")
+        values["diagnostics"] = {"grad": {}, "nac": {}}
+        for (kind, key), (_z, cert) in solved.items():
+            values["diagnostics"][kind][key] = cert.to_dict()
+        return values
 
     out = {"grad": {}, "nac": {}, "diagnostics": {"grad": {}, "nac": {}}}
 

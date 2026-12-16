@@ -1,0 +1,124 @@
+{
+ "tool": "prod_driver.py",
+ "engine": {
+  "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "manifest_files_checked": 703,
+  "manifest_mismatches": []
+ },
+ "quantity": "gradient",
+ "state": 0,
+ "pair": null,
+ "threads": 16,
+ "reference_sha256": {
+  "reference.npz": "baa14a397ddba75304e2d055014f1c9fc8dded4eada5e2f8c10bc6d8843c1ea7",
+  "reference_mps.tar.gz": "6151b09b30017d81a83357ea7db0e1eba101414da7d96919f16da35b9a51b209",
+  "result.json": "2ec0725f8a0f7aae0cd6d54284e5697cbc9a29e91cc0d4c1704040e66f024818"
+ },
+ "response_M": 1024,
+ "inner_rank": 512,
+ "tol": 1e-05,
+ "max_iter": 10,
+ "restart": 8,
+ "check_every": 1,
+ "preconditioner": {
+  "kind": "block_factorization",
+  "inner_rank": 512,
+  "ci_max_iter": null,
+  "ci_rtol": null,
+  "ci_inner_solver": "multiply",
+  "ci_sweeps": 2,
+  "ci_local_threshold": 1e-12,
+  "orbital_dim": 4541,
+  "orbital_rank": 4541,
+  "orbital_solver": "dense",
+  "orbital": {
+   "kind": "regularized_dense_pseudoinverse"
+  },
+  "setup_wall_s": 242.86854694224894,
+  "calls": 2,
+  "application_wall_s": 815.506245456636,
+  "ci_stats": {
+   "n_slot_solves": 6,
+   "rhs_norm_min": 0.004599778542232731,
+   "rhs_norm_max": 0.5925752113647098,
+   "normalized_slot_solves": 6,
+   "n_multiply": 6
+  }
+ },
+ "solver_options": {
+  "tol": 1e-05,
+  "max_iter": 10,
+  "restart": 8,
+  "check_every": 1,
+  "inner_rank": 512,
+  "ci_max_iter": 8,
+  "ci_rtol": 0.05,
+  "ci_inner_solver": "multiply",
+  "orbital_solver": "dense",
+  "residual_direction": "exact_normalized",
+  "exact_import_validation": true,
+  "precondition": "engine block_factorization"
+ },
+ "complete": true,
+ "iterations": 2,
+ "stop_reason": "converged",
+ "final_true_residual_relative": 9.349861708237614e-06,
+ "converged_to_tol": true,
+ "peak_rss_gib": 15.236080169677734,
+ "solve_wall_s": 4564.664658230729,
+ "total_wall_s": 4646.0015473226085,
+ "stages": {
+  "reference_restore": {
+   "calls": 1,
+   "wall_s": 43.9708335660398,
+   "cpu_s": 454.610867,
+   "effective_cores": 10.338918554209801
+  },
+  "response_setup": {
+   "calls": 1,
+   "wall_s": 2.5935466391965747,
+   "cpu_s": 8.95651700000002,
+   "effective_cores": 3.4533857477784
+  },
+  "checkpoint_io": {
+   "calls": 2,
+   "wall_s": 14.941266187466681,
+   "cpu_s": 6.304332999996404,
+   "effective_cores": 0.42194101362605574
+  },
+  "derivative_assembly": {
+   "calls": 2,
+   "wall_s": 478.4843500154093,
+   "cpu_s": 4188.0641330000035,
+   "effective_cores": 8.752771397570536
+  },
+  "response_solve": {
+   "calls": 1,
+   "wall_s": 4564.6533655729145,
+   "cpu_s": 55922.607171,
+   "effective_cores": 12.251227572453598
+  }
+ },
+ "runtime": {
+  "slurm_job_id": "1615763"
+ },
+ "meter": {
+  "effective_cores_total": 12.125195375509351
+ },
+ "solver_history": [
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 512,
+    "true_residual_relative": 0.0004156263270566386
+   }
+  },
+  {
+   "checked": true,
+   "certificate": {
+    "response_bond_dim": 1024,
+    "true_residual_relative": 9.349861708237614e-06
+   }
+  }
+ ]
+}

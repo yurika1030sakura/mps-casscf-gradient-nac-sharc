@@ -1,0 +1,284 @@
+{
+ "case": "strict_native",
+ "engine": "archived/engine_sharc_v1",
+ "job": "45631126",
+ "pass": true,
+ "complete": true,
+ "result": {
+  "overall_health": "PASS",
+  "build": {
+   "det_dim": 4.0,
+   "beyond_fci": false,
+   "fci_free_required": true,
+   "ncas": 2,
+   "nelecas": 2,
+   "spin": 0,
+   "active_nelec": [
+    1,
+    1
+   ],
+   "orbital_reference": "RHF orbital reference",
+   "orbital_source": "dmrg-casscf",
+   "fci_certified": false,
+   "dense_fci_seed_used": false,
+   "pre_refinement_energies": null,
+   "refined_root_norms": null,
+   "dmrg_seed": null,
+   "mps_persistent_dir": null,
+   "orbital_gradient_norm": 1.7414278001085433e-07,
+   "orbital_gradient_tolerance": 1e-05,
+   "tight_orbital_inner_settings": false,
+   "stages": [
+    {
+     "M": 64,
+     "converged": true,
+     "effective_solver_M": 64,
+     "wall_s": 1.0990360730793327,
+     "e_states": [
+      -2.885674819003112,
+      -2.0667379726529935
+     ]
+    }
+   ],
+   "converged": true,
+   "escalated": false,
+   "level_shift_used": 0.0,
+   "level_shift_warning": false,
+   "s2_per_state": [
+    0.0,
+    0.0
+   ],
+   "e_states": [
+    -2.885674819003112,
+    -2.0667379726529935
+   ],
+   "wall_s": 1.1468880020547658,
+   "active_space_selection": null,
+   "build_health": {
+    "overall": "PASS",
+    "trustworthy": true,
+    "checks": [
+     {
+      "name": "scf_converged",
+      "status": "PASS",
+      "value": true,
+      "message": "converged"
+     },
+     {
+      "name": "casscf_converged",
+      "status": "PASS",
+      "value": true,
+      "message": "converged"
+     },
+     {
+      "name": "spin_purity",
+      "status": "PASS",
+      "value": 0.0,
+      "message": "all states in the target sector (S^2~0, max dev 0.00e+00)"
+     },
+     {
+      "name": "near_degeneracy",
+      "status": "PASS",
+      "value": 0.8189368463501183,
+      "message": "gap 8.19e-01 Eh"
+     }
+    ]
+   }
+  },
+  "gradients": {
+   "0": {
+    "grad": [
+     [
+      0.0,
+      0.0,
+      -0.03259070274245582
+     ],
+     [
+      0.0,
+      0.0,
+      0.032590702742455936
+     ]
+    ]
+   }
+  },
+  "nacs": {
+   "(0, 1)": {
+    "nac": [
+     [
+      0.0,
+      0.0,
+      -0.5161675635186388
+     ],
+     [
+      0.0,
+      0.0,
+      -0.032443598528555356
+     ]
+    ]
+   }
+  },
+  "diagnostics": {
+   "grad": {
+    "0": {
+     "state": 0,
+     "solver": "global_mps_krylov",
+     "converged": true,
+     "rhs_norm": 0.29273912659731993,
+     "true_residual_norm": 2.0717829780615922e-16,
+     "true_residual_relative": 7.077232900648272e-16,
+     "residual_tol": 1e-06,
+     "orbital_dim": 4,
+     "response_bond_dim": 64,
+     "root_projector_leakage": 1.4257258568184383e-17,
+     "wall_s": 1.581887107109651,
+     "extra": {
+      "niter": 6,
+      "solver_meta": {
+       "residual": 2.0717829780615922e-16,
+       "relative_residual": 7.077232900648272e-16,
+       "rhs_norm": 0.29273912659731993,
+       "initial_defect_norm": 0.29273912659731993,
+       "niter": 6,
+       "linear_solver": "gmres",
+       "initial_guess": "gmres-recycle",
+       "stagnated": false,
+       "timings_s": {
+        "H_OC_apply_mps": 0.2043768351431936,
+        "H_CO_apply_mps": 0.2146012659650296,
+        "H_CC_apply_mps": 0.14265561173669994,
+        "H_OO_apply": 0.0016153189353644848,
+        "matvec_ci_merge_project": 0.3344079509843141,
+        "gmres_matvec_total": 0.7415576567873359,
+        "gmres_orthogonalization": 0.35540934395976365,
+        "gmres_basis_normalization": 0.04903046018444002,
+        "gmres_small_lstsq": 0.0007393911946564913,
+        "gmres_true_residual_check": 0.17552815284579992,
+        "gmres_final_combination": 0.06928666587918997,
+        "gmres_total": 1.4613442400004715
+       },
+       "rhs_max_root_overlap_before_projection": 1.887886396477664e-16,
+       "rhs_max_root_overlap_after_projection": 1.887886396477664e-16,
+       "max_root_overlap_before_projection": 1.4257258568184383e-17,
+       "max_root_overlap_after_projection": 1.4257258568184383e-17
+      }
+     },
+     "health": {
+      "overall": "PASS",
+      "trustworthy": true,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "PASS",
+        "value": true,
+        "message": "converged"
+       },
+       {
+        "name": "response_certificate",
+        "status": "PASS",
+        "value": 7.077232900648272e-16,
+        "message": "true residual 7.08e-16 within tol 1.0e-06"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 1.4257258568184383e-17,
+        "message": "root-projector leakage 1.43e-17 within tol 1.0e-06"
+       }
+      ]
+     }
+    }
+   },
+   "nac": {
+    "(0, 1)": {
+     "state": 0,
+     "solver": "global_mps_krylov",
+     "converged": true,
+     "rhs_norm": 0.3112895706265906,
+     "true_residual_norm": 1.5396069097561035e-15,
+     "true_residual_relative": 4.9458994294510075e-15,
+     "residual_tol": 1e-06,
+     "orbital_dim": 4,
+     "response_bond_dim": 64,
+     "root_projector_leakage": 3.1192496502407963e-16,
+     "wall_s": 2.3190457560122013,
+     "extra": {
+      "niter": 6,
+      "solver_meta": {
+       "residual": 1.5396069097561035e-15,
+       "relative_residual": 4.9458994294510075e-15,
+       "rhs_norm": 0.3112895706265906,
+       "initial_defect_norm": 0.3112895706265906,
+       "niter": 6,
+       "linear_solver": "gmres",
+       "initial_guess": "gmres-recycle",
+       "stagnated": false,
+       "timings_s": {
+        "H_OC_apply_mps": 0.33500490221194923,
+        "H_CO_apply_mps": 0.3604639251716435,
+        "H_CC_apply_mps": 0.21835597907193005,
+        "H_OO_apply": 0.001667375909164548,
+        "matvec_ci_merge_project": 0.35865666694007814,
+        "gmres_matvec_total": 1.035892624175176,
+        "gmres_orthogonalization": 0.5961452245246619,
+        "gmres_basis_normalization": 0.06235981429927051,
+        "gmres_small_lstsq": 0.0007209775503724813,
+        "gmres_true_residual_check": 0.27140611596405506,
+        "gmres_final_combination": 0.09146861592307687,
+        "gmres_total": 2.1516785849817097
+       },
+       "rhs_max_root_overlap_before_projection": 3.3600522542400976e-16,
+       "rhs_max_root_overlap_after_projection": 3.3600522542400976e-16,
+       "max_root_overlap_before_projection": 3.1192496502407963e-16,
+       "max_root_overlap_after_projection": 3.1192496502407963e-16
+      }
+     },
+     "health": {
+      "overall": "PASS",
+      "trustworthy": true,
+      "checks": [
+       {
+        "name": "response_converged",
+        "status": "PASS",
+        "value": true,
+        "message": "converged"
+       },
+       {
+        "name": "response_certificate",
+        "status": "PASS",
+        "value": 4.9458994294510075e-15,
+        "message": "true residual 4.95e-15 within tol 1.0e-06"
+       },
+       {
+        "name": "root_leakage",
+        "status": "PASS",
+        "value": 3.1192496502407963e-16,
+        "message": "root-projector leakage 3.12e-16 within tol 1.0e-06"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "fci_free": {
+   "passed": true,
+   "report": {
+    "dense_bridge_used": false,
+    "calls": []
+   }
+  }
+ },
+ "offline_exact_reference": {
+  "source": "Independent optimized SA-CASSCF after MPS calculation",
+  "converged": true,
+  "max_state_energy_difference_Eh": 2.7908106936536115e-09,
+  "gradient_max_difference_Eh_Bohr": 7.226442742813699e-09,
+  "nac_phase_aware_l2_difference_Bohr_inv": 4.957563287506833e-07,
+  "limits": {
+   "energy": 1e-07,
+   "gradient": 1e-06,
+   "nac": 1e-05
+  },
+  "pass": true
+ },
+ "wall_s": 8.236104898853227
+}

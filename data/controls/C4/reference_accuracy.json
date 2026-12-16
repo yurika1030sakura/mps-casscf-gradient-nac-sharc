@@ -1,0 +1,30 @@
+{
+ "created_utc": "2026-10-14T02:38:39Z",
+ "rows": [
+  {
+   "case": "original",
+   "v1_MPS_vs_v1_FCI_max": 8.579451132167959e-09,
+   "v1_MPS_vs_v2_FCI_max": 8.59272478517803e-09,
+   "v2_MPS_vs_v1_FCI_max": 1.1533058952295505e-09,
+   "v2_MPS_vs_v2_FCI_max": 1.1665795482396213e-09,
+   "MPS_gradient_change_max": 7.4261452369384084e-09,
+   "FCI_gradient_change_max": 1.3273653010070774e-11
+  },
+  {
+   "case": "displaced",
+   "v1_MPS_vs_v1_FCI_max": 2.0951509258852058e-08,
+   "v1_MPS_vs_v2_FCI_max": 2.097841795504346e-08,
+   "v2_MPS_vs_v1_FCI_max": 2.0776477539265203e-09,
+   "v2_MPS_vs_v2_FCI_max": 2.1045564501179226e-09,
+   "MPS_gradient_change_max": 1.8873861504925538e-08,
+   "FCI_gradient_change_max": 2.8214717888441765e-11
+  }
+ ],
+ "scope": "Read-only cross-comparison of retained arrays at each unchanged geometry. Both reference solver settings were tightened jointly; this analysis does not isolate every internal parameter.",
+ "source_sha256": {
+  "C4_original_52794534/gradient/derivative.npz": "f34b6853a25ba5d907bac19c8208543367670ebda9a36f558ff77bae90c9cd9e",
+  "C4_original_52803993/gradient/derivative.npz": "b5833c262155a605d3e0913acf7c97a67be6233e7e6e77dd8d9e030a4a778796",
+  "C4_displaced_52794534/gradient/derivative.npz": "86e83a6d7565ee1be0e6c13084c992dadd1b86e1daf1cfa17561069a32fd6c50",
+  "C4_displaced_52803993/gradient/derivative.npz": "dd10a4e10e39623df06fafef4d1dac49c077295c648778be4610de8722da8876"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "complete": true,
+ "passed": true,
+ "stages": [
+  {
+   "name": "reference",
+   "wall_s": 6.597572530969046,
+   "returncode": 0,
+   "complete": true,
+   "passed": true,
+   "result_sha256": "3a29060f51d71a57636719e48db01293733a93133a933b6838b02c56695c4984"
+  },
+  {
+   "name": "fci",
+   "wall_s": 8.864537380053662,
+   "returncode": 0,
+   "complete": true,
+   "passed": true,
+   "result_sha256": "6e6718d82fad1393729812b122deec15635c64c1fa76707580cfcaac2a30dfe4"
+  },
+  {
+   "name": "gradient",
+   "wall_s": 30.254894337966107,
+   "returncode": 0,
+   "complete": true,
+   "passed": true,
+   "result_sha256": "011213311a11f630fbfa111acb19e8beab5abc84f44b1f419c9b17240f71c2ab"
+  },
+  {
+   "name": "nac",
+   "wall_s": 31.792178160045296,
+   "returncode": 0,
+   "complete": true,
+   "passed": true,
+   "result_sha256": "dec0d85107c40dc4083b7c1fd0988ca3950f360dfbc5411a3f22062a0221f5f4"
+  }
+ ],
+ "wall_s": 89.15061816293746,
+ "threads": 2,
+ "criteria": {
+  "orbital_gradient": 1e-06,
+  "root_norm": 1e-08,
+  "root_orthogonality": 1e-06,
+  "reference_energy_identity_Eh": 1e-08,
+  "response": 1e-08,
+  "higher_response": 1e-06,
+  "FCI_orbital_gradient": 1e-08,
+  "FCI_CI_residual_Eh": 1e-08,
+  "FCI_state_energy_difference_Eh": 1e-08,
+  "FCI_gradient_max_Eh_Bohr": 1e-08,
+  "FCI_nac_l2_Bohr_inv": 1e-06
+ }
+}

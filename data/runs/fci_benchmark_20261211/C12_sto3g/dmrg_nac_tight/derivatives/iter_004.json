@@ -1,0 +1,28 @@
+{
+ "path": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_nac_tight/derivatives/iter_004.npz",
+ "sha256": "98f4e4f8413c94cda5a3cadc2a78e5584e767e3af3b6111e8729101378a85be5",
+ "norm": 0.8272779945406213,
+ "max_abs": 0.3641109415631722,
+ "translation_sum": [
+  4.2079585399912994e-10,
+  2.0578181484666967e-10,
+  2.0178739715939943e-15
+ ],
+ "iteration": 4,
+ "label": "iter_004",
+ "response_M": 1024,
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "true_residual_relative": 2.656875383974684e-08,
+ "root_projector_leakage": 3.3043072909745477e-17,
+ "assembly_wall_s": 36.33370110800024,
+ "wall_since_start_s": 1412.934294243998,
+ "reference": "data/runs/fci_benchmark_20261211/C12_sto3g/ref",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "1628237",
+ "change_vs_previous_iterate_max_abs": 1.923470827058793e-10
+}

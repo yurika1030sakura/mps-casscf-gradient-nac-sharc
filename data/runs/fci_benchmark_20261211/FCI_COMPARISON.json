@@ -1,0 +1,392 @@
+{
+ "systems": [
+  {
+   "name": "C12H14 STO-3G SA-3 CAS(12,12)",
+   "fci_dir": "data/runs/fci_benchmark_20261211/C12_sto3g/fci",
+   "reference": "inputs/C12",
+   "n_determinants": 853776,
+   "ci_vector_gib": 0.006361126899719238,
+   "dmrg_e_states": [
+    -457.04090502716576,
+    -456.85424851916537,
+    -456.8247145016639
+   ],
+   "fci_e_states": [
+    -457.04090502717736,
+    -456.8542485191634,
+    -456.8247145016693
+   ],
+   "fci_complete": true,
+   "e_dmrg_minus_fci": [
+    1.1596057447604835e-11,
+    -1.9895196601282805e-12,
+    5.4001247917767614e-12
+   ],
+   "fci_csf_term_norm": 0.010100322983040247,
+   "fci_threads": 16,
+   "fci_timing": {
+    "casscf": {
+     "complete": true,
+     "wall_s": 77.91568769299192,
+     "effective_cores": 11.35744890665444,
+     "peak_rss_gib": 0.459564208984375,
+     "cg_iterations": null,
+     "cg_converged": null,
+     "kernels": {
+      "direct_spin0.contract_2e": {
+       "calls": 310,
+       "wall_s": 25.945562339024036,
+       "cpu_s": 336.02447800000016,
+       "wall_per_call_s": 0.08369536238394851
+      },
+      "direct_spin0.make_rdm12": {
+       "calls": 18,
+       "wall_s": 1.2188979769998696,
+       "cpu_s": 15.49753399999986,
+       "wall_per_call_s": 0.06771655427777053
+      }
+     },
+     "orbital_gradient_norm": 2.031291909125309e-13,
+     "s2": [
+      -3.1086244689504383e-15,
+      1.270095140171179e-13,
+      7.664979762012081e-13
+     ],
+     "spin_penalty": false,
+     "casci_at_dmrg_orbitals": {
+      "e_states": [
+       -457.0409050271664,
+       -456.8542485191682,
+       -456.8247145016674
+      ],
+      "s2": [
+       -1.021405182655144e-14,
+       1.1679546219056647e-13,
+       7.66053886991358e-13
+      ],
+      "e_minus_dmrg": [
+       -6.252776074688882e-13,
+       -2.8421709430404007e-12,
+       -3.524291969370097e-12
+      ],
+      "wall_s": 56.06267136298993
+     }
+    },
+    "grad_s0": {
+     "complete": true,
+     "wall_s": 207.06886682700133,
+     "effective_cores": 6.817345850351284,
+     "peak_rss_gib": 0.7690773010253906,
+     "cg_iterations": 84,
+     "cg_converged": true,
+     "kernels": {
+      "direct_spin0.contract_2e": {
+       "calls": 520,
+       "wall_s": 38.600043457816355,
+       "cpu_s": 481.12076000000127,
+       "wall_per_call_s": 0.074230852803493
+      },
+      "direct_spin0.make_rdm12": {
+       "calls": 8,
+       "wall_s": 0.5221592939924449,
+       "cpu_s": 6.525325999999268,
+       "wall_per_call_s": 0.06526991174905561
+      },
+      "direct_spin0.trans_rdm12": {
+       "calls": 261,
+       "wall_s": 20.744011853123084,
+       "cpu_s": 276.9149169999989,
+       "wall_per_call_s": 0.07947897261732982
+      }
+     }
+    },
+    "nac_01": {
+     "complete": true,
+     "wall_s": 192.95895555100287,
+     "effective_cores": 6.860555252384188,
+     "peak_rss_gib": 0.7914772033691406,
+     "cg_iterations": 77,
+     "cg_converged": true,
+     "kernels": {
+      "direct_spin0.contract_2e": {
+       "calls": 479,
+       "wall_s": 35.7774900727818,
+       "cpu_s": 442.7401350000032,
+       "wall_per_call_s": 0.0746920460809641
+      },
+      "direct_spin0.make_rdm12": {
+       "calls": 6,
+       "wall_s": 0.4058326929807663,
+       "cpu_s": 5.139419999999973,
+       "wall_per_call_s": 0.06763878216346104
+      },
+      "direct_spin0.trans_rdm12": {
+       "calls": 240,
+       "wall_s": 19.105857644899515,
+       "cpu_s": 254.5537029999996,
+       "wall_per_call_s": 0.07960774018708132
+      }
+     }
+    },
+    "grad_s1": {
+     "complete": true,
+     "wall_s": 174.8432022890047,
+     "effective_cores": 7.608939378729638,
+     "peak_rss_gib": 0.7917098999023438,
+     "cg_iterations": 78,
+     "cg_converged": true,
+     "kernels": {
+      "direct_spin0.contract_2e": {
+       "calls": 484,
+       "wall_s": 36.16895848909917,
+       "cpu_s": 447.4579730000037,
+       "wall_per_call_s": 0.07472925307665118
+      },
+      "direct_spin0.make_rdm12": {
+       "calls": 8,
+       "wall_s": 0.5307253179926192,
+       "cpu_s": 6.711805999999797,
+       "wall_per_call_s": 0.0663406647490774
+      },
+      "direct_spin0.trans_rdm12": {
+       "calls": 243,
+       "wall_s": 19.422969099861803,
+       "cpu_s": 259.20892000000094,
+       "wall_per_call_s": 0.07992991399120083
+      }
+     }
+    }
+   },
+   "fci_total_wall_s": 652.7867123600008,
+   "fci_peak_rss_gib": 0.7917098999023438,
+   "dmrg_reference": {
+    "state_M": 256,
+    "build_wall_s": 246.45932592499594,
+    "job_wall_s": 276.9086723299988,
+    "max_rss_gib": 1.4119796752929688,
+    "threads": 16,
+    "orbital_gradient_norm": 4.215832397598029e-09
+   },
+   "rows": [
+    {
+     "label": "S0 grad  prod (Mz1024, tol 1e-5)",
+     "quantity": "grad_s0",
+     "note": null,
+     "threads": 16,
+     "response_M": 1024,
+     "tol": 1e-05,
+     "stop_reason": "converged",
+     "r": 4.6195477393094726e-07,
+     "converged_to_tol": true,
+     "complete": true,
+     "npz": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s0/derivative.npz",
+     "key": "value",
+     "attempts": [
+      "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s0"
+     ],
+     "total_wall_s": 894.1943136870104,
+     "solve_wall_s": 865.5065691289929,
+     "assembly_wall_s": 86.8399769430107,
+     "peak_rss_gib": 2.6277847290039062,
+     "iterations": 3,
+     "coords_max_diff": 0.0,
+     "vs_fci": {
+      "max_abs": 5.14629464563876e-09,
+      "L2": 1.166895184664517e-08,
+      "rel_L2": 2.168031424265962e-07,
+      "fci_L2": 0.053822798489168426,
+      "fci_max_abs": 0.019628051376417266
+     }
+    },
+    {
+     "label": "S0/S1 NAC prod (Mz1024, tol 1e-5)",
+     "quantity": "nac_01",
+     "note": null,
+     "threads": 16,
+     "response_M": 1024,
+     "tol": 1e-05,
+     "stop_reason": "converged",
+     "r": 7.515037809722914e-07,
+     "converged_to_tol": true,
+     "complete": true,
+     "npz": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_nac/derivative.npz",
+     "key": "value",
+     "attempts": [
+      "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_nac"
+     ],
+     "total_wall_s": 980.1299576540041,
+     "solve_wall_s": 909.9652411889983,
+     "assembly_wall_s": 107.25299662801262,
+     "peak_rss_gib": 2.6043014526367188,
+     "iterations": 3,
+     "coords_max_diff": 0.0,
+     "vs_fci": {
+      "phase": 1,
+      "L2_same_sign": 1.4773823880989176e-07,
+      "L2_opposite_sign": 1.6545560544511464,
+      "max_abs": 7.001359458858047e-08,
+      "L2": 1.4773823880989176e-07,
+      "rel_L2": 1.7858352493468484e-07,
+      "fci_L2": 0.8272780978196368,
+      "fci_max_abs": 0.36411098843985196
+     },
+     "vs_fci_without_csf_term": {
+      "phase": 1,
+      "L2_same_sign": 0.010100460326795303,
+      "L2_opposite_sign": 1.6644198963980454,
+      "max_abs": 0.004323227258313245,
+      "L2": 0.010100460326795303,
+      "rel_L2": 0.012065389196330129,
+      "fci_L2": 0.8371433496623144,
+      "fci_max_abs": 0.36828005792082946
+     }
+    },
+    {
+     "label": "S1 grad  prod (Mz1024, tol 1e-5)",
+     "quantity": "grad_s1",
+     "note": null,
+     "threads": 16,
+     "response_M": 1024,
+     "tol": 1e-05,
+     "stop_reason": "converged",
+     "r": 5.788671999629182e-07,
+     "converged_to_tol": true,
+     "complete": true,
+     "npz": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s1/derivative.npz",
+     "key": "value",
+     "attempts": [
+      "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s1"
+     ],
+     "total_wall_s": 891.4728394459962,
+     "solve_wall_s": 872.2762581459974,
+     "assembly_wall_s": 87.64736176100268,
+     "peak_rss_gib": 2.633514404296875,
+     "iterations": 3,
+     "coords_max_diff": 0.0,
+     "vs_fci": {
+      "max_abs": 4.939820358318414e-09,
+      "L2": 1.2134104400569537e-08,
+      "rel_L2": 2.5432246682270783e-08,
+      "fci_L2": 0.47711492233316577,
+      "fci_max_abs": 0.17679888449895506
+     }
+    },
+    {
+     "label": "S0 grad  tight (Mz1024, tol 1e-8)",
+     "quantity": "grad_s0",
+     "note": null,
+     "threads": 16,
+     "response_M": 1024,
+     "tol": 1e-08,
+     "stop_reason": "converged",
+     "r": 2.9353831229857135e-09,
+     "converged_to_tol": true,
+     "complete": true,
+     "npz": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s0_tight/derivative.npz",
+     "key": "value",
+     "attempts": [
+      "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s0_tight"
+     ],
+     "total_wall_s": 799.0220505080069,
+     "solve_wall_s": 782.7128399560024,
+     "assembly_wall_s": 85.65986701300426,
+     "peak_rss_gib": 2.565326690673828,
+     "iterations": 2,
+     "coords_max_diff": 0.0,
+     "vs_fci": {
+      "max_abs": 1.2603433661301233e-10,
+      "L2": 2.348768523276442e-10,
+      "rel_L2": 4.363891490608985e-09,
+      "fci_L2": 0.053822798489168426,
+      "fci_max_abs": 0.019628051376417266
+     }
+    },
+    {
+     "label": "S0/S1 NAC tight (Mz1024, tol 1e-8)",
+     "quantity": "nac_01",
+     "note": null,
+     "threads": 16,
+     "response_M": 1024,
+     "tol": 1e-08,
+     "stop_reason": "max_iter",
+     "r": 2.656875383974684e-08,
+     "converged_to_tol": false,
+     "complete": true,
+     "npz": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_nac_tight/derivative.npz",
+     "key": "value",
+     "attempts": [
+      "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_nac_tight"
+     ],
+     "total_wall_s": 3328.460386719991,
+     "solve_wall_s": 3314.624028906008,
+     "assembly_wall_s": 183.0418674149987,
+     "peak_rss_gib": 2.5715408325195312,
+     "iterations": 12,
+     "coords_max_diff": 0.0,
+     "vs_fci": {
+      "phase": 1,
+      "L2_same_sign": 1.0747639412088103e-07,
+      "L2_opposite_sign": 1.6545560923602578,
+      "max_abs": 4.7818203952054716e-08,
+      "L2": 1.0747639412088103e-07,
+      "rel_L2": 1.299156769702285e-07,
+      "fci_L2": 0.8272780978196368,
+      "fci_max_abs": 0.36411098843985196
+     },
+     "vs_fci_without_csf_term": {
+      "phase": 1,
+      "L2_same_sign": 0.010100423297009426,
+      "L2_opposite_sign": 1.6644199343072066,
+      "max_abs": 0.0043232104311880515,
+      "L2": 0.010100423297009426,
+      "rel_L2": 0.012065344962823535,
+      "fci_L2": 0.8371433496623144,
+      "fci_max_abs": 0.36828005792082946
+     }
+    },
+    {
+     "label": "S1 grad  tight (Mz1024, tol 1e-8)",
+     "quantity": "grad_s1",
+     "note": null,
+     "threads": 16,
+     "response_M": 1024,
+     "tol": 1e-08,
+     "stop_reason": "max_iter",
+     "r": 5.612172484881366e-08,
+     "converged_to_tol": false,
+     "complete": true,
+     "npz": "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s1_tight/derivative.npz",
+     "key": "value",
+     "attempts": [
+      "data/runs/fci_benchmark_20261211/C12_sto3g/dmrg_s1_tight"
+     ],
+     "total_wall_s": 3150.596538789003,
+     "solve_wall_s": 3141.597268344005,
+     "assembly_wall_s": 139.24051626799337,
+     "peak_rss_gib": 2.614959716796875,
+     "iterations": 12,
+     "coords_max_diff": 0.0,
+     "vs_fci": {
+      "max_abs": 7.863535378405118e-10,
+      "L2": 1.786515251545103e-09,
+      "rel_L2": 3.744412861389384e-09,
+      "fci_L2": 0.47711492233316577,
+      "fci_max_abs": 0.17679888449895506
+     }
+    }
+   ]
+  },
+  {
+   "name": "C16H18 STO-3G SA-3 CAS(16,16)",
+   "reference": "inputs/C16",
+   "dmrg_reference": {
+    "state_M": 256,
+    "build_wall_s": 402.60613756114617,
+    "job_wall_s": 14286.022732120007,
+    "max_rss_gib": 3.3493003845214844,
+    "threads": 16,
+    "orbital_gradient_norm": 1.0221938718528335e-07
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "path": "data/runs/p1p2_20261211/P2_C24/nac_01_Mz512/run/derivatives/iter_001.npz",
+ "sha256": "20ebbee7aef4b6ea2f577ea7b3ab3c7240b29bba3a9223c0f8f39d548effe42f",
+ "norm": 0.7697082066909198,
+ "max_abs": 0.25183058251852025,
+ "translation_sum": [
+  -1.4517047749216876e-09,
+  -1.0506502528675001e-10,
+  -9.825535603574594e-15
+ ],
+ "iteration": 1,
+ "label": "iter_001",
+ "response_M": 512,
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "true_residual_relative": 0.0019286792687893564,
+ "root_projector_leakage": 6.938046870959974e-18,
+ "assembly_wall_s": 369.22911433223635,
+ "wall_since_start_s": 3156.367564325221,
+ "reference": "jpc_strengthening_20261013/manuscript/candidate_v5/data/fresh_validation/cas_reference_45817895_1",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "1656418"
+}

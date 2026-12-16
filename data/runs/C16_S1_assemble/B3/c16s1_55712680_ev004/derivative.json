@@ -1,0 +1,352 @@
+{
+ "label": "c16s1_55712680_ev004",
+ "source": "push_20261027/C16_S1_slot_PC_continue_v2/run_55712680/case/checkpoints/event_004",
+ "quantity": "gradient",
+ "state": 1,
+ "pair": null,
+ "response_M": 3072,
+ "stages": {
+  "load": {
+   "calls": 1,
+   "wall_s": 8.6981708034873,
+   "cpu_s": 7.020218999999997,
+   "effective_cores": 0.8070914171040912
+  },
+  "zero_check": {
+   "calls": 1,
+   "wall_s": 0.0002164142206311226,
+   "cpu_s": 0.00021199999997634222,
+   "effective_cores": 0.9796029085246464
+  },
+  "assembly": {
+   "calls": 1,
+   "wall_s": 88.93891268596053,
+   "cpu_s": 651.60725,
+   "effective_cores": 7.326458468193749
+  },
+  "residual_reapplication": {
+   "calls": 1,
+   "wall_s": 2645.835973257199,
+   "cpu_s": 26167.154449999995,
+   "effective_cores": 9.889938270733579
+  }
+ },
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "reference": "inputs/C16/mps",
+ "job": "1289100",
+ "input": {
+  "source": "push_20261027/C16_S1_slot_PC_continue_v2/run_55712680/case/checkpoints/event_004",
+  "kappa_file": "push_20261027/C16_S1_slot_PC_continue_v2/run_55712680/case/checkpoints/event_004/finalresp.npz",
+  "kappa_sha256": "8d03048e9b2a5a765850a05cc556790b8047564a3f4f18897d41422134d1d2d0",
+  "archive": "push_20261027/C16_S1_slot_PC_continue_v2/run_55712680/case/checkpoints/event_004/response_mps.tar.gz",
+  "archive_sha256": "e6dee3dca5a4737a4e807797884471af4a6fc0df928684b2b174d09d59419927",
+  "archive_bytes": 240542378,
+  "kappa_antisymmetry_error": 0.0,
+  "ci_bond_dims": [
+   3072,
+   3072,
+   3072
+  ],
+  "layout": "progress.json",
+  "stored_relative_residual": 1.572864378563717e-08,
+  "stored_response_bond_dim": 3072,
+  "stored_state": 1,
+  "stored_operator_contract": {
+   "schema": "mps_response_operator_v1",
+   "response_M": 3072,
+   "fit_rank_policy": "response",
+   "fit_sweeps": 10,
+   "fit_tol": 1e-10,
+   "fit_cutoff": 0.0,
+   "reference_residual_mode": "shifted",
+   "reference_residual_fit": "svd_refine",
+   "reference_residual_svd_sweeps": 20,
+   "reference_residual_svd_tol": 1e-18,
+   "certificate_norm_mode": "direct_sum",
+   "mps_addition_method": "svd_round",
+   "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+  },
+  "stored_rhs_kind": "grad",
+  "stored_nac_pair": null,
+  "stored_iterations": 3
+ },
+ "zero_vector": false,
+ "derivative": {
+  "path": "data/runs/C16_S1_assemble/B3/c16s1_55712680_ev004/derivative.npz",
+  "sha256": "b7370ba584251a37895386fd20bdb18d07b7028d38ccac51ff098507544fba30",
+  "norm": 0.4699603258273486,
+  "max_abs": 0.16102509455812528,
+  "translation_sum": [
+   -2.982466704160025e-14,
+   9.770829978439366e-14,
+   1.0037558296985884e-22
+  ]
+ },
+ "derivative_finite": true,
+ "peak_rss_gib_after_assembly": 2.0076332092285156,
+ "scratch_after_assembly": {
+  "wall_s": 149.06836088187993,
+  "cpu_s": 916.845606,
+  "effective_cores_total": 6.150504376488704,
+  "rss_gib": 1.616790771484375,
+  "peak_rss_gib": 2.0076332092285156,
+  "interval_wall_s": 149.06836088187993,
+  "interval_cpu_s": 916.845606,
+  "interval_effective_cores": 6.150504376488704,
+  "scratch_free_gib": 385.75582122802734,
+  "scratch_used_by_job_gib": 1.652679443359375
+ },
+ "residual": {
+  "measured": true,
+  "method": "one fresh full-operator application (certify_response, exact_normalized direction, direct-sum norm)",
+  "addition": "svd_round",
+  "true_residual_relative": 1.5728668849878324e-08,
+  "true_residual_norm": 3.813706643630971e-10,
+  "rhs_norm": 0.02424684936805999,
+  "root_projector_leakage": 6.733827227376962e-16,
+  "response_bond_dim": 3072,
+  "certificate": {
+   "state": 1,
+   "solver": "jpca_v6_reapplication",
+   "converged": true,
+   "rhs_norm": 0.02424684936805999,
+   "true_residual_norm": 3.813706643630971e-10,
+   "true_residual_relative": 1.5728668849878324e-08,
+   "residual_tol": 1e-05,
+   "orbital_dim": 2929,
+   "response_bond_dim": 3072,
+   "root_projector_leakage": 6.733827227376962e-16,
+   "wall_s": null,
+   "extra": {
+    "residual_arithmetic": {
+     "mode": "direct_sum",
+     "fitted_residual_constructed": false,
+     "fitted_residual_norm": null,
+     "orbital_residual_norm": 2.0487171585487358e-13,
+     "ci_slots": [
+      {
+       "norm": 1.4835728273246863e-11,
+       "exact_zero_operands": 1,
+       "truncated": false,
+       "variational_compression": false,
+       "normalization_before_compression": true,
+       "determinant_expansion": false,
+       "direct_sum_tensor_bytes": 94559344,
+       "exact_zero": false,
+       "normalized_center_norm": 0.9999999999999999,
+       "required_dot": 2,
+       "n_sites": 16,
+       "import_native_checks": [
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         2.2009883339761706e-22,
+         2.200988333976162e-22,
+         2.200988333976162e-22,
+         2.2009883339761654e-22
+        ]
+       ],
+       "state_requested": false,
+       "target": "< N=16 S=0 PG=0 >",
+       "boundary": [
+        [
+         "< N=0 S=0 PG=0 >"
+        ],
+        [
+         "< N=0 S=0 PG=0 >"
+        ]
+       ]
+      },
+      {
+       "norm": 3.805039329590308e-10,
+       "exact_zero_operands": 0,
+       "truncated": false,
+       "variational_compression": false,
+       "normalization_before_compression": true,
+       "determinant_expansion": false,
+       "direct_sum_tensor_bytes": 318209696,
+       "exact_zero": false,
+       "normalized_center_norm": 0.9999999999999998,
+       "required_dot": 2,
+       "n_sites": 16,
+       "import_native_checks": [
+        [
+         8.049190369495877e-10,
+         8.049190369495878e-10,
+         8.049190369495878e-10,
+         8.049190369495867e-10
+        ],
+        [
+         8.049190361535045e-10,
+         8.04919036153506e-10,
+         8.04919036153506e-10,
+         8.049190361535037e-10
+        ]
+       ],
+       "state_requested": false,
+       "target": "< N=16 S=0 PG=0 >",
+       "boundary": [
+        [
+         "< N=0 S=0 PG=0 >"
+        ],
+        [
+         "< N=0 S=0 PG=0 >"
+        ]
+       ]
+      },
+      {
+       "norm": 2.0980939770226527e-11,
+       "exact_zero_operands": 1,
+       "truncated": false,
+       "variational_compression": false,
+       "normalization_before_compression": true,
+       "determinant_expansion": false,
+       "direct_sum_tensor_bytes": 87695760,
+       "exact_zero": false,
+       "normalized_center_norm": 1.0,
+       "required_dot": 2,
+       "n_sites": 16,
+       "import_native_checks": [
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         4.401998336418734e-22,
+         4.401998336418731e-22,
+         4.401998336418731e-22,
+         4.401998336418727e-22
+        ]
+       ],
+       "state_requested": false,
+       "target": "< N=16 S=0 PG=0 >",
+       "boundary": [
+        [
+         "< N=0 S=0 PG=0 >"
+        ],
+        [
+         "< N=0 S=0 PG=0 >"
+        ]
+       ]
+      }
+     ],
+     "direct_sum_max_tensor_bytes": 8589934592,
+     "direction_mode": "exact_normalized",
+     "scope": "Untruncated difference of supplied fitted RHS/operator images; no bound on their construction error.",
+     "rhs_norm_arithmetic": {
+      "mode": "native_overlap",
+      "extreme_scale_fallback": false
+     }
+    },
+    "operator_contract": {
+     "schema": "mps_response_operator_v1",
+     "response_M": 3072,
+     "fit_rank_policy": "response",
+     "fit_sweeps": 10,
+     "fit_tol": 1e-10,
+     "fit_cutoff": 0.0,
+     "reference_residual_mode": "shifted",
+     "reference_residual_fit": "svd_refine",
+     "reference_residual_svd_sweeps": 20,
+     "reference_residual_svd_tol": 1e-18,
+     "certificate_norm_mode": "direct_sum",
+     "mps_addition_method": "svd_round",
+     "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+    },
+    "reference_residual_refinement": [
+     {
+      "root": 0,
+      "decomposition": "SVD",
+      "cutoff": 0.0,
+      "rank": 3072,
+      "sweeps": 20,
+      "tol": 1e-18,
+      "native_fit_value": 6.589225993424881e-07,
+      "wall_s": 325.43615634553134,
+      "scope": "Reference-residual construction only; not a response or derivative certificate"
+     },
+     {
+      "root": 1,
+      "decomposition": "SVD",
+      "cutoff": 0.0,
+      "rank": 3072,
+      "sweeps": 20,
+      "tol": 1e-18,
+      "native_fit_value": 1.418554762007253e-05,
+      "wall_s": 296.5660871351138,
+      "scope": "Reference-residual construction only; not a response or derivative certificate"
+     },
+     {
+      "root": 2,
+      "decomposition": "SVD",
+      "cutoff": 0.0,
+      "rank": 3072,
+      "sweeps": 20,
+      "tol": 1e-18,
+      "native_fit_value": 2.213166472915614e-05,
+      "wall_s": 276.6669411296025,
+      "scope": "Reference-residual construction only; not a response or derivative certificate"
+     }
+    ],
+    "reference_roots": {
+     "passed": true,
+     "roots": 3,
+     "norm_error": 3.552713678800501e-15,
+     "orthogonality_error": 4.248666488071438e-09,
+     "norm_tolerance": 1e-08,
+     "orthogonality_tolerance": 1e-06,
+     "scope": "Stored reference overlaps only; not eigenstate or orbital stationarity."
+    }
+   },
+   "health": {
+    "overall": "PASS",
+    "trustworthy": true,
+    "checks": [
+     {
+      "name": "response_converged",
+      "status": "PASS",
+      "value": true,
+      "message": "converged"
+     },
+     {
+      "name": "response_certificate",
+      "status": "PASS",
+      "value": 1.5728668849878324e-08,
+      "message": "true residual 1.57e-08 within tol 1.0e-05"
+     },
+     {
+      "name": "root_leakage",
+      "status": "PASS",
+      "value": 6.733827227376962e-16,
+      "message": "root-projector leakage 6.73e-16 within tol 1.0e-06"
+     }
+    ]
+   }
+  }
+ },
+ "complete": true,
+ "scratch_after_residual": {
+  "wall_s": 4600.074546804652,
+  "cpu_s": 42789.349820999996,
+  "effective_cores_total": 9.301881825094062,
+  "rss_gib": 10.952983856201172,
+  "peak_rss_gib": 69.53901290893555,
+  "interval_wall_s": 4451.006185922772,
+  "interval_cpu_s": 41872.504215,
+  "interval_effective_cores": 9.407424403819178,
+  "scratch_free_gib": 366.75179290771484,
+  "scratch_used_by_job_gib": 20.60300064086914
+ },
+ "scratch_cleanup": {
+  "removed_files": 4732,
+  "freed_gib": 7.5201568603515625,
+  "kept_tags": 16
+ },
+ "peak_rss_gib": 69.53901290893555
+}

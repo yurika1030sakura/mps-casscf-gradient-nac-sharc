@@ -1,0 +1,4 @@
+kind,label,iteration,r_recomputed,r_stored,bla_analytic_minus_FD,central_cc_analytic_minus_FD,single_cc_analytic_minus_FD,max_abs_directional_error,within_FD_acceptance,max_abs_diff_vs_lowest_r,max_abs_diff_vs_v5,npz
+prod_driver_iter,iter_001,1,0.00046026314132978954,,-8.818401160352179e-07,7.410801630830521e-07,-7.290805945428525e-07,8.818401160352179e-07,True,7.526852584720592e-07,6.639317313749185e-07,data/runs/C16_Mz/Mz1024/derivatives/iter_001.npz
+prod_driver_final,derivative,2,9.500664637008031e-06,,1.3865797042315886e-07,-1.113905216815203e-07,1.1825719849548055e-07,1.3865797042315886e-07,True,0.0,8.875352709714068e-08,data/runs/C16_Mz/Mz1024/derivative.npz
+prod_driver_iter,iter_002,2,9.500664637008031e-06,,1.3865797042315886e-07,-1.113905216815203e-07,1.1825719849548055e-07,1.3865797042315886e-07,True,0.0,8.875352709714068e-08,data/runs/C16_Mz/Mz1024/derivatives/iter_002.npz
