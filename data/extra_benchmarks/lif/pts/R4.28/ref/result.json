@@ -1,0 +1,224 @@
+{
+ "protocol": "independent_pi_reference_v1",
+ "arguments": {
+  "system": "lif",
+  "R_angstrom": 4.28,
+  "rings": 3,
+  "sigma_occ": 1,
+  "sigma_vir": 1,
+  "layout": "canonical",
+  "state_m": 64,
+  "nroots": 2,
+  "seed": 20260909,
+  "threads": 4,
+  "stack_mb": 1500,
+  "orbital_tol": 1e-09,
+  "sweep_tol": 1e-12,
+  "davidson_tol": null,
+  "basis": "6-31+g*",
+  "out": "data/extra_benchmarks/lif/pts/R4.28/ref",
+  "orthogonal_polish_sweeps": 0
+ },
+ "system": {
+  "basis": "6-31+g*",
+  "charge": 0,
+  "spin": 0
+ },
+ "tool": "extra_20261216 tools/gen_reference.py (engine build_robust; reference-only)",
+ "complete": true,
+ "pass": true,
+ "records": [],
+ "engine": {
+  "path": ".",
+  "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "expected_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "commit_matches_expected": true
+ },
+ "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "runtime": {
+  "host": "node",
+  "python": "3.11.15",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "pyscf": "2.13.0",
+  "slurm_job_id": "3097764",
+  "slurm_array_task": "1",
+  "slurm_restart_count": null,
+  "slurm_cpus": "4",
+  "slurm_mem_per_node_mb": "6144",
+  "slurm_partition": "serial_requeue"
+ },
+ "scratch": {
+  "base": "/scratch",
+  "free_gib_at_start": 61.027584075927734,
+  "required_gib": 1.0,
+  "private_dir": "/scratch/extra-ref-z7ilv4ru"
+ },
+ "wall_s": 23.449664438143373,
+ "max_rss_KiB": 248228,
+ "geometry_angstrom": [
+  [
+   "Li",
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F",
+   0.0,
+   0.0,
+   4.28
+  ]
+ ],
+ "nao": 36,
+ "rhf_energy": -106.77808748721668,
+ "active_selection": {
+  "method": "sigma-only: highest occupied + lowest virtual sigma RHF MOs (s, pz, dz2 components)",
+  "sigma_occ": 1,
+  "sigma_vir": 1,
+  "max_sigma_pi_mixing": 2.19824158875781e-14,
+  "active_mo_energies": [
+   -0.3042753190709804,
+   -0.08378417497035029
+  ],
+  "active_ao_populations": {
+   "5": {
+    "F 2pz": 0.5336,
+    "F 3pz": 0.3639,
+    "F 4pz": 0.0929
+   },
+   "6": {
+    "Li 2s": 0.2773,
+    "Li 3s": 0.5109,
+    "Li 4s": 0.0859,
+    "Li 3pz": 0.0648
+   }
+  },
+  "n_sigma_occupied": 4,
+  "n_pi_or_other_occupied": 2
+ },
+ "initial_active_projector_sigma_min": 0.9999999999999989,
+ "software": {
+  "pyscf": "2.13.0",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1"
+ },
+ "failed_builds": [],
+ "build_call_wall_s": 9.703503923490644,
+ "build": {
+  "det_dim": 4.0,
+  "beyond_fci": false,
+  "fci_free_required": true,
+  "ncas": 2,
+  "nelecas": 2,
+  "spin": 0,
+  "active_nelec": [
+   1,
+   1
+  ],
+  "orbital_reference": "RHF orbital reference",
+  "orbital_source": "dmrg-casscf",
+  "fci_certified": false,
+  "dense_fci_seed_used": false,
+  "pre_refinement_energies": null,
+  "refined_root_norms": null,
+  "dmrg_seed": 20260909,
+  "dmrg_davidson_tol": 1e-12,
+  "mps_persistent_dir": "/scratch/extra-ref-z7ilv4ru/mps0",
+  "orbital_gradient_norm": 1.593461125525679e-11,
+  "orbital_gradient_tolerance": 1e-09,
+  "tight_orbital_inner_settings": true,
+  "orbital_optimizer_settings": {
+   "ah_start_tol": 1.0000000000000001e-11,
+   "ah_conv_tol": 1.0000000000000002e-22,
+   "ah_lindep": 1.0000000000000003e-26,
+   "max_cycle_micro": 10
+  },
+  "stationarity_source": "Stored-state RDMs; no CASCI refresh",
+  "stages": [
+   {
+    "M": 64,
+    "converged": true,
+    "effective_solver_M": 64,
+    "wall_s": 9.489984344691038,
+    "e_states": [
+     -106.76655358481766,
+     -106.74002399634257
+    ]
+   }
+  ],
+  "converged": true,
+  "escalated": false,
+  "level_shift_used": 0.0,
+  "level_shift_warning": false,
+  "s2_per_state": [
+   0.0,
+   0.0
+  ],
+  "e_states": [
+   -106.76655358481766,
+   -106.74002399634257
+  ],
+  "wall_s": 9.523356016725302,
+  "active_space_selection": null,
+  "build_health": {
+   "overall": "PASS",
+   "trustworthy": true,
+   "checks": [
+    {
+     "name": "scf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "casscf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "spin_purity",
+     "status": "PASS",
+     "value": 0.0,
+     "message": "all states in the target sector (S^2~0, max dev 0.00e+00)"
+    },
+    {
+     "name": "near_degeneracy",
+     "status": "PASS",
+     "value": 0.026529588475085575,
+     "message": "gap 2.65e-02 Eh"
+    }
+   ]
+  }
+ },
+ "reference_root_tags": [
+  "REFROOT0",
+  "REFROOT1"
+ ],
+ "exported_root_check": {
+  "orthogonality_error": 1.5178830414797065e-17,
+  "norm_error": 1.1102230246251565e-16,
+  "orthogonality_tolerance": 1e-06,
+  "norm_tolerance": 1e-08,
+  "energies_Eh": [
+   -106.76655358481764,
+   -106.74002399634259
+  ],
+  "energy_tolerance_Eh": 1e-08,
+  "max_energy_identity_error_Eh": 1.4210854715202004e-14,
+  "passed": true
+ },
+ "archived_root_files": 20,
+ "dense_bridge": {
+  "dense_bridge_used": false,
+  "calls": []
+ },
+ "reference_qualified": true,
+ "derivatives_qualified": false,
+ "qualification_scope": "Electronic reference only; no gradient, NAC, response or state-M accuracy claim.",
+ "sha256": {
+  "reference.npz": "1d6911c588a0683c6aea92dbb5be610fdc5b1e446c04d1acb6da6878c4631295",
+  "reference_mps.tar.gz": "d6a985d44e8180d4a5843731113d47ac5aabcd1932920d74b1ae7c0937bf490e"
+ }
+}

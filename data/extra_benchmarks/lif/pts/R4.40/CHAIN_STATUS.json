@@ -1,0 +1,14 @@
+{
+ "plan": "pts/R4.40/plan.json",
+ "job": "3097800",
+ "started": "2026-12-17T02:27:49",
+ "steps": {
+  "ref": "done",
+  "fci": "done",
+  "grad_s0": "done",
+  "nac_01": "done",
+  "grad_s1": "done"
+ },
+ "finished": "2026-12-17T02:29:14",
+ "all_done": true
+}

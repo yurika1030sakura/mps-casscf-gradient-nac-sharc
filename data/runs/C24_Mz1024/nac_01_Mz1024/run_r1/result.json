@@ -1,0 +1,188 @@
+{
+ "tool": "prod_driver_p1.py",
+ "stall_window": 2,
+ "stall_factor": 2.0,
+ "argv": [
+  "data/runs/p1p2_20261211/tools/prod_driver_p1.py",
+  "--reference",
+  "inputs/C24",
+  "--quantity",
+  "nac",
+  "--pair",
+  "0",
+  "1",
+  "--mz",
+  "1024",
+  "--tol",
+  "1e-05",
+  "--max-iter",
+  "8",
+  "--check-every",
+  "1",
+  "--assemble-every",
+  "--keep-checkpoints",
+  "last",
+  "--threads",
+  "16",
+  "--stack-mb",
+  "32000",
+  "--min-scratch-gib",
+  "30",
+  "--scratch-reserve-gib",
+  "6",
+  "--assembly-estimate-s",
+  "600",
+  "--stall-window",
+  "2",
+  "--stall-factor",
+  "2",
+  "--out",
+  "data/runs/C24_Mz1024/nac_01_Mz1024/run_r1",
+  "--walltime-s",
+  "57180"
+ ],
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "reference": "inputs/C24",
+ "response_M": 1024,
+ "inner_rank": 512,
+ "tol": 1e-05,
+ "max_iter": 8,
+ "restart": 8,
+ "check_every": 1,
+ "addition": "svd_round",
+ "threads": 16,
+ "warm_start": null,
+ "policy": "No same-M/higher-M audits; derivative always assembled and saved; every residual reported.",
+ "stages": {
+  "reference_restore": {
+   "calls": 1,
+   "wall_s": 84.31112271599704,
+   "cpu_s": 1020.737243,
+   "effective_cores": 12.106792201526776
+  },
+  "response_setup": {
+   "calls": 1,
+   "wall_s": 2.572223244002089,
+   "cpu_s": 12.54308100000003,
+   "effective_cores": 4.876357846951267
+  }
+ },
+ "operator_counts": {},
+ "complete": false,
+ "stop_reason": null,
+ "checkpoints": [],
+ "engine": {
+  "path": ".",
+  "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "expected_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "commit_matches_expected": true,
+  "manifest": "src/engine.json",
+  "manifest_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "manifest_files_checked": 703,
+  "manifest_mismatches": []
+ },
+ "runtime": {
+  "host": "node",
+  "python": "3.11.15",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "pyscf": "2.13.0",
+  "slurm_job_id": "2920015",
+  "slurm_array_task": null,
+  "slurm_restart_count": "1",
+  "slurm_cpus": "16",
+  "slurm_mem_per_node_mb": "57344",
+  "slurm_partition": "serial_requeue"
+ },
+ "scratch": {
+  "base": "/scratch",
+  "free_gib_at_start": 387.6242141723633,
+  "required_gib": 30.0,
+  "private_dir": "/scratch/jpca-prod-0j4yncdl"
+ },
+ "meter": {
+  "wall_s": 102.03583591000643,
+  "cpu_s": 1035.4335939999999,
+  "effective_cores_total": 10.147744513145673,
+  "rss_gib": 1.1657218933105469,
+  "peak_rss_gib": 2.4763031005859375,
+  "scratch_free_gib": 386.68442153930664,
+  "scratch_used_by_job_gib": 0.9068756103515625
+ },
+ "reference_identity": {
+  "reference": "inputs/C24",
+  "source_npz_sha256": "f3d3a61b8809e769dadc4d2919a9f506ed1263fe964c47575afd96f2c43493f9",
+  "root_archive_sha256": "bc67443027e018ca7df41fcd0cabcfdd3536a31b354b4fedf4141e5a426739f2",
+  "max_energy_identity_error_Eh": 1.8189894035458565e-12,
+  "root_norms": [
+   1.0000000000000204,
+   0.9999999999999989,
+   0.9999999999999989
+  ],
+  "orbital_gradient_norm": 5.208601374935756e-08,
+  "orbital_gradient_tolerance": 1e-06,
+  "reference_root_gram": [
+   [
+    1.0000000000000204,
+    3.51512417567576e-09,
+    4.516258588979638e-08
+   ],
+   [
+    3.5151242281511452e-09,
+    0.9999999999999989,
+    2.3761611265410432e-08
+   ],
+   [
+    4.516258615743169e-08,
+    2.3761611640327543e-08,
+    0.9999999999999989
+   ]
+  ],
+  "root_orthogonality_error": 4.516258615743126e-08,
+  "root_orthogonality_tolerance": 1e-06,
+  "orbital_reoptimization_performed": false,
+  "ci_reoptimization_performed": false,
+  "stationarity_source": "RDMs of the stored REFROOT MPSs; no CASCI refresh",
+  "dense_bridge": {
+   "dense_bridge_used": false,
+   "calls": []
+  }
+ },
+ "reference_sha256": {
+  "reference.npz": "f3d3a61b8809e769dadc4d2919a9f506ed1263fe964c47575afd96f2c43493f9",
+  "reference_mps.tar.gz": "bc67443027e018ca7df41fcd0cabcfdd3536a31b354b4fedf4141e5a426739f2",
+  "result.json": "4a715987119822e8f6864933efb835fc52f276cc18ffe5973018a6031dda7e19"
+ },
+ "runtime_patch": {
+  "name": "sigma_fit_without_post_compression",
+  "active": false,
+  "response_M": 1024,
+  "state_M_nominal": 341,
+  "calls": 0,
+  "tags": []
+ },
+ "threading": {
+  "n_threads_global": 16,
+  "n_threads_op": 16,
+  "n_threads_quanta": 0,
+  "n_threads_mkl": 1,
+  "seq_type": "SeqTypes.Tasked",
+  "type": "ThreadingTypes.???",
+  "env": {
+   "OMP_NUM_THREADS": "16",
+   "MKL_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "16",
+   "OMP_PROC_BIND": null,
+   "OMP_PLACES": null,
+   "OMP_WAIT_POLICY": null,
+   "OPENBLAS_THREAD_TIMEOUT": null,
+   "SLURM_CPUS_PER_TASK": "16"
+  },
+  "affinity_cpus": 16
+ }
+}

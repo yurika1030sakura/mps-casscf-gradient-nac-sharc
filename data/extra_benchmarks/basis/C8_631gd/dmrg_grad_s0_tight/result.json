@@ -1,0 +1,2239 @@
+{
+ "tool": "prod_driver_p1.py",
+ "stall_window": 3,
+ "stall_factor": 2.0,
+ "argv": [
+  "data/extra_benchmarks/tools/prod_driver_p1.py",
+  "--reference",
+  "data/extra_benchmarks/basis/C8_631gd/ref",
+  "--quantity",
+  "gradient",
+  "--state",
+  "0",
+  "--mz",
+  "256",
+  "--tol",
+  "1e-08",
+  "--max-iter",
+  "12",
+  "--check-every",
+  "1",
+  "--assemble-every",
+  "--keep-checkpoints",
+  "last",
+  "--threads",
+  "16",
+  "--stack-mb",
+  "12000",
+  "--min-scratch-gib",
+  "15",
+  "--scratch-reserve-gib",
+  "5",
+  "--assembly-estimate-s",
+  "300",
+  "--stall-window",
+  "3",
+  "--stall-factor",
+  "2",
+  "--out",
+  "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0_tight",
+  "--warm-start",
+  "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0/checkpoints/iter_004",
+  "--walltime-s",
+  "38427"
+ ],
+ "quantity": "gradient",
+ "state": 0,
+ "pair": null,
+ "reference": "data/extra_benchmarks/basis/C8_631gd/ref",
+ "response_M": 256,
+ "inner_rank": 128,
+ "tol": 1e-08,
+ "max_iter": 12,
+ "restart": 8,
+ "check_every": 1,
+ "addition": "svd_round",
+ "threads": 16,
+ "warm_start": "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0/checkpoints/iter_004",
+ "policy": "No same-M/higher-M audits; derivative always assembled and saved; every residual reported.",
+ "stages": {
+  "reference_restore": {
+   "calls": 1,
+   "wall_s": 14.22091915179044,
+   "cpu_s": 208.141572,
+   "effective_cores": 14.636295289942252
+  },
+  "response_setup": {
+   "calls": 1,
+   "wall_s": 0.4390709465369582,
+   "cpu_s": 1.7052270000000078,
+   "effective_cores": 3.8837163183979255
+  },
+  "warm_start_load": {
+   "calls": 1,
+   "wall_s": 0.056356982327997684,
+   "cpu_s": 0.041172000000017306,
+   "effective_cores": 0.7305572140182424
+  },
+  "derivative_assembly": {
+   "calls": 4,
+   "wall_s": 158.83447757642716,
+   "cpu_s": 1486.5787889999997,
+   "effective_cores": 9.359295360068757
+  },
+  "checkpoint_io": {
+   "calls": 3,
+   "wall_s": 1.0393611937761307,
+   "cpu_s": 0.45650299999942945,
+   "effective_cores": 0.43921497428713524
+  },
+  "response_solve": {
+   "calls": 1,
+   "wall_s": 468.07758064288646,
+   "cpu_s": 6017.511201,
+   "effective_cores": 12.855798803128279
+  }
+ },
+ "operator_counts": {
+  "matvec_mps (all full operator applications)": {
+   "calls": 7,
+   "wall_s": 30.9515826664865,
+   "cpu_s": 330.88837900000203,
+   "effective_cores": 10.69051565360755
+  },
+  "certify_response (true-residual measurements, incl. their matvec)": {
+   "calls": 4,
+   "wall_s": 21.216685181483626,
+   "cpu_s": 213.47426500000017,
+   "effective_cores": 10.06162193452844
+  }
+ },
+ "complete": true,
+ "stop_reason": "converged",
+ "checkpoints": [
+  {
+   "iteration": 1,
+   "path": "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0_tight/checkpoints/iter_001",
+   "kappa_sha256": "dbc9703997dc393ec6f918bbf02f5a47a34697abaea9f2c3ce537ff120c31aa8",
+   "archive_sha256": "1d0f554e5a05c339594bc6bc674f288796ab755fbd0d18465e613f8f7a3e789c",
+   "archive_bytes": 98716,
+   "ci_tags": [
+    "FINALRESPCI0",
+    "FINALRESPCI1",
+    "FINALRESPCI2"
+   ]
+  },
+  {
+   "iteration": 2,
+   "path": "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0_tight/checkpoints/iter_002",
+   "kappa_sha256": "f3a9e17664e11e215db7408a8aa6e7a7f1c11c989719a2bf103a47a1a957b326",
+   "archive_sha256": "70334b168ad15ea13c3d482e10c005e0133189454a9da09ece758a4f04879ece",
+   "archive_bytes": 98738,
+   "ci_tags": [
+    "FINALRESPCI0",
+    "FINALRESPCI1",
+    "FINALRESPCI2"
+   ]
+  },
+  {
+   "iteration": 3,
+   "path": "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0_tight/checkpoints/iter_003",
+   "kappa_sha256": "4048bf3de375636acff0958e4db3032c8314d3d9421c11cc9898973fde541af0",
+   "archive_sha256": "cc21508bd017e5c5bbc82317a6c0bf2fe060451b04ca14a17114e2b4a6d7f231",
+   "archive_bytes": 98755,
+   "ci_tags": [
+    "FINALRESPCI0",
+    "FINALRESPCI1",
+    "FINALRESPCI2"
+   ]
+  }
+ ],
+ "engine": {
+  "path": ".",
+  "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "expected_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "commit_matches_expected": true,
+  "manifest": "src/engine.json",
+  "manifest_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "manifest_files_checked": 703,
+  "manifest_mismatches": []
+ },
+ "runtime": {
+  "host": "node",
+  "python": "3.11.15",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "pyscf": "2.13.0",
+  "slurm_job_id": "3102044",
+  "slurm_array_task": null,
+  "slurm_restart_count": null,
+  "slurm_cpus": "16",
+  "slurm_mem_per_node_mb": "32768",
+  "slurm_partition": "serial_requeue"
+ },
+ "scratch": {
+  "base": "/scratch",
+  "free_gib_at_start": 63.570430755615234,
+  "required_gib": 15.0,
+  "private_dir": "/scratch/jpca-prod-csixtiyh"
+ },
+ "meter": {
+  "wall_s": 487.59680588543415,
+  "cpu_s": 6229.186068,
+  "effective_cores_total": 12.775280709003683,
+  "rss_gib": 0.7881584167480469,
+  "peak_rss_gib": 1.7710075378417969
+ },
+ "reference_identity": {
+  "reference": "data/extra_benchmarks/basis/C8_631gd/ref",
+  "source_npz_sha256": "589e043a32038d13292c1f1b3165f84937a81c2da6da51a094cb079e2d2bf0b2",
+  "root_archive_sha256": "9d5ddbad1174a5ae6f9cb37d8940fea24f962bbfc0572db37281807b8f54c79a",
+  "max_energy_identity_error_Eh": 3.410605131648481e-13,
+  "root_norms": [
+   0.9999999999999993,
+   1.000000000000001,
+   1.0000000000000004
+  ],
+  "orbital_gradient_norm": 6.528937929892836e-09,
+  "orbital_gradient_tolerance": 1e-08,
+  "reference_root_gram": [
+   [
+    0.9999999999999993,
+    1.4155343563970746e-15,
+    2.3314683517128287e-15
+   ],
+   [
+    1.4988010832439613e-15,
+    1.000000000000001,
+    -2.498001805406602e-16
+   ],
+   [
+    2.175343238874916e-15,
+    -4.2327252813834093e-16,
+    1.0000000000000004
+   ]
+  ],
+  "root_orthogonality_error": 2.331468351712829e-15,
+  "root_orthogonality_tolerance": 1e-06,
+  "orbital_reoptimization_performed": false,
+  "ci_reoptimization_performed": false,
+  "stationarity_source": "RDMs of the stored REFROOT MPSs; no CASCI refresh",
+  "dense_bridge": {
+   "dense_bridge_used": false,
+   "calls": []
+  }
+ },
+ "reference_sha256": {
+  "reference.npz": "589e043a32038d13292c1f1b3165f84937a81c2da6da51a094cb079e2d2bf0b2",
+  "reference_mps.tar.gz": "9d5ddbad1174a5ae6f9cb37d8940fea24f962bbfc0572db37281807b8f54c79a",
+  "result.json": "d796d4fd51ea94edcc61c9fc1313bfb5ec2097b1680729746927009d478c0d47"
+ },
+ "runtime_patch": {
+  "name": "sigma_fit_without_post_compression",
+  "active": false,
+  "response_M": 256,
+  "state_M_nominal": 128,
+  "calls": 0,
+  "tags": []
+ },
+ "threading": {
+  "n_threads_global": 16,
+  "n_threads_op": 16,
+  "n_threads_quanta": 0,
+  "n_threads_mkl": 1,
+  "seq_type": "SeqTypes.Tasked",
+  "type": "ThreadingTypes.???",
+  "env": {
+   "OMP_NUM_THREADS": "16",
+   "MKL_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "16",
+   "OMP_PROC_BIND": null,
+   "OMP_PLACES": null,
+   "OMP_WAIT_POLICY": null,
+   "OPENBLAS_THREAD_TIMEOUT": null,
+   "SLURM_CPUS_PER_TASK": "16"
+  },
+  "affinity_cpus": 16
+ },
+ "warm_start_meta": {
+  "source": "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0/checkpoints/iter_004",
+  "kappa_file": "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0/checkpoints/iter_004/finalresp.npz",
+  "kappa_sha256": "1c834b779e5f9c7d585c1611f4568b7efb52dc6b44c73f4fa14d603b19b0c968",
+  "archive": "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0/checkpoints/iter_004/response_mps.tar.gz",
+  "archive_sha256": "8db04bb44ada8e17cd6a477a279a0915a9ba9d2cfe968cfebe123f6e704b0c26",
+  "archive_bytes": 98895,
+  "kappa_antisymmetry_error": 0.0,
+  "ci_bond_dims": [
+   126,
+   126,
+   126
+  ],
+  "layout": "meta.json",
+  "stored_relative_residual": 3.102404104076917e-06,
+  "stored_response_bond_dim": 126,
+  "stored_state": 0,
+  "stored_operator_contract": {
+   "schema": "mps_response_operator_v1",
+   "response_M": 256,
+   "fit_rank_policy": "response",
+   "fit_sweeps": 10,
+   "fit_tol": 1e-10,
+   "fit_cutoff": 0.0,
+   "reference_residual_mode": "shifted",
+   "reference_residual_fit": "svd_refine",
+   "reference_residual_svd_sweeps": 20,
+   "reference_residual_svd_tol": 1e-18,
+   "certificate_norm_mode": "direct_sum",
+   "mps_addition_method": "svd_round",
+   "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+  },
+  "stored_quantity": "gradient",
+  "stored_response_M": 256,
+  "stored_engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0"
+ },
+ "solver_options": {
+  "tol": 1e-08,
+  "max_iter": 12,
+  "restart": 8,
+  "check_every": 1,
+  "inner_rank": 128,
+  "ci_max_iter": 8,
+  "ci_rtol": 0.05,
+  "ci_inner_solver": "multiply",
+  "orbital_solver": "dense",
+  "residual_direction": "exact_normalized",
+  "exact_import_validation": true,
+  "precondition": "engine block_factorization"
+ },
+ "solver_record": {
+  "method": "flexible_coupled",
+  "complete": false,
+  "outer_rank": 256,
+  "rhs_kind": "grad",
+  "state": 0,
+  "nac_pair": null,
+  "residual_direction": "exact_normalized",
+  "exact_import_validation": true,
+  "max_iter": 12,
+  "restart": 8,
+  "check_every": 1,
+  "initial_certificate": {
+   "state": 0,
+   "solver": "flexible_coupled",
+   "converged": false,
+   "rhs_norm": 0.12926564447524877,
+   "true_residual_norm": 4.0103426889474616e-07,
+   "true_residual_relative": 3.102404126964566e-06,
+   "residual_tol": 1e-08,
+   "orbital_dim": 3467,
+   "response_bond_dim": 126,
+   "root_projector_leakage": 6.223320470066795e-17,
+   "wall_s": null,
+   "extra": {
+    "residual_arithmetic": {
+     "mode": "direct_sum",
+     "fitted_residual_constructed": false,
+     "fitted_residual_norm": null,
+     "orbital_residual_norm": 1.447259343819189e-12,
+     "ci_slots": [
+      {
+       "norm": 1.9702679742926818e-07,
+       "exact_zero_operands": 0,
+       "truncated": false,
+       "variational_compression": false,
+       "normalization_before_compression": true,
+       "determinant_expansion": false,
+       "direct_sum_tensor_bytes": 125472,
+       "exact_zero": false,
+       "normalized_center_norm": 1.0,
+       "required_dot": 2,
+       "n_sites": 8,
+       "import_native_checks": [
+        [
+         3.700791788394587e-13,
+         3.700791788394588e-13,
+         3.700791788394588e-13,
+         3.700791788394588e-13
+        ],
+        [
+         4.1101103636563375e-13,
+         4.1101103636563385e-13,
+         4.1101103636563385e-13,
+         4.1101103636563354e-13
+        ]
+       ],
+       "state_requested": true,
+       "target": "< N=8 S=0 PG=0 >",
+       "boundary": [
+        [
+         "< N=0 S=0 PG=0 >"
+        ],
+        [
+         "< N=0 S=0 PG=0 >"
+        ]
+       ],
+       "export_native_norm_squared": 1.0000000000000009,
+       "output_center": 0,
+       "output_dot": 2,
+       "output_canonical_form": "KRRRRRRR",
+       "output_bond_dim": 126
+      },
+      {
+       "norm": 2.2547993029049041e-07,
+       "exact_zero_operands": 1,
+       "truncated": false,
+       "variational_compression": false,
+       "normalization_before_compression": true,
+       "determinant_expansion": false,
+       "direct_sum_tensor_bytes": 31392,
+       "exact_zero": false,
+       "normalized_center_norm": 1.0,
+       "required_dot": 2,
+       "n_sites": 8,
+       "import_native_checks": [
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         5.0841198963804266e-14,
+         5.0841198963804404e-14,
+         5.0841198963804404e-14,
+         5.08411989638043e-14
+        ]
+       ],
+       "state_requested": true,
+       "target": "< N=8 S=0 PG=0 >",
+       "boundary": [
+        [
+         "< N=0 S=0 PG=0 >"
+        ],
+        [
+         "< N=0 S=0 PG=0 >"
+        ]
+       ],
+       "export_native_norm_squared": 1.0000000000000002,
+       "output_center": 0,
+       "output_dot": 2,
+       "output_canonical_form": "KRRRRRRR",
+       "output_bond_dim": 126
+      },
+      {
+       "norm": 2.6677280025671794e-07,
+       "exact_zero_operands": 1,
+       "truncated": false,
+       "variational_compression": false,
+       "normalization_before_compression": true,
+       "determinant_expansion": false,
+       "direct_sum_tensor_bytes": 31392,
+       "exact_zero": false,
+       "normalized_center_norm": 1.0,
+       "required_dot": 2,
+       "n_sites": 8,
+       "import_native_checks": [
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         7.116772695681081e-14,
+         7.11677269568107e-14,
+         7.11677269568107e-14,
+         7.116772695681076e-14
+        ]
+       ],
+       "state_requested": true,
+       "target": "< N=8 S=0 PG=0 >",
+       "boundary": [
+        [
+         "< N=0 S=0 PG=0 >"
+        ],
+        [
+         "< N=0 S=0 PG=0 >"
+        ]
+       ],
+       "export_native_norm_squared": 1.0,
+       "output_center": 0,
+       "output_dot": 2,
+       "output_canonical_form": "KRRRRRRR",
+       "output_bond_dim": 126
+      }
+     ],
+     "direct_sum_max_tensor_bytes": 8589934592,
+     "direction_mode": "exact_normalized",
+     "scope": "Untruncated difference of supplied fitted RHS/operator images; no bound on their construction error.",
+     "mixed_native_unit_norm": 1.0,
+     "rhs_norm_arithmetic": {
+      "mode": "native_overlap",
+      "extreme_scale_fallback": false
+     }
+    },
+    "operator_contract": {
+     "schema": "mps_response_operator_v1",
+     "response_M": 256,
+     "fit_rank_policy": "response",
+     "fit_sweeps": 10,
+     "fit_tol": 1e-10,
+     "fit_cutoff": 0.0,
+     "reference_residual_mode": "shifted",
+     "reference_residual_fit": "svd_refine",
+     "reference_residual_svd_sweeps": 20,
+     "reference_residual_svd_tol": 1e-18,
+     "certificate_norm_mode": "direct_sum",
+     "mps_addition_method": "svd_round",
+     "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+    },
+    "reference_residual_refinement": [
+     {
+      "root": 0,
+      "decomposition": "SVD",
+      "cutoff": 0.0,
+      "rank": 256,
+      "sweeps": 20,
+      "tol": 1e-18,
+      "native_fit_value": 3.041706670407048e-07,
+      "wall_s": 0.8348223548382521,
+      "scope": "Reference-residual construction only; not a response or derivative certificate"
+     },
+     {
+      "root": 1,
+      "decomposition": "SVD",
+      "cutoff": 0.0,
+      "rank": 256,
+      "sweeps": 20,
+      "tol": 1e-18,
+      "native_fit_value": 8.271618341101064e-07,
+      "wall_s": 0.8462727963924408,
+      "scope": "Reference-residual construction only; not a response or derivative certificate"
+     },
+     {
+      "root": 2,
+      "decomposition": "SVD",
+      "cutoff": 0.0,
+      "rank": 256,
+      "sweeps": 20,
+      "tol": 1e-18,
+      "native_fit_value": 7.743968361752715e-07,
+      "wall_s": 0.8316300362348557,
+      "scope": "Reference-residual construction only; not a response or derivative certificate"
+     }
+    ],
+    "reference_roots": {
+     "passed": true,
+     "roots": 3,
+     "norm_error": 1.1102230246251565e-15,
+     "orthogonality_error": 2.331468351712829e-15,
+     "norm_tolerance": 1e-08,
+     "orthogonality_tolerance": 1e-06,
+     "scope": "Stored reference overlaps only; not eigenstate or orbital stationarity."
+    }
+   },
+   "health": {
+    "overall": "FAIL",
+    "trustworthy": false,
+    "checks": [
+     {
+      "name": "response_converged",
+      "status": "FAIL",
+      "value": false,
+      "message": "did NOT converge \u2014 result unreliable"
+     },
+     {
+      "name": "response_certificate",
+      "status": "FAIL",
+      "value": 3.102404126964566e-06,
+      "message": "true residual 3.10e-06 EXCEEDS tol 1.0e-08"
+     },
+     {
+      "name": "root_leakage",
+      "status": "PASS",
+      "value": 6.223320470066795e-17,
+      "message": "root-projector leakage 6.22e-17 within tol 1.0e-06"
+     }
+    ]
+   }
+  },
+  "iterations": 3,
+  "cycles": 1,
+  "stop_reason": "iteration_budget",
+  "current_certificate": {
+   "state": 0,
+   "solver": "flexible_coupled",
+   "converged": true,
+   "rhs_norm": 0.12926564447524877,
+   "true_residual_norm": 3.7910647603441253e-10,
+   "true_residual_relative": 2.9327705561163407e-09,
+   "residual_tol": 1e-08,
+   "orbital_dim": 3467,
+   "response_bond_dim": 126,
+   "root_projector_leakage": 6.765421556309548e-17,
+   "wall_s": null,
+   "extra": {
+    "residual_arithmetic": {
+     "mode": "direct_sum",
+     "fitted_residual_constructed": false,
+     "fitted_residual_norm": null,
+     "orbital_residual_norm": 3.903194654158414e-15,
+     "ci_slots": [
+      {
+       "norm": 1.9759438717624938e-10,
+       "exact_zero_operands": 0,
+       "truncated": false,
+       "variational_compression": false,
+       "normalization_before_compression": true,
+       "determinant_expansion": false,
+       "direct_sum_tensor_bytes": 125472,
+       "exact_zero": false,
+       "normalized_center_norm": 0.9999999999999999,
+       "required_dot": 2,
+       "n_sites": 8,
+       "import_native_checks": [
+        [
+         3.700791788394587e-13,
+         3.700791788394588e-13,
+         3.700791788394588e-13,
+         3.700791788394588e-13
+        ],
+        [
+         3.7007903865556503e-13,
+         3.700790386555643e-13,
+         3.700790386555643e-13,
+         3.700790386555647e-13
+        ]
+       ],
+       "state_requested": true,
+       "target": "< N=8 S=0 PG=0 >",
+       "boundary": [
+        [
+         "< N=0 S=0 PG=0 >"
+        ],
+        [
+         "< N=0 S=0 PG=0 >"
+        ]
+       ],
+       "export_native_norm_squared": 1.0000000000000009,
+       "output_center": 0,
+       "output_dot": 2,
+       "output_canonical_form": "KRRRRRRR",
+       "output_bond_dim": 126
+      },
+      {
+       "norm": 1.7777569404691726e-10,
+       "exact_zero_operands": 1,
+       "truncated": false,
+       "variational_compression": false,
+       "normalization_before_compression": true,
+       "determinant_expansion": false,
+       "direct_sum_tensor_bytes": 31392,
+       "exact_zero": false,
+       "normalized_center_norm": 1.0,
+       "required_dot": 2,
+       "n_sites": 8,
+       "import_native_checks": [
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         3.1604197393863216e-20,
+         3.1604197393863126e-20,
+         3.1604197393863126e-20,
+         3.1604197393863174e-20
+        ]
+       ],
+       "state_requested": true,
+       "target": "< N=8 S=0 PG=0 >",
+       "boundary": [
+        [
+         "< N=0 S=0 PG=0 >"
+        ],
+        [
+         "< N=0 S=0 PG=0 >"
+        ]
+       ],
+       "export_native_norm_squared": 0.9999999999999998,
+       "output_center": 0,
+       "output_dot": 2,
+       "output_canonical_form": "KRRRRRRR",
+       "output_bond_dim": 126
+      },
+      {
+       "norm": 2.7032199488494274e-10,
+       "exact_zero_operands": 1,
+       "truncated": false,
+       "variational_compression": false,
+       "normalization_before_compression": true,
+       "determinant_expansion": false,
+       "direct_sum_tensor_bytes": 31392,
+       "exact_zero": false,
+       "normalized_center_norm": 1.0000000000000002,
+       "required_dot": 2,
+       "n_sites": 8,
+       "import_native_checks": [
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         7.307398091857507e-20,
+         7.307398091857502e-20,
+         7.307398091857502e-20,
+         7.307398091857505e-20
+        ]
+       ],
+       "state_requested": true,
+       "target": "< N=8 S=0 PG=0 >",
+       "boundary": [
+        [
+         "< N=0 S=0 PG=0 >"
+        ],
+        [
+         "< N=0 S=0 PG=0 >"
+        ]
+       ],
+       "export_native_norm_squared": 1.0,
+       "output_center": 0,
+       "output_dot": 2,
+       "output_canonical_form": "KRRRRRRR",
+       "output_bond_dim": 126
+      }
+     ],
+     "direct_sum_max_tensor_bytes": 8589934592,
+     "direction_mode": "exact_normalized",
+     "scope": "Untruncated difference of supplied fitted RHS/operator images; no bound on their construction error.",
+     "mixed_native_unit_norm": 1.0000000000000002,
+     "rhs_norm_arithmetic": {
+      "mode": "native_overlap",
+      "extreme_scale_fallback": false
+     }
+    },
+    "operator_contract": {
+     "schema": "mps_response_operator_v1",
+     "response_M": 256,
+     "fit_rank_policy": "response",
+     "fit_sweeps": 10,
+     "fit_tol": 1e-10,
+     "fit_cutoff": 0.0,
+     "reference_residual_mode": "shifted",
+     "reference_residual_fit": "svd_refine",
+     "reference_residual_svd_sweeps": 20,
+     "reference_residual_svd_tol": 1e-18,
+     "certificate_norm_mode": "direct_sum",
+     "mps_addition_method": "svd_round",
+     "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+    },
+    "reference_residual_refinement": [
+     {
+      "root": 0,
+      "decomposition": "SVD",
+      "cutoff": 0.0,
+      "rank": 256,
+      "sweeps": 20,
+      "tol": 1e-18,
+      "native_fit_value": 3.041706670407048e-07,
+      "wall_s": 0.8348223548382521,
+      "scope": "Reference-residual construction only; not a response or derivative certificate"
+     },
+     {
+      "root": 1,
+      "decomposition": "SVD",
+      "cutoff": 0.0,
+      "rank": 256,
+      "sweeps": 20,
+      "tol": 1e-18,
+      "native_fit_value": 8.271618341101064e-07,
+      "wall_s": 0.8462727963924408,
+      "scope": "Reference-residual construction only; not a response or derivative certificate"
+     },
+     {
+      "root": 2,
+      "decomposition": "SVD",
+      "cutoff": 0.0,
+      "rank": 256,
+      "sweeps": 20,
+      "tol": 1e-18,
+      "native_fit_value": 7.743968361752715e-07,
+      "wall_s": 0.8316300362348557,
+      "scope": "Reference-residual construction only; not a response or derivative certificate"
+     }
+    ],
+    "reference_roots": {
+     "passed": true,
+     "roots": 3,
+     "norm_error": 1.1102230246251565e-15,
+     "orthogonality_error": 2.331468351712829e-15,
+     "norm_tolerance": 1e-08,
+     "orthogonality_tolerance": 1e-06,
+     "scope": "Stored reference overlaps only; not eigenstate or orbital stationarity."
+    }
+   },
+   "health": {
+    "overall": "PASS",
+    "trustworthy": true,
+    "checks": [
+     {
+      "name": "response_converged",
+      "status": "PASS",
+      "value": true,
+      "message": "converged"
+     },
+     {
+      "name": "response_certificate",
+      "status": "PASS",
+      "value": 2.9327705561163407e-09,
+      "message": "true residual 2.93e-09 within tol 1.0e-08"
+     },
+     {
+      "name": "root_leakage",
+      "status": "PASS",
+      "value": 6.765421556309548e-17,
+      "message": "root-projector leakage 6.77e-17 within tol 1.0e-06"
+     }
+    ]
+   }
+  },
+  "wall_s": 424.06830128561705,
+  "preconditioner": {
+   "kind": "block_factorization",
+   "inner_rank": 128,
+   "ci_max_iter": null,
+   "ci_rtol": null,
+   "ci_inner_solver": "multiply",
+   "ci_sweeps": 2,
+   "ci_local_threshold": 1e-12,
+   "orbital_dim": 3467,
+   "orbital_rank": 3467,
+   "orbital_solver": "dense",
+   "orbital": {
+    "kind": "regularized_dense_pseudoinverse"
+   },
+   "setup_wall_s": 237.84739809390157,
+   "calls": 3,
+   "application_wall_s": 14.395682224072516,
+   "ci_stats": {
+    "n_slot_solves": 9,
+    "rhs_norm_min": 0.49129662362799453,
+    "rhs_norm_max": 0.6652119807103666,
+    "normalized_slot_solves": 9,
+    "n_multiply": 9
+   }
+  }
+ },
+ "solver_history": [
+  {
+   "iteration": 1,
+   "cycle": 1,
+   "projected_relative": 3.1167558487618583e-07,
+   "checked": true,
+   "retained": true,
+   "arnoldi_breakdown": false,
+   "certificate": {
+    "state": 0,
+    "solver": "flexible_coupled",
+    "converged": false,
+    "rhs_norm": 0.12926564447524877,
+    "true_residual_norm": 4.028894536371375e-08,
+    "true_residual_relative": 3.116755850115156e-07,
+    "residual_tol": 1e-08,
+    "orbital_dim": 3467,
+    "response_bond_dim": 126,
+    "root_projector_leakage": 5.182486384480711e-17,
+    "wall_s": null,
+    "extra": {
+     "residual_arithmetic": {
+      "mode": "direct_sum",
+      "fitted_residual_constructed": false,
+      "fitted_residual_norm": null,
+      "orbital_residual_norm": 1.6955042622792477e-13,
+      "ci_slots": [
+       {
+        "norm": 2.0271773909804794e-08,
+        "exact_zero_operands": 0,
+        "truncated": false,
+        "variational_compression": false,
+        "normalization_before_compression": true,
+        "determinant_expansion": false,
+        "direct_sum_tensor_bytes": 125472,
+        "exact_zero": false,
+        "normalized_center_norm": 1.0,
+        "required_dot": 2,
+        "n_sites": 8,
+        "import_native_checks": [
+         [
+          3.700791788394587e-13,
+          3.700791788394588e-13,
+          3.700791788394588e-13,
+          3.700791788394588e-13
+         ],
+         [
+          3.7048234589294435e-13,
+          3.7048234589294435e-13,
+          3.7048234589294435e-13,
+          3.7048234589294435e-13
+         ]
+        ],
+        "state_requested": true,
+        "target": "< N=8 S=0 PG=0 >",
+        "boundary": [
+         [
+          "< N=0 S=0 PG=0 >"
+         ],
+         [
+          "< N=0 S=0 PG=0 >"
+         ]
+        ],
+        "export_native_norm_squared": 1.0000000000000013,
+        "output_center": 0,
+        "output_dot": 2,
+        "output_canonical_form": "KRRRRRRR",
+        "output_bond_dim": 126
+       },
+       {
+        "norm": 2.5164832887534188e-08,
+        "exact_zero_operands": 1,
+        "truncated": false,
+        "variational_compression": false,
+        "normalization_before_compression": true,
+        "determinant_expansion": false,
+        "direct_sum_tensor_bytes": 31392,
+        "exact_zero": false,
+        "normalized_center_norm": 1.0,
+        "required_dot": 2,
+        "n_sites": 8,
+        "import_native_checks": [
+         [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          6.33268814257522e-16,
+          6.332688142575221e-16,
+          6.332688142575221e-16,
+          6.332688142575217e-16
+         ]
+        ],
+        "state_requested": true,
+        "target": "< N=8 S=0 PG=0 >",
+        "boundary": [
+         [
+          "< N=0 S=0 PG=0 >"
+         ],
+         [
+          "< N=0 S=0 PG=0 >"
+         ]
+        ],
+        "export_native_norm_squared": 0.9999999999999994,
+        "output_center": 0,
+        "output_dot": 2,
+        "output_canonical_form": "KRRRRRRR",
+        "output_bond_dim": 126
+       },
+       {
+        "norm": 2.406211725480115e-08,
+        "exact_zero_operands": 1,
+        "truncated": false,
+        "variational_compression": false,
+        "normalization_before_compression": true,
+        "determinant_expansion": false,
+        "direct_sum_tensor_bytes": 31392,
+        "exact_zero": false,
+        "normalized_center_norm": 0.9999999999999999,
+        "required_dot": 2,
+        "n_sites": 8,
+        "import_native_checks": [
+         [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          5.789854867837997e-16,
+          5.78985486783799e-16,
+          5.78985486783799e-16,
+          5.789854867837991e-16
+         ]
+        ],
+        "state_requested": true,
+        "target": "< N=8 S=0 PG=0 >",
+        "boundary": [
+         [
+          "< N=0 S=0 PG=0 >"
+         ],
+         [
+          "< N=0 S=0 PG=0 >"
+         ]
+        ],
+        "export_native_norm_squared": 0.9999999999999997,
+        "output_center": 0,
+        "output_dot": 2,
+        "output_canonical_form": "KRRRRRRR",
+        "output_bond_dim": 126
+       }
+      ],
+      "direct_sum_max_tensor_bytes": 8589934592,
+      "direction_mode": "exact_normalized",
+      "scope": "Untruncated difference of supplied fitted RHS/operator images; no bound on their construction error.",
+      "mixed_native_unit_norm": 0.9999999999999999,
+      "rhs_norm_arithmetic": {
+       "mode": "native_overlap",
+       "extreme_scale_fallback": false
+      }
+     },
+     "operator_contract": {
+      "schema": "mps_response_operator_v1",
+      "response_M": 256,
+      "fit_rank_policy": "response",
+      "fit_sweeps": 10,
+      "fit_tol": 1e-10,
+      "fit_cutoff": 0.0,
+      "reference_residual_mode": "shifted",
+      "reference_residual_fit": "svd_refine",
+      "reference_residual_svd_sweeps": 20,
+      "reference_residual_svd_tol": 1e-18,
+      "certificate_norm_mode": "direct_sum",
+      "mps_addition_method": "svd_round",
+      "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+     },
+     "reference_residual_refinement": [
+      {
+       "root": 0,
+       "decomposition": "SVD",
+       "cutoff": 0.0,
+       "rank": 256,
+       "sweeps": 20,
+       "tol": 1e-18,
+       "native_fit_value": 3.041706670407048e-07,
+       "wall_s": 0.8348223548382521,
+       "scope": "Reference-residual construction only; not a response or derivative certificate"
+      },
+      {
+       "root": 1,
+       "decomposition": "SVD",
+       "cutoff": 0.0,
+       "rank": 256,
+       "sweeps": 20,
+       "tol": 1e-18,
+       "native_fit_value": 8.271618341101064e-07,
+       "wall_s": 0.8462727963924408,
+       "scope": "Reference-residual construction only; not a response or derivative certificate"
+      },
+      {
+       "root": 2,
+       "decomposition": "SVD",
+       "cutoff": 0.0,
+       "rank": 256,
+       "sweeps": 20,
+       "tol": 1e-18,
+       "native_fit_value": 7.743968361752715e-07,
+       "wall_s": 0.8316300362348557,
+       "scope": "Reference-residual construction only; not a response or derivative certificate"
+      }
+     ],
+     "reference_roots": {
+      "passed": true,
+      "roots": 3,
+      "norm_error": 1.1102230246251565e-15,
+      "orthogonality_error": 2.331468351712829e-15,
+      "norm_tolerance": 1e-08,
+      "orthogonality_tolerance": 1e-06,
+      "scope": "Stored reference overlaps only; not eigenstate or orbital stationarity."
+     }
+    },
+    "health": {
+     "overall": "FAIL",
+     "trustworthy": false,
+     "checks": [
+      {
+       "name": "response_converged",
+       "status": "FAIL",
+       "value": false,
+       "message": "did NOT converge \u2014 result unreliable"
+      },
+      {
+       "name": "response_certificate",
+       "status": "FAIL",
+       "value": 3.116755850115156e-07,
+       "message": "true residual 3.12e-07 EXCEEDS tol 1.0e-08"
+      },
+      {
+       "name": "root_leakage",
+       "status": "PASS",
+       "value": 5.182486384480711e-17,
+       "message": "root-projector leakage 5.18e-17 within tol 1.0e-06"
+      }
+     ]
+    }
+   },
+   "wall_s": 15.064093547873199
+  },
+  {
+   "iteration": 2,
+   "cycle": 1,
+   "projected_relative": 4.047251268492841e-08,
+   "checked": true,
+   "retained": true,
+   "arnoldi_breakdown": false,
+   "certificate": {
+    "state": 0,
+    "solver": "flexible_coupled",
+    "converged": false,
+    "rhs_norm": 0.12926564447524877,
+    "true_residual_norm": 5.231705458571399e-09,
+    "true_residual_relative": 4.04725128614753e-08,
+    "residual_tol": 1e-08,
+    "orbital_dim": 3467,
+    "response_bond_dim": 126,
+    "root_projector_leakage": 5.949559421514206e-17,
+    "wall_s": null,
+    "extra": {
+     "residual_arithmetic": {
+      "mode": "direct_sum",
+      "fitted_residual_constructed": false,
+      "fitted_residual_norm": null,
+      "orbital_residual_norm": 3.0100035907209074e-14,
+      "ci_slots": [
+       {
+        "norm": 3.0431135118346402e-09,
+        "exact_zero_operands": 0,
+        "truncated": false,
+        "variational_compression": false,
+        "normalization_before_compression": true,
+        "determinant_expansion": false,
+        "direct_sum_tensor_bytes": 125472,
+        "exact_zero": false,
+        "normalized_center_norm": 1.0,
+        "required_dot": 2,
+        "n_sites": 8,
+        "import_native_checks": [
+         [
+          3.700791788394587e-13,
+          3.700791788394588e-13,
+          3.700791788394588e-13,
+          3.700791788394588e-13
+         ],
+         [
+          3.7005767104009376e-13,
+          3.700576710400935e-13,
+          3.700576710400935e-13,
+          3.7005767104009366e-13
+         ]
+        ],
+        "state_requested": true,
+        "target": "< N=8 S=0 PG=0 >",
+        "boundary": [
+         [
+          "< N=0 S=0 PG=0 >"
+         ],
+         [
+          "< N=0 S=0 PG=0 >"
+         ]
+        ],
+        "export_native_norm_squared": 1.0000000000000009,
+        "output_center": 0,
+        "output_dot": 2,
+        "output_canonical_form": "KRRRRRRR",
+        "output_bond_dim": 126
+       },
+       {
+        "norm": 3.061863285587592e-09,
+        "exact_zero_operands": 1,
+        "truncated": false,
+        "variational_compression": false,
+        "normalization_before_compression": true,
+        "determinant_expansion": false,
+        "direct_sum_tensor_bytes": 31392,
+        "exact_zero": false,
+        "normalized_center_norm": 1.0,
+        "required_dot": 2,
+        "n_sites": 8,
+        "import_native_checks": [
+         [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          9.37500677962925e-18,
+          9.375006779629237e-18,
+          9.375006779629237e-18,
+          9.375006779629233e-18
+         ]
+        ],
+        "state_requested": true,
+        "target": "< N=8 S=0 PG=0 >",
+        "boundary": [
+         [
+          "< N=0 S=0 PG=0 >"
+         ],
+         [
+          "< N=0 S=0 PG=0 >"
+         ]
+        ],
+        "export_native_norm_squared": 0.9999999999999996,
+        "output_center": 0,
+        "output_dot": 2,
+        "output_canonical_form": "KRRRRRRR",
+        "output_bond_dim": 126
+       },
+       {
+        "norm": 2.9555363944299444e-09,
+        "exact_zero_operands": 1,
+        "truncated": false,
+        "variational_compression": false,
+        "normalization_before_compression": true,
+        "determinant_expansion": false,
+        "direct_sum_tensor_bytes": 31392,
+        "exact_zero": false,
+        "normalized_center_norm": 1.0,
+        "required_dot": 2,
+        "n_sites": 8,
+        "import_native_checks": [
+         [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          8.735195378799948e-18,
+          8.735195378799952e-18,
+          8.735195378799952e-18,
+          8.735195378799954e-18
+         ]
+        ],
+        "state_requested": true,
+        "target": "< N=8 S=0 PG=0 >",
+        "boundary": [
+         [
+          "< N=0 S=0 PG=0 >"
+         ],
+         [
+          "< N=0 S=0 PG=0 >"
+         ]
+        ],
+        "export_native_norm_squared": 0.9999999999999993,
+        "output_center": 0,
+        "output_dot": 2,
+        "output_canonical_form": "KRRRRRRR",
+        "output_bond_dim": 126
+       }
+      ],
+      "direct_sum_max_tensor_bytes": 8589934592,
+      "direction_mode": "exact_normalized",
+      "scope": "Untruncated difference of supplied fitted RHS/operator images; no bound on their construction error.",
+      "mixed_native_unit_norm": 0.9999999999999999,
+      "rhs_norm_arithmetic": {
+       "mode": "native_overlap",
+       "extreme_scale_fallback": false
+      }
+     },
+     "operator_contract": {
+      "schema": "mps_response_operator_v1",
+      "response_M": 256,
+      "fit_rank_policy": "response",
+      "fit_sweeps": 10,
+      "fit_tol": 1e-10,
+      "fit_cutoff": 0.0,
+      "reference_residual_mode": "shifted",
+      "reference_residual_fit": "svd_refine",
+      "reference_residual_svd_sweeps": 20,
+      "reference_residual_svd_tol": 1e-18,
+      "certificate_norm_mode": "direct_sum",
+      "mps_addition_method": "svd_round",
+      "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+     },
+     "reference_residual_refinement": [
+      {
+       "root": 0,
+       "decomposition": "SVD",
+       "cutoff": 0.0,
+       "rank": 256,
+       "sweeps": 20,
+       "tol": 1e-18,
+       "native_fit_value": 3.041706670407048e-07,
+       "wall_s": 0.8348223548382521,
+       "scope": "Reference-residual construction only; not a response or derivative certificate"
+      },
+      {
+       "root": 1,
+       "decomposition": "SVD",
+       "cutoff": 0.0,
+       "rank": 256,
+       "sweeps": 20,
+       "tol": 1e-18,
+       "native_fit_value": 8.271618341101064e-07,
+       "wall_s": 0.8462727963924408,
+       "scope": "Reference-residual construction only; not a response or derivative certificate"
+      },
+      {
+       "root": 2,
+       "decomposition": "SVD",
+       "cutoff": 0.0,
+       "rank": 256,
+       "sweeps": 20,
+       "tol": 1e-18,
+       "native_fit_value": 7.743968361752715e-07,
+       "wall_s": 0.8316300362348557,
+       "scope": "Reference-residual construction only; not a response or derivative certificate"
+      }
+     ],
+     "reference_roots": {
+      "passed": true,
+      "roots": 3,
+      "norm_error": 1.1102230246251565e-15,
+      "orthogonality_error": 2.331468351712829e-15,
+      "norm_tolerance": 1e-08,
+      "orthogonality_tolerance": 1e-06,
+      "scope": "Stored reference overlaps only; not eigenstate or orbital stationarity."
+     }
+    },
+    "health": {
+     "overall": "FAIL",
+     "trustworthy": false,
+     "checks": [
+      {
+       "name": "response_converged",
+       "status": "FAIL",
+       "value": false,
+       "message": "did NOT converge \u2014 result unreliable"
+      },
+      {
+       "name": "response_certificate",
+       "status": "FAIL",
+       "value": 4.04725128614753e-08,
+       "message": "true residual 4.05e-08 EXCEEDS tol 1.0e-08"
+      },
+      {
+       "name": "root_leakage",
+       "status": "PASS",
+       "value": 5.949559421514206e-17,
+       "message": "root-projector leakage 5.95e-17 within tol 1.0e-06"
+      }
+     ]
+    }
+   },
+   "wall_s": 17.656404107809067
+  },
+  {
+   "iteration": 3,
+   "cycle": 1,
+   "projected_relative": 2.9327702823908924e-09,
+   "checked": true,
+   "retained": true,
+   "arnoldi_breakdown": false,
+   "certificate": {
+    "state": 0,
+    "solver": "flexible_coupled",
+    "converged": true,
+    "rhs_norm": 0.12926564447524877,
+    "true_residual_norm": 3.7910647603441253e-10,
+    "true_residual_relative": 2.9327705561163407e-09,
+    "residual_tol": 1e-08,
+    "orbital_dim": 3467,
+    "response_bond_dim": 126,
+    "root_projector_leakage": 6.765421556309548e-17,
+    "wall_s": null,
+    "extra": {
+     "residual_arithmetic": {
+      "mode": "direct_sum",
+      "fitted_residual_constructed": false,
+      "fitted_residual_norm": null,
+      "orbital_residual_norm": 3.903194654158414e-15,
+      "ci_slots": [
+       {
+        "norm": 1.9759438717624938e-10,
+        "exact_zero_operands": 0,
+        "truncated": false,
+        "variational_compression": false,
+        "normalization_before_compression": true,
+        "determinant_expansion": false,
+        "direct_sum_tensor_bytes": 125472,
+        "exact_zero": false,
+        "normalized_center_norm": 0.9999999999999999,
+        "required_dot": 2,
+        "n_sites": 8,
+        "import_native_checks": [
+         [
+          3.700791788394587e-13,
+          3.700791788394588e-13,
+          3.700791788394588e-13,
+          3.700791788394588e-13
+         ],
+         [
+          3.7007903865556503e-13,
+          3.700790386555643e-13,
+          3.700790386555643e-13,
+          3.700790386555647e-13
+         ]
+        ],
+        "state_requested": true,
+        "target": "< N=8 S=0 PG=0 >",
+        "boundary": [
+         [
+          "< N=0 S=0 PG=0 >"
+         ],
+         [
+          "< N=0 S=0 PG=0 >"
+         ]
+        ],
+        "export_native_norm_squared": 1.0000000000000009,
+        "output_center": 0,
+        "output_dot": 2,
+        "output_canonical_form": "KRRRRRRR",
+        "output_bond_dim": 126
+       },
+       {
+        "norm": 1.7777569404691726e-10,
+        "exact_zero_operands": 1,
+        "truncated": false,
+        "variational_compression": false,
+        "normalization_before_compression": true,
+        "determinant_expansion": false,
+        "direct_sum_tensor_bytes": 31392,
+        "exact_zero": false,
+        "normalized_center_norm": 1.0,
+        "required_dot": 2,
+        "n_sites": 8,
+        "import_native_checks": [
+         [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          3.1604197393863216e-20,
+          3.1604197393863126e-20,
+          3.1604197393863126e-20,
+          3.1604197393863174e-20
+         ]
+        ],
+        "state_requested": true,
+        "target": "< N=8 S=0 PG=0 >",
+        "boundary": [
+         [
+          "< N=0 S=0 PG=0 >"
+         ],
+         [
+          "< N=0 S=0 PG=0 >"
+         ]
+        ],
+        "export_native_norm_squared": 0.9999999999999998,
+        "output_center": 0,
+        "output_dot": 2,
+        "output_canonical_form": "KRRRRRRR",
+        "output_bond_dim": 126
+       },
+       {
+        "norm": 2.7032199488494274e-10,
+        "exact_zero_operands": 1,
+        "truncated": false,
+        "variational_compression": false,
+        "normalization_before_compression": true,
+        "determinant_expansion": false,
+        "direct_sum_tensor_bytes": 31392,
+        "exact_zero": false,
+        "normalized_center_norm": 1.0000000000000002,
+        "required_dot": 2,
+        "n_sites": 8,
+        "import_native_checks": [
+         [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          7.307398091857507e-20,
+          7.307398091857502e-20,
+          7.307398091857502e-20,
+          7.307398091857505e-20
+         ]
+        ],
+        "state_requested": true,
+        "target": "< N=8 S=0 PG=0 >",
+        "boundary": [
+         [
+          "< N=0 S=0 PG=0 >"
+         ],
+         [
+          "< N=0 S=0 PG=0 >"
+         ]
+        ],
+        "export_native_norm_squared": 1.0,
+        "output_center": 0,
+        "output_dot": 2,
+        "output_canonical_form": "KRRRRRRR",
+        "output_bond_dim": 126
+       }
+      ],
+      "direct_sum_max_tensor_bytes": 8589934592,
+      "direction_mode": "exact_normalized",
+      "scope": "Untruncated difference of supplied fitted RHS/operator images; no bound on their construction error.",
+      "mixed_native_unit_norm": 1.0000000000000002,
+      "rhs_norm_arithmetic": {
+       "mode": "native_overlap",
+       "extreme_scale_fallback": false
+      }
+     },
+     "operator_contract": {
+      "schema": "mps_response_operator_v1",
+      "response_M": 256,
+      "fit_rank_policy": "response",
+      "fit_sweeps": 10,
+      "fit_tol": 1e-10,
+      "fit_cutoff": 0.0,
+      "reference_residual_mode": "shifted",
+      "reference_residual_fit": "svd_refine",
+      "reference_residual_svd_sweeps": 20,
+      "reference_residual_svd_tol": 1e-18,
+      "certificate_norm_mode": "direct_sum",
+      "mps_addition_method": "svd_round",
+      "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+     },
+     "reference_residual_refinement": [
+      {
+       "root": 0,
+       "decomposition": "SVD",
+       "cutoff": 0.0,
+       "rank": 256,
+       "sweeps": 20,
+       "tol": 1e-18,
+       "native_fit_value": 3.041706670407048e-07,
+       "wall_s": 0.8348223548382521,
+       "scope": "Reference-residual construction only; not a response or derivative certificate"
+      },
+      {
+       "root": 1,
+       "decomposition": "SVD",
+       "cutoff": 0.0,
+       "rank": 256,
+       "sweeps": 20,
+       "tol": 1e-18,
+       "native_fit_value": 8.271618341101064e-07,
+       "wall_s": 0.8462727963924408,
+       "scope": "Reference-residual construction only; not a response or derivative certificate"
+      },
+      {
+       "root": 2,
+       "decomposition": "SVD",
+       "cutoff": 0.0,
+       "rank": 256,
+       "sweeps": 20,
+       "tol": 1e-18,
+       "native_fit_value": 7.743968361752715e-07,
+       "wall_s": 0.8316300362348557,
+       "scope": "Reference-residual construction only; not a response or derivative certificate"
+      }
+     ],
+     "reference_roots": {
+      "passed": true,
+      "roots": 3,
+      "norm_error": 1.1102230246251565e-15,
+      "orthogonality_error": 2.331468351712829e-15,
+      "norm_tolerance": 1e-08,
+      "orthogonality_tolerance": 1e-06,
+      "scope": "Stored reference overlaps only; not eigenstate or orbital stationarity."
+     }
+    },
+    "health": {
+     "overall": "PASS",
+     "trustworthy": true,
+     "checks": [
+      {
+       "name": "response_converged",
+       "status": "PASS",
+       "value": true,
+       "message": "converged"
+      },
+      {
+       "name": "response_certificate",
+       "status": "PASS",
+       "value": 2.9327705561163407e-09,
+       "message": "true residual 2.93e-09 within tol 1.0e-08"
+      },
+      {
+       "name": "root_leakage",
+       "status": "PASS",
+       "value": 6.765421556309548e-17,
+       "message": "root-projector leakage 6.77e-17 within tol 1.0e-06"
+      }
+     ]
+    }
+   },
+   "wall_s": 18.35222949180752
+  }
+ ],
+ "initial_certificate": {
+  "state": 0,
+  "solver": "flexible_coupled",
+  "converged": false,
+  "rhs_norm": 0.12926564447524877,
+  "true_residual_norm": 4.0103426889474616e-07,
+  "true_residual_relative": 3.102404126964566e-06,
+  "residual_tol": 1e-08,
+  "orbital_dim": 3467,
+  "response_bond_dim": 126,
+  "root_projector_leakage": 6.223320470066795e-17,
+  "wall_s": null,
+  "extra": {
+   "residual_arithmetic": {
+    "mode": "direct_sum",
+    "fitted_residual_constructed": false,
+    "fitted_residual_norm": null,
+    "orbital_residual_norm": 1.447259343819189e-12,
+    "ci_slots": [
+     {
+      "norm": 1.9702679742926818e-07,
+      "exact_zero_operands": 0,
+      "truncated": false,
+      "variational_compression": false,
+      "normalization_before_compression": true,
+      "determinant_expansion": false,
+      "direct_sum_tensor_bytes": 125472,
+      "exact_zero": false,
+      "normalized_center_norm": 1.0,
+      "required_dot": 2,
+      "n_sites": 8,
+      "import_native_checks": [
+       [
+        3.700791788394587e-13,
+        3.700791788394588e-13,
+        3.700791788394588e-13,
+        3.700791788394588e-13
+       ],
+       [
+        4.1101103636563375e-13,
+        4.1101103636563385e-13,
+        4.1101103636563385e-13,
+        4.1101103636563354e-13
+       ]
+      ],
+      "state_requested": true,
+      "target": "< N=8 S=0 PG=0 >",
+      "boundary": [
+       [
+        "< N=0 S=0 PG=0 >"
+       ],
+       [
+        "< N=0 S=0 PG=0 >"
+       ]
+      ],
+      "export_native_norm_squared": 1.0000000000000009,
+      "output_center": 0,
+      "output_dot": 2,
+      "output_canonical_form": "KRRRRRRR",
+      "output_bond_dim": 126
+     },
+     {
+      "norm": 2.2547993029049041e-07,
+      "exact_zero_operands": 1,
+      "truncated": false,
+      "variational_compression": false,
+      "normalization_before_compression": true,
+      "determinant_expansion": false,
+      "direct_sum_tensor_bytes": 31392,
+      "exact_zero": false,
+      "normalized_center_norm": 1.0,
+      "required_dot": 2,
+      "n_sites": 8,
+      "import_native_checks": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        5.0841198963804266e-14,
+        5.0841198963804404e-14,
+        5.0841198963804404e-14,
+        5.08411989638043e-14
+       ]
+      ],
+      "state_requested": true,
+      "target": "< N=8 S=0 PG=0 >",
+      "boundary": [
+       [
+        "< N=0 S=0 PG=0 >"
+       ],
+       [
+        "< N=0 S=0 PG=0 >"
+       ]
+      ],
+      "export_native_norm_squared": 1.0000000000000002,
+      "output_center": 0,
+      "output_dot": 2,
+      "output_canonical_form": "KRRRRRRR",
+      "output_bond_dim": 126
+     },
+     {
+      "norm": 2.6677280025671794e-07,
+      "exact_zero_operands": 1,
+      "truncated": false,
+      "variational_compression": false,
+      "normalization_before_compression": true,
+      "determinant_expansion": false,
+      "direct_sum_tensor_bytes": 31392,
+      "exact_zero": false,
+      "normalized_center_norm": 1.0,
+      "required_dot": 2,
+      "n_sites": 8,
+      "import_native_checks": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.116772695681081e-14,
+        7.11677269568107e-14,
+        7.11677269568107e-14,
+        7.116772695681076e-14
+       ]
+      ],
+      "state_requested": true,
+      "target": "< N=8 S=0 PG=0 >",
+      "boundary": [
+       [
+        "< N=0 S=0 PG=0 >"
+       ],
+       [
+        "< N=0 S=0 PG=0 >"
+       ]
+      ],
+      "export_native_norm_squared": 1.0,
+      "output_center": 0,
+      "output_dot": 2,
+      "output_canonical_form": "KRRRRRRR",
+      "output_bond_dim": 126
+     }
+    ],
+    "direct_sum_max_tensor_bytes": 8589934592,
+    "direction_mode": "exact_normalized",
+    "scope": "Untruncated difference of supplied fitted RHS/operator images; no bound on their construction error.",
+    "mixed_native_unit_norm": 1.0,
+    "rhs_norm_arithmetic": {
+     "mode": "native_overlap",
+     "extreme_scale_fallback": false
+    }
+   },
+   "operator_contract": {
+    "schema": "mps_response_operator_v1",
+    "response_M": 256,
+    "fit_rank_policy": "response",
+    "fit_sweeps": 10,
+    "fit_tol": 1e-10,
+    "fit_cutoff": 0.0,
+    "reference_residual_mode": "shifted",
+    "reference_residual_fit": "svd_refine",
+    "reference_residual_svd_sweeps": 20,
+    "reference_residual_svd_tol": 1e-18,
+    "certificate_norm_mode": "direct_sum",
+    "mps_addition_method": "svd_round",
+    "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+   },
+   "reference_residual_refinement": [
+    {
+     "root": 0,
+     "decomposition": "SVD",
+     "cutoff": 0.0,
+     "rank": 256,
+     "sweeps": 20,
+     "tol": 1e-18,
+     "native_fit_value": 3.041706670407048e-07,
+     "wall_s": 0.8348223548382521,
+     "scope": "Reference-residual construction only; not a response or derivative certificate"
+    },
+    {
+     "root": 1,
+     "decomposition": "SVD",
+     "cutoff": 0.0,
+     "rank": 256,
+     "sweeps": 20,
+     "tol": 1e-18,
+     "native_fit_value": 8.271618341101064e-07,
+     "wall_s": 0.8462727963924408,
+     "scope": "Reference-residual construction only; not a response or derivative certificate"
+    },
+    {
+     "root": 2,
+     "decomposition": "SVD",
+     "cutoff": 0.0,
+     "rank": 256,
+     "sweeps": 20,
+     "tol": 1e-18,
+     "native_fit_value": 7.743968361752715e-07,
+     "wall_s": 0.8316300362348557,
+     "scope": "Reference-residual construction only; not a response or derivative certificate"
+    }
+   ],
+   "reference_roots": {
+    "passed": true,
+    "roots": 3,
+    "norm_error": 1.1102230246251565e-15,
+    "orthogonality_error": 2.331468351712829e-15,
+    "norm_tolerance": 1e-08,
+    "orthogonality_tolerance": 1e-06,
+    "scope": "Stored reference overlaps only; not eigenstate or orbital stationarity."
+   }
+  },
+  "health": {
+   "overall": "FAIL",
+   "trustworthy": false,
+   "checks": [
+    {
+     "name": "response_converged",
+     "status": "FAIL",
+     "value": false,
+     "message": "did NOT converge \u2014 result unreliable"
+    },
+    {
+     "name": "response_certificate",
+     "status": "FAIL",
+     "value": 3.102404126964566e-06,
+     "message": "true residual 3.10e-06 EXCEEDS tol 1.0e-08"
+    },
+    {
+     "name": "root_leakage",
+     "status": "PASS",
+     "value": 6.223320470066795e-17,
+     "message": "root-projector leakage 6.22e-17 within tol 1.0e-06"
+    }
+   ]
+  }
+ },
+ "solve_wall_s": 468.07983005512506,
+ "final_certificate": {
+  "state": 0,
+  "solver": "flexible_coupled",
+  "converged": true,
+  "rhs_norm": 0.12926564447524877,
+  "true_residual_norm": 3.7910647603441253e-10,
+  "true_residual_relative": 2.9327705561163407e-09,
+  "residual_tol": 1e-08,
+  "orbital_dim": 3467,
+  "response_bond_dim": 126,
+  "root_projector_leakage": 6.765421556309548e-17,
+  "wall_s": null,
+  "extra": {
+   "residual_arithmetic": {
+    "mode": "direct_sum",
+    "fitted_residual_constructed": false,
+    "fitted_residual_norm": null,
+    "orbital_residual_norm": 3.903194654158414e-15,
+    "ci_slots": [
+     {
+      "norm": 1.9759438717624938e-10,
+      "exact_zero_operands": 0,
+      "truncated": false,
+      "variational_compression": false,
+      "normalization_before_compression": true,
+      "determinant_expansion": false,
+      "direct_sum_tensor_bytes": 125472,
+      "exact_zero": false,
+      "normalized_center_norm": 0.9999999999999999,
+      "required_dot": 2,
+      "n_sites": 8,
+      "import_native_checks": [
+       [
+        3.700791788394587e-13,
+        3.700791788394588e-13,
+        3.700791788394588e-13,
+        3.700791788394588e-13
+       ],
+       [
+        3.7007903865556503e-13,
+        3.700790386555643e-13,
+        3.700790386555643e-13,
+        3.700790386555647e-13
+       ]
+      ],
+      "state_requested": true,
+      "target": "< N=8 S=0 PG=0 >",
+      "boundary": [
+       [
+        "< N=0 S=0 PG=0 >"
+       ],
+       [
+        "< N=0 S=0 PG=0 >"
+       ]
+      ],
+      "export_native_norm_squared": 1.0000000000000009,
+      "output_center": 0,
+      "output_dot": 2,
+      "output_canonical_form": "KRRRRRRR",
+      "output_bond_dim": 126
+     },
+     {
+      "norm": 1.7777569404691726e-10,
+      "exact_zero_operands": 1,
+      "truncated": false,
+      "variational_compression": false,
+      "normalization_before_compression": true,
+      "determinant_expansion": false,
+      "direct_sum_tensor_bytes": 31392,
+      "exact_zero": false,
+      "normalized_center_norm": 1.0,
+      "required_dot": 2,
+      "n_sites": 8,
+      "import_native_checks": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        3.1604197393863216e-20,
+        3.1604197393863126e-20,
+        3.1604197393863126e-20,
+        3.1604197393863174e-20
+       ]
+      ],
+      "state_requested": true,
+      "target": "< N=8 S=0 PG=0 >",
+      "boundary": [
+       [
+        "< N=0 S=0 PG=0 >"
+       ],
+       [
+        "< N=0 S=0 PG=0 >"
+       ]
+      ],
+      "export_native_norm_squared": 0.9999999999999998,
+      "output_center": 0,
+      "output_dot": 2,
+      "output_canonical_form": "KRRRRRRR",
+      "output_bond_dim": 126
+     },
+     {
+      "norm": 2.7032199488494274e-10,
+      "exact_zero_operands": 1,
+      "truncated": false,
+      "variational_compression": false,
+      "normalization_before_compression": true,
+      "determinant_expansion": false,
+      "direct_sum_tensor_bytes": 31392,
+      "exact_zero": false,
+      "normalized_center_norm": 1.0000000000000002,
+      "required_dot": 2,
+      "n_sites": 8,
+      "import_native_checks": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.307398091857507e-20,
+        7.307398091857502e-20,
+        7.307398091857502e-20,
+        7.307398091857505e-20
+       ]
+      ],
+      "state_requested": true,
+      "target": "< N=8 S=0 PG=0 >",
+      "boundary": [
+       [
+        "< N=0 S=0 PG=0 >"
+       ],
+       [
+        "< N=0 S=0 PG=0 >"
+       ]
+      ],
+      "export_native_norm_squared": 1.0,
+      "output_center": 0,
+      "output_dot": 2,
+      "output_canonical_form": "KRRRRRRR",
+      "output_bond_dim": 126
+     }
+    ],
+    "direct_sum_max_tensor_bytes": 8589934592,
+    "direction_mode": "exact_normalized",
+    "scope": "Untruncated difference of supplied fitted RHS/operator images; no bound on their construction error.",
+    "mixed_native_unit_norm": 1.0000000000000002,
+    "rhs_norm_arithmetic": {
+     "mode": "native_overlap",
+     "extreme_scale_fallback": false
+    }
+   },
+   "operator_contract": {
+    "schema": "mps_response_operator_v1",
+    "response_M": 256,
+    "fit_rank_policy": "response",
+    "fit_sweeps": 10,
+    "fit_tol": 1e-10,
+    "fit_cutoff": 0.0,
+    "reference_residual_mode": "shifted",
+    "reference_residual_fit": "svd_refine",
+    "reference_residual_svd_sweeps": 20,
+    "reference_residual_svd_tol": 1e-18,
+    "certificate_norm_mode": "direct_sum",
+    "mps_addition_method": "svd_round",
+    "mps_addition_algorithm": "direct_sum_qr_verified_svd_v3"
+   },
+   "reference_residual_refinement": [
+    {
+     "root": 0,
+     "decomposition": "SVD",
+     "cutoff": 0.0,
+     "rank": 256,
+     "sweeps": 20,
+     "tol": 1e-18,
+     "native_fit_value": 3.041706670407048e-07,
+     "wall_s": 0.8348223548382521,
+     "scope": "Reference-residual construction only; not a response or derivative certificate"
+    },
+    {
+     "root": 1,
+     "decomposition": "SVD",
+     "cutoff": 0.0,
+     "rank": 256,
+     "sweeps": 20,
+     "tol": 1e-18,
+     "native_fit_value": 8.271618341101064e-07,
+     "wall_s": 0.8462727963924408,
+     "scope": "Reference-residual construction only; not a response or derivative certificate"
+    },
+    {
+     "root": 2,
+     "decomposition": "SVD",
+     "cutoff": 0.0,
+     "rank": 256,
+     "sweeps": 20,
+     "tol": 1e-18,
+     "native_fit_value": 7.743968361752715e-07,
+     "wall_s": 0.8316300362348557,
+     "scope": "Reference-residual construction only; not a response or derivative certificate"
+    }
+   ],
+   "reference_roots": {
+    "passed": true,
+    "roots": 3,
+    "norm_error": 1.1102230246251565e-15,
+    "orthogonality_error": 2.331468351712829e-15,
+    "norm_tolerance": 1e-08,
+    "orthogonality_tolerance": 1e-06,
+    "scope": "Stored reference overlaps only; not eigenstate or orbital stationarity."
+   }
+  },
+  "health": {
+   "overall": "PASS",
+   "trustworthy": true,
+   "checks": [
+    {
+     "name": "response_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "response_certificate",
+     "status": "PASS",
+     "value": 2.9327705561163407e-09,
+     "message": "true residual 2.93e-09 within tol 1.0e-08"
+    },
+    {
+     "name": "root_leakage",
+     "status": "PASS",
+     "value": 6.765421556309548e-17,
+     "message": "root-projector leakage 6.77e-17 within tol 1.0e-06"
+    }
+   ]
+  }
+ },
+ "final_true_residual_relative": 2.9327705561163407e-09,
+ "iterations": 3,
+ "preconditioner": {
+  "kind": "block_factorization",
+  "inner_rank": 128,
+  "ci_max_iter": null,
+  "ci_rtol": null,
+  "ci_inner_solver": "multiply",
+  "ci_sweeps": 2,
+  "ci_local_threshold": 1e-12,
+  "orbital_dim": 3467,
+  "orbital_rank": 3467,
+  "orbital_solver": "dense",
+  "orbital": {
+   "kind": "regularized_dense_pseudoinverse"
+  },
+  "setup_wall_s": 237.84739809390157,
+  "calls": 3,
+  "application_wall_s": 14.395682224072516,
+  "ci_stats": {
+   "n_slot_solves": 9,
+   "rhs_norm_min": 0.49129662362799453,
+   "rhs_norm_max": 0.6652119807103666,
+   "normalized_slot_solves": 9,
+   "n_multiply": 9
+  }
+ },
+ "final_derivative": {
+  "path": "data/extra_benchmarks/basis/C8_631gd/dmrg_grad_s0_tight/derivatives/iter_003.npz",
+  "sha256": "43be39a38977a2a57e7b44a1b531ed11e1687e765254d5ac62fca2609b6336c4",
+  "norm": 0.06096312725037596,
+  "max_abs": 0.018509057609094187,
+  "translation_sum": [
+   5.63134608388971e-14,
+   -1.4353102040232102e-14,
+   -2.1024720845950407e-26
+  ],
+  "iteration": 3,
+  "label": "iter_003",
+  "response_M": 256,
+  "quantity": "gradient",
+  "state": 0,
+  "pair": null,
+  "true_residual_relative": 2.9327705561163407e-09,
+  "root_projector_leakage": 6.765421556309548e-17,
+  "assembly_wall_s": 43.00476326979697,
+  "wall_since_start_s": 485.72086134459823,
+  "reference": "data/extra_benchmarks/basis/C8_631gd/ref",
+  "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "job": "3102044",
+  "change_vs_previous_iterate_max_abs": 7.121739656335002e-10,
+  "reused": true
+ },
+ "engine_timing": {
+  "label": "CPDMRGCASSCFResponseMPSKrylov",
+  "events": [
+   {
+    "name": "ao2mo",
+    "wall_s": 7.669509670697153,
+    "peak_rss_kb": 1005236,
+    "nmo": 132,
+    "ncas": 8
+   },
+   {
+    "name": "state_rdm12_mps",
+    "wall_s": 0.07113686949014664,
+    "peak_rss_kb": 1005236,
+    "tag": "STATE-RDM-0"
+   },
+   {
+    "name": "state_rdm12_mps",
+    "wall_s": 0.06654284708201885,
+    "peak_rss_kb": 1005236,
+    "tag": "STATE-RDM-1"
+   },
+   {
+    "name": "state_rdm12_mps",
+    "wall_s": 0.06828931998461485,
+    "peak_rss_kb": 1005236,
+    "tag": "STATE-RDM-2"
+   },
+   {
+    "name": "weighted_lci_transition_rdm",
+    "wall_s": 0.2979767294600606,
+    "peak_rss_kb": 1396772,
+    "n_states": 3
+   },
+   {
+    "name": "Lci_dot_dgci_dx_mps",
+    "wall_s": 11.302402099594474,
+    "peak_rss_kb": 1741236
+   },
+   {
+    "name": "Lorb_dot_dgorb_dx",
+    "wall_s": 14.84975073300302,
+    "peak_rss_kb": 1741236
+   },
+   {
+    "name": "LdotJnuc_mps",
+    "wall_s": 26.152487939223647,
+    "peak_rss_kb": 1741236
+   },
+   {
+    "name": "weighted_lci_transition_rdm",
+    "wall_s": 0.36304242722690105,
+    "peak_rss_kb": 1741236,
+    "n_states": 3
+   },
+   {
+    "name": "Lci_dot_dgci_dx_mps",
+    "wall_s": 11.148233331739902,
+    "peak_rss_kb": 1822628
+   },
+   {
+    "name": "Lorb_dot_dgorb_dx",
+    "wall_s": 14.988099207170308,
+    "peak_rss_kb": 1835028
+   },
+   {
+    "name": "LdotJnuc_mps",
+    "wall_s": 26.136637488380075,
+    "peak_rss_kb": 1835028
+   },
+   {
+    "name": "weighted_lci_transition_rdm",
+    "wall_s": 0.4499407960101962,
+    "peak_rss_kb": 1835028,
+    "n_states": 3
+   },
+   {
+    "name": "Lci_dot_dgci_dx_mps",
+    "wall_s": 11.478366389870644,
+    "peak_rss_kb": 1857036
+   },
+   {
+    "name": "Lorb_dot_dgorb_dx",
+    "wall_s": 14.711441879160702,
+    "peak_rss_kb": 1857036
+   },
+   {
+    "name": "LdotJnuc_mps",
+    "wall_s": 26.19010947458446,
+    "peak_rss_kb": 1857036
+   },
+   {
+    "name": "weighted_lci_transition_rdm",
+    "wall_s": 0.42512950114905834,
+    "peak_rss_kb": 1857036,
+    "n_states": 3
+   },
+   {
+    "name": "Lci_dot_dgci_dx_mps",
+    "wall_s": 13.632071699015796,
+    "peak_rss_kb": 1857036
+   },
+   {
+    "name": "Lorb_dot_dgorb_dx",
+    "wall_s": 17.71155326627195,
+    "peak_rss_kb": 1857036
+   },
+   {
+    "name": "LdotJnuc_mps",
+    "wall_s": 31.34400755353272,
+    "peak_rss_kb": 1857036
+   }
+  ],
+  "totals_by_name": {
+   "ao2mo": 7.669509670697153,
+   "state_rdm12_mps": 0.20596903655678034,
+   "weighted_lci_transition_rdm": 1.5360894538462162,
+   "Lci_dot_dgci_dx_mps": 47.561073520220816,
+   "Lorb_dot_dgorb_dx": 62.26084508560598,
+   "LdotJnuc_mps": 109.8232424557209
+  }
+ },
+ "converged_to_tol": true,
+ "peak_rss_gib": 1.7710075378417969,
+ "total_wall_s": 486.12271145544946,
+ "scratch_removed": true
+}

@@ -1,0 +1,28 @@
+{
+ "path": "data/runs/C24_Mz1024/nac_01_Mz1024/run_r6/derivatives/iter_004.npz",
+ "sha256": "a93cf85eefbba9d6452f035b10cfb9e53f977dce97a42664b47aca897c7fa3ac",
+ "norm": 0.7697140297284594,
+ "max_abs": 0.2518340383686273,
+ "translation_sum": [
+  -1.4516841575569928e-09,
+  -1.0518959440736653e-10,
+  -9.825535603553697e-15
+ ],
+ "iteration": 4,
+ "label": "iter_004",
+ "response_M": 1024,
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "true_residual_relative": 0.0004272735068732854,
+ "root_projector_leakage": 2.235734993948253e-16,
+ "assembly_wall_s": 491.33856343099615,
+ "wall_since_start_s": 14603.800176146004,
+ "reference": "inputs/C24",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "2920015",
+ "change_vs_previous_iterate_max_abs": 1.7352492881483883e-07
+}

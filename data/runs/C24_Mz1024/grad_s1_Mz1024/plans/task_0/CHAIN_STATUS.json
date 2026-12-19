@@ -1,0 +1,10 @@
+{
+ "plan": "plans/task_0/plan.json",
+ "job": "2920009",
+ "started": "2026-12-16T14:11:34",
+ "steps": {
+  "grad_s1_Mz1024": "done"
+ },
+ "finished": "2026-12-16T18:05:30",
+ "all_done": true
+}

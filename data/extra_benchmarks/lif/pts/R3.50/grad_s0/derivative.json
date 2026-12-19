@@ -1,0 +1,26 @@
+{
+ "path": "data/extra_benchmarks/lif/pts/R3.50/grad_s0/derivative.npz",
+ "sha256": "2bc4599beb02a7082125a6de6010e3909f5feb1c50afda08e720d8ed917bcf04",
+ "norm": 0.030670473642636555,
+ "max_abs": 0.02168729989491526,
+ "translation_sum": [
+  -2.7024648979641693e-29,
+  3.0201046718320674e-28,
+  7.36216643204557e-15
+ ],
+ "iteration": 3,
+ "label": "iter_003",
+ "response_M": 128,
+ "quantity": "gradient",
+ "state": 0,
+ "pair": null,
+ "true_residual_relative": 1.9746401798612256e-15,
+ "root_projector_leakage": 8.673617379884035e-19,
+ "assembly_wall_s": 0.759609816595912,
+ "wall_since_start_s": 18.217624666169286,
+ "reference": "data/extra_benchmarks/lif/pts/R3.50/ref",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "3097840",
+ "change_vs_previous_iterate_max_abs": 2.1860672994034047e-11,
+ "reused_from": "data/extra_benchmarks/lif/pts/R3.50/grad_s0/derivatives/iter_003.npz"
+}

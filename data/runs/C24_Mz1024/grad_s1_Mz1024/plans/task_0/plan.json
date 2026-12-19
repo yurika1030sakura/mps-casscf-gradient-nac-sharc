@@ -1,0 +1,44 @@
+{
+ "name": "C24_Mz1024_20261216/grad_s1_Mz1024",
+ "steps": [
+  {
+   "name": "grad_s1_Mz1024",
+   "type": "prod",
+   "out": "data/runs/C24_Mz1024/grad_s1_Mz1024/run",
+   "needs": [],
+   "args": [
+    "--reference",
+    "inputs/C24",
+    "--quantity",
+    "gradient",
+    "--state",
+    "1",
+    "--mz",
+    "1024",
+    "--tol",
+    "1e-05",
+    "--max-iter",
+    "8",
+    "--check-every",
+    "1",
+    "--assemble-every",
+    "--keep-checkpoints",
+    "last",
+    "--threads",
+    "16",
+    "--stack-mb",
+    "32000",
+    "--min-scratch-gib",
+    "30",
+    "--scratch-reserve-gib",
+    "6",
+    "--assembly-estimate-s",
+    "600",
+    "--stall-window",
+    "2",
+    "--stall-factor",
+    "2"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "system": "LiF",
+ "basis": "6-31+G*",
+ "active_space": "sigma-only CAS(2,2): F 2p-sigma, Li 2s",
+ "nroots": 2,
+ "weights": [
+  0.5,
+  0.5
+ ],
+ "state_M": 64,
+ "response_Mz": 128,
+ "tol": 1e-09,
+ "max_iter": 20,
+ "stall": "window 3, factor 2",
+ "R_min_gap_probe": 4.31,
+ "points": [
+  {
+   "task": 0,
+   "R_angstrom": 4.31,
+   "dir": "data/extra_benchmarks/lif/pts/R4.31"
+  },
+  {
+   "task": 1,
+   "R_angstrom": 4.28,
+   "dir": "data/extra_benchmarks/lif/pts/R4.28"
+  },
+  {
+   "task": 2,
+   "R_angstrom": 4.34,
+   "dir": "data/extra_benchmarks/lif/pts/R4.34"
+  },
+  {
+   "task": 3,
+   "R_angstrom": 4.25,
+   "dir": "data/extra_benchmarks/lif/pts/R4.25"
+  },
+  {
+   "task": 4,
+   "R_angstrom": 4.37,
+   "dir": "data/extra_benchmarks/lif/pts/R4.37"
+  },
+  {
+   "task": 5,
+   "R_angstrom": 4.4,
+   "dir": "data/extra_benchmarks/lif/pts/R4.40"
+  },
+  {
+   "task": 6,
+   "R_angstrom": 4.2,
+   "dir": "data/extra_benchmarks/lif/pts/R4.20"
+  },
+  {
+   "task": 7,
+   "R_angstrom": 4.45,
+   "dir": "data/extra_benchmarks/lif/pts/R4.45"
+  },
+  {
+   "task": 8,
+   "R_angstrom": 4.15,
+   "dir": "data/extra_benchmarks/lif/pts/R4.15"
+  },
+  {
+   "task": 9,
+   "R_angstrom": 4.5,
+   "dir": "data/extra_benchmarks/lif/pts/R4.50"
+  },
+  {
+   "task": 10,
+   "R_angstrom": 4.1,
+   "dir": "data/extra_benchmarks/lif/pts/R4.10"
+  },
+  {
+   "task": 11,
+   "R_angstrom": 4.6,
+   "dir": "data/extra_benchmarks/lif/pts/R4.60"
+  },
+  {
+   "task": 12,
+   "R_angstrom": 4.0,
+   "dir": "data/extra_benchmarks/lif/pts/R4.00"
+  },
+  {
+   "task": 13,
+   "R_angstrom": 4.8,
+   "dir": "data/extra_benchmarks/lif/pts/R4.80"
+  },
+  {
+   "task": 14,
+   "R_angstrom": 3.8,
+   "dir": "data/extra_benchmarks/lif/pts/R3.80"
+  },
+  {
+   "task": 15,
+   "R_angstrom": 5.0,
+   "dir": "data/extra_benchmarks/lif/pts/R5.00"
+  },
+  {
+   "task": 16,
+   "R_angstrom": 3.5,
+   "dir": "data/extra_benchmarks/lif/pts/R3.50"
+  },
+  {
+   "task": 17,
+   "R_angstrom": 5.5,
+   "dir": "data/extra_benchmarks/lif/pts/R5.50"
+  },
+  {
+   "task": 18,
+   "R_angstrom": 3.0,
+   "dir": "data/extra_benchmarks/lif/pts/R3.00"
+  },
+  {
+   "task": 19,
+   "R_angstrom": 6.0,
+   "dir": "data/extra_benchmarks/lif/pts/R6.00"
+  },
+  {
+   "task": 20,
+   "R_angstrom": 7.0,
+   "dir": "data/extra_benchmarks/lif/pts/R7.00"
+  }
+ ]
+}

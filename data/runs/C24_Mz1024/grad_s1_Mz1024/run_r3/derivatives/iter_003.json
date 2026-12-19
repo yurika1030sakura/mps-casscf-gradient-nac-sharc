@@ -1,0 +1,25 @@
+{
+ "path": "data/runs/C24_Mz1024/grad_s1_Mz1024/run_r3/derivatives/iter_003.npz",
+ "sha256": "2096a8ed9637e877907938756f9c4e5b05c334417deebfaa7ae93c4ce20ad830",
+ "norm": 0.4467842652380462,
+ "max_abs": 0.13737699780963125,
+ "translation_sum": [
+  -1.1306363831287136e-13,
+  3.5416114485542494e-14,
+  -4.07273108147504e-26
+ ],
+ "iteration": 3,
+ "label": "iter_003",
+ "response_M": 1024,
+ "quantity": "gradient",
+ "state": 1,
+ "pair": null,
+ "true_residual_relative": 0.000693310414771726,
+ "root_projector_leakage": 5.618200132548323e-17,
+ "assembly_wall_s": 422.51464187400416,
+ "wall_since_start_s": 10791.732794848998,
+ "reference": "inputs/C24",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "2920009",
+ "change_vs_previous_iterate_max_abs": 1.572483607770181e-07
+}

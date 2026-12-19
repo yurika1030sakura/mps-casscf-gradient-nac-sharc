@@ -1,0 +1,10 @@
+{
+ "plan": "plans/task_0/plan.json",
+ "job": "2920015",
+ "started": "2026-12-16T15:56:31",
+ "steps": {
+  "nac_01_Mz1024": "done"
+ },
+ "finished": "2026-12-16T20:00:10",
+ "all_done": true
+}

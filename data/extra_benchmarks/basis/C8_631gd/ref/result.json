@@ -1,0 +1,210 @@
+{
+ "protocol": "independent_pi_reference_v1",
+ "arguments": {
+  "ncarbon": 8,
+  "layout": "localized",
+  "state_m": 128,
+  "nroots": 3,
+  "seed": 20260909,
+  "threads": 16,
+  "stack_mb": 12000,
+  "orbital_tol": 1e-08,
+  "sweep_tol": 1e-11,
+  "davidson_tol": null,
+  "basis": "6-31g*",
+  "out": "data/extra_benchmarks/basis/C8_631gd/ref"
+ },
+ "system": {
+  "basis": "6-31g*",
+  "charge": 0,
+  "spin": 0
+ },
+ "tool": "jpca_v6 tools/pi_reference.py (engine build_robust; reference-only)",
+ "complete": true,
+ "pass": true,
+ "records": [],
+ "engine": {
+  "path": ".",
+  "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "expected_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+  "commit_matches_expected": true
+ },
+ "commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "runtime": {
+  "host": "node",
+  "python": "3.11.15",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "pyscf": "2.13.0",
+  "slurm_job_id": "3102044",
+  "slurm_array_task": null,
+  "slurm_restart_count": null,
+  "slurm_cpus": "16",
+  "slurm_mem_per_node_mb": "32768",
+  "slurm_partition": "serial_requeue"
+ },
+ "scratch": {
+  "base": "/scratch",
+  "free_gib_at_start": 62.40203094482422,
+  "required_gib": 10.0,
+  "private_dir": "/scratch/jpca-ref-4t5iv50r"
+ },
+ "wall_s": 2616.4561648163944,
+ "max_rss_KiB": 1826924,
+ "nao": 132,
+ "active_selection": {
+  "method": "mirror-plane parity: all occupied pi + lowest n/2 virtual pi",
+  "pi_character_active": [
+   0.9999999999999998,
+   1.0000000000000016,
+   1.0,
+   0.9999999999999993,
+   1.0000000000000024,
+   0.9999999999999979,
+   1.0000000000000004,
+   1.0000000000000024
+  ],
+  "active_mo_energies": [
+   -0.4717965306412375,
+   -0.4255990336441222,
+   -0.3537902835512865,
+   -0.2684937944748511,
+   0.09058253784341685,
+   0.1825203253384169,
+   0.2512219000563265,
+   0.26921912580177393
+  ],
+  "n_pi_total": 32
+ },
+ "initial_active_projector_sigma_min": 0.9999999999999669,
+ "software": {
+  "pyscf": "2.13.0",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1"
+ },
+ "failed_builds": [
+  {
+   "orbital_tol": 1e-09,
+   "converged": false,
+   "orbital_gradient_norm": 1.335019337963513e-08,
+   "health": "FAIL",
+   "wall_s": 2045.4424558123574
+  }
+ ],
+ "build_call_wall_s": 2595.288771933876,
+ "build": {
+  "det_dim": 4900.0,
+  "beyond_fci": false,
+  "fci_free_required": true,
+  "ncas": 8,
+  "nelecas": 8,
+  "spin": 0,
+  "active_nelec": [
+   4,
+   4
+  ],
+  "orbital_reference": "RHF orbital reference",
+  "orbital_source": "dmrg-casscf",
+  "fci_certified": false,
+  "dense_fci_seed_used": false,
+  "pre_refinement_energies": [
+   -308.7917059805506,
+   -308.603532605734,
+   -308.5626541251206
+  ],
+  "refined_root_norms": [
+   0.9999999999999993,
+   1.000000000000001,
+   1.0000000000000004
+  ],
+  "dmrg_seed": 20260909,
+  "dmrg_davidson_tol": 1e-12,
+  "mps_persistent_dir": "/scratch/jpca-ref-4t5iv50r/mps1",
+  "orbital_gradient_norm": 6.528931927846093e-09,
+  "orbital_gradient_tolerance": 1e-08,
+  "tight_orbital_inner_settings": true,
+  "orbital_optimizer_settings": {
+   "ah_start_tol": 1e-10,
+   "ah_conv_tol": 1.0000000000000001e-20,
+   "ah_lindep": 1e-24,
+   "max_cycle_micro": 10
+  },
+  "stationarity_source": "Stored-state RDMs; no CASCI refresh",
+  "stages": [
+   {
+    "M": 128,
+    "converged": true,
+    "effective_solver_M": 128,
+    "wall_s": 536.9340166402981,
+    "e_states": [
+     -308.7917059805506,
+     -308.603532605734,
+     -308.56265412512056
+    ]
+   }
+  ],
+  "converged": true,
+  "escalated": false,
+  "level_shift_used": 0.0,
+  "level_shift_warning": false,
+  "s2_per_state": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "e_states": [
+   -308.7917059805506,
+   -308.603532605734,
+   -308.56265412512056
+  ],
+  "wall_s": 544.4729986358434,
+  "active_space_selection": null,
+  "build_health": {
+   "overall": "PASS",
+   "trustworthy": true,
+   "checks": [
+    {
+     "name": "scf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "casscf_converged",
+     "status": "PASS",
+     "value": true,
+     "message": "converged"
+    },
+    {
+     "name": "spin_purity",
+     "status": "PASS",
+     "value": 0.0,
+     "message": "all states in the target sector (S^2~0, max dev 0.00e+00)"
+    },
+    {
+     "name": "near_degeneracy",
+     "status": "PASS",
+     "value": 0.1881733748165857,
+     "message": "gap 1.88e-01 Eh"
+    }
+   ]
+  }
+ },
+ "reference_root_tags": [
+  "REFROOT0",
+  "REFROOT1",
+  "REFROOT2"
+ ],
+ "archived_root_files": 84,
+ "dense_bridge": {
+  "dense_bridge_used": false,
+  "calls": []
+ },
+ "reference_qualified": true,
+ "derivatives_qualified": false,
+ "qualification_scope": "Electronic reference only; no gradient, NAC, response or state-M accuracy claim.",
+ "sha256": {
+  "reference.npz": "589e043a32038d13292c1f1b3165f84937a81c2da6da51a094cb079e2d2bf0b2",
+  "reference_mps.tar.gz": "9d5ddbad1174a5ae6f9cb37d8940fea24f962bbfc0572db37281807b8f54c79a"
+ }
+}

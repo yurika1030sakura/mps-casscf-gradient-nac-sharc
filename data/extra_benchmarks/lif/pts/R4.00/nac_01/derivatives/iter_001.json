@@ -1,0 +1,27 @@
+{
+ "path": "data/extra_benchmarks/lif/pts/R4.00/nac_01/derivatives/iter_001.npz",
+ "sha256": "fd389e1e8b3d5ecf97c324faa169acb8bdc237debe370d608c5e7d03bcc569a8",
+ "norm": 0.47001673060112237,
+ "max_abs": 0.35978301989173994,
+ "translation_sum": [
+  -6.756213975983369e-16,
+  5.858608178051541e-17,
+  0.05733979275225198
+ ],
+ "iteration": 1,
+ "label": "iter_001",
+ "response_M": 128,
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "true_residual_relative": 0.00021897166872231175,
+ "root_projector_leakage": 1.3552527156068805e-20,
+ "assembly_wall_s": 1.8490220038220286,
+ "wall_since_start_s": 8.799307213164866,
+ "reference": "data/extra_benchmarks/lif/pts/R4.00/ref",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "3097836"
+}

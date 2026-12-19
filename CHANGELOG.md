@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1 (2026-12-19)
+
+Code and data for *When the Response Outgrows the State: Analytic Gradients and Nonadiabatic Couplings for State-Averaged DMRG-CASSCF*.
+
+- Added the comparisons with FCI-based SA-CASSCF for C₈H₁₀ in 6-31G* and for the LiF avoided crossing in 6-31+G*, with the reference, FCI and response scripts and a collector (`data/extra_benchmarks`).
+- Added the C₂₄H₂₆ S₁ gradient and S₀/S₁ NAC at *M*<sub>z</sub> = 1024 (`data/runs/C24_Mz1024`).
+- Updated the numerical table fragments to the submitted manuscript.
+
 ## v2.0 (2026-12-16)
 
 Code and data for *Analytic Gradients and Nonadiabatic Couplings for State-Averaged DMRG-CASSCF up to CAS(24,24)*.

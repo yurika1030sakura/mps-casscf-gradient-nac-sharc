@@ -1,6 +1,6 @@
 {
-  "title": "Analytic Gradients and Nonadiabatic Couplings for State-Averaged DMRG-CASSCF up to CAS(24,24)",
-  "description": "Code and data for analytic gradients and nonadiabatic couplings in state-averaged DMRG-CASSCF. The implementation solves the coupled orbital and configuration response equations with separate matrix product states for the configuration response. The archive includes the SHARC interface, a C4H6 example, polyene benchmarks through CAS(24,24), FCI comparisons, finite-difference endpoints, residual calibration, Schmidt spectra, timing data, C16H18 optimizations and S1 trajectories of C16H18 and C20H22. Analysis scripts reproduce the numerical tables and figure data.",
+  "title": "When the Response Outgrows the State: Analytic Gradients and Nonadiabatic Couplings for State-Averaged DMRG-CASSCF",
+  "description": "Code and data for analytic gradients and nonadiabatic couplings in state-averaged DMRG-CASSCF. The implementation solves the coupled orbital and configuration response equations with separate matrix product states for the configuration response. The archive includes the SHARC interface, a C4H6 example, polyene benchmarks through CAS(24,24), FCI comparisons including C8H10 in 6-31G* and the LiF avoided crossing, finite-difference endpoints, residual calibration, Schmidt spectra, timing data, C16H18 optimizations and S1 trajectories of C16H18 and C20H22. Analysis scripts reproduce the numerical tables and figure data.",
   "creators": [
     {
       "name": "Li, Yuli",
@@ -17,5 +17,5 @@
     "PySCF",
     "SHARC"
   ],
-  "version": "2.0"
+  "version": "2.1"
 }

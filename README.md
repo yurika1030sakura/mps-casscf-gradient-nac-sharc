@@ -1,17 +1,17 @@
-# Analytic Gradients and Nonadiabatic Couplings for State-Averaged DMRG-CASSCF up to CAS(24,24)
+# When the Response Outgrows the State: Analytic Gradients and Nonadiabatic Couplings for State-Averaged DMRG-CASSCF
 
-Yuli Li · Code and data for the JPC A manuscript · v2.0
+Yuli Li · Code and data for the JPC A manuscript · v2.1
 
 The code solves the coupled orbital and configuration response equations for state-averaged DMRG-CASSCF. Each state has a separate matrix product state (MPS) for its configuration response. The state bond dimension *M* and response bond dimension *M*<sub>z</sub> can be chosen independently.
 
-The benchmarks use all-trans polyenes in STO-3G with three equally weighted singlets and a π active space. The paper compares full Cartesian vectors with FCI-based SA-CASSCF through CAS(12,12). For CAS(16,16), CAS(20,20) and CAS(24,24), the finite differences test selected projections. The applications are a planar C₁₆H₁₈ relaxation and two 20 fs trajectories on S₁.
+The benchmarks use all-trans polyenes in STO-3G with three equally weighted singlets and a π active space. The paper compares full Cartesian vectors with FCI-based SA-CASSCF through CAS(12,12), for C₈H₁₀ in 6-31G* and along the LiF avoided crossing in 6-31+G*. For CAS(16,16), CAS(20,20) and CAS(24,24), the finite differences test selected projections. The applications are a planar C₁₆H₁₈ relaxation and two 20 fs trajectories on S₁.
 
 ## Installation
 
 Use Python 3.11 on Linux. The pinned environment uses PySCF 2.13.0 and block2 0.5.3. The `block2` distribution supplies the `pyblock2` module. Run commands from the repository root.
 
 ```bash
-git clone --branch v2.0 https://github.com/yurika1030sakura/mps-casscf-gradient-nac-sharc.git
+git clone --branch v2.1 https://github.com/yurika1030sakura/mps-casscf-gradient-nac-sharc.git
 cd mps-casscf-gradient-nac-sharc
 python3.11 -m venv .venv
 source .venv/bin/activate
@@ -44,7 +44,7 @@ The example exits with a nonzero status if a numerical check fails. Add `--out b
 python analysis/reproduce.py --plots
 ```
 
-This offline command reads the released arrays and run records, checks the results against the archived numbers, and writes to `build/`. Omit `--plots` to skip drawing. No electronic structure calculation, scheduler or network access is needed.
+This offline command reads the released arrays and run records, checks the results against the archived numbers, and writes to `build/`. The C₈H₁₀/6-31G* and LiF rows of Table 1 come from `python data/extra_benchmarks/collect.py` ([records](data/extra_benchmarks)), and the C₂₄H₂₆ *M*<sub>z</sub> = 1024 runs are in [data/runs/C24_Mz1024](data/runs/C24_Mz1024). Omit `--plots` to skip drawing. No electronic structure calculation, scheduler or network access is needed.
 
 | Manuscript | Output in `build/` | What is recomputed |
 | --- | --- | --- |

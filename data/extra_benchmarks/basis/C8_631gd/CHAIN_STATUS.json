@@ -1,0 +1,17 @@
+{
+ "plan": "data/extra_benchmarks/basis/C8_631gd/plan.json",
+ "job": "3102044",
+ "started": "2026-12-17T02:39:47",
+ "steps": {
+  "ref": "done",
+  "fci": "done",
+  "dmrg_grad_s0": "done",
+  "dmrg_nac_01": "done",
+  "dmrg_grad_s1": "done",
+  "dmrg_grad_s0_tight": "done",
+  "dmrg_nac_01_tight": "done",
+  "dmrg_grad_s1_tight": "done"
+ },
+ "finished": "2026-12-17T04:17:41",
+ "all_done": true
+}

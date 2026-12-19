@@ -1,0 +1,59 @@
+{
+ "label": "C24_Mz1024",
+ "system": "C24 STO-3G pi CAS(n,n) SA-3, state M 256",
+ "base": "data/runs/C24_Mz1024",
+ "reference": "inputs/C24",
+ "cells": {
+  "grad_s1_Mz1024": {
+   "quantity": "grad_s1",
+   "Mz": 1024,
+   "tol": 1e-05,
+   "dir": "data/runs/C24_Mz1024/grad_s1_Mz1024/run"
+  },
+  "nac_01_Mz1024": {
+   "quantity": "nac_01",
+   "Mz": 1024,
+   "tol": 1e-05,
+   "dir": "data/runs/C24_Mz1024/nac_01_Mz1024/run"
+  },
+  "grad_s1_Mz512": {
+   "quantity": "grad_s1",
+   "Mz": 512,
+   "tol": 1e-05,
+   "dir": "data/runs/p1p2_20261211/P2_C24/grad_s1_Mz512/run"
+  },
+  "nac_01_Mz512": {
+   "quantity": "nac_01",
+   "Mz": 512,
+   "tol": 1e-05,
+   "dir": "data/runs/p1p2_20261211/P2_C24/nac_01_Mz512/run"
+  }
+ },
+ "fd_dir": "data/runs/p1p2_20261211/P2_C24/fd",
+ "fd_protocol": {
+  "steps_std": [
+   0.0005,
+   0.001
+  ],
+  "steps_tight": [
+   0.0005,
+   0.001
+  ],
+  "std": [
+   "--sweep-tol",
+   "1e-10"
+  ],
+  "tight": [
+   "--orbital-tol",
+   "1e-7",
+   "--sweep-tol",
+   "1e-11",
+   "--davidson-tol",
+   "1e-16"
+  ],
+  "richardson": "R_f = [4 D(h1) - D(h2)]/3, h2 = 2 h1 (per variant)",
+  "resolution": "max(|D_tight(h1) - D_std(h1)|, |R_f - R_c| if h=0.002 present); R_f(tight) - R_f(std) reported separately",
+  "nac": "phase-aligned overlap differences, antisymmetrised"
+ },
+ "note": "new M_z 1024 cells in this directory; M_z 512 cells and BLA FD endpoints are read-only from runs/p1p2_20261211/P2_C24"
+}

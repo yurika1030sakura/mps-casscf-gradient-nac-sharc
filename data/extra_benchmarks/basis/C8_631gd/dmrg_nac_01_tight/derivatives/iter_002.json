@@ -1,0 +1,28 @@
+{
+ "path": "data/extra_benchmarks/basis/C8_631gd/dmrg_nac_01_tight/derivatives/iter_002.npz",
+ "sha256": "578aa9b4ccae36ec48a29e77c90fd6a2fd28cf1f982aaea67489ea1bda084f01",
+ "norm": 0.7549222432397,
+ "max_abs": 0.3791641440210514,
+ "translation_sum": [
+  -7.455757515244056e-09,
+  -8.8939594057591e-09,
+  5.508647894120432e-15
+ ],
+ "iteration": 2,
+ "label": "iter_002",
+ "response_M": 256,
+ "quantity": "nac",
+ "state": null,
+ "pair": [
+  0,
+  1
+ ],
+ "true_residual_relative": 1.959026648204312e-08,
+ "root_projector_leakage": 2.2581898373799647e-17,
+ "assembly_wall_s": 44.04151572380215,
+ "wall_since_start_s": 460.1483932090923,
+ "reference": "data/extra_benchmarks/basis/C8_631gd/ref",
+ "engine_commit": "2b974dd010294736d36eb6ae57ea3c4654c028a0",
+ "job": "3102044",
+ "change_vs_previous_iterate_max_abs": 1.8699501586061373e-08
+}

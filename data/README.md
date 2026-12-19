@@ -49,7 +49,7 @@ The trajectory check rebuilds velocities from zero using velocity Verlet. It com
 
 ## Supporting outputs
 
-The [21 numerical table fragments](tables) preserve the precision printed in the manuscript and SI. The following files are written under `build/`.
+The [23 numerical table fragments](tables) preserve the precision printed in the manuscript and SI. The following files are written under `build/`.
 
 | Calculation | Files |
 | --- | --- |

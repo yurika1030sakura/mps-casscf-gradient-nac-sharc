@@ -1,0 +1,204 @@
+{
+ "name": "LiF R=4.80 A sigma-only CAS(2,2)/6-31+G* SA-2",
+ "R_angstrom": 4.8,
+ "steps": [
+  {
+   "name": "ref",
+   "type": "cmd",
+   "cmd": [
+    "python",
+    "data/extra_benchmarks/tools/gen_reference.py",
+    "--system",
+    "lif",
+    "--R",
+    "4.80",
+    "--basis",
+    "6-31+g*",
+    "--sigma-occ",
+    "1",
+    "--sigma-vir",
+    "1",
+    "--state-m",
+    "64",
+    "--nroots",
+    "2",
+    "--orbital-tol",
+    "1e-09",
+    "--fallback-orbital-tol",
+    "1e-08",
+    "1e-07",
+    "--sweep-tol",
+    "1e-12",
+    "--threads",
+    "4",
+    "--stack-mb",
+    "1500",
+    "--min-scratch-gib",
+    "1",
+    "--out",
+    "data/extra_benchmarks/lif/pts/R4.80/ref"
+   ],
+   "needs": [],
+   "on_fail": "stop",
+   "done": {
+    "json": "data/extra_benchmarks/lif/pts/R4.80/ref/result.json",
+    "keys": {
+     "complete": true,
+     "pass": true
+    }
+   }
+  },
+  {
+   "name": "fci",
+   "type": "cmd",
+   "cmd": [
+    "python",
+    "data/extra_benchmarks/tools/fci_sacasscf.py",
+    "--reference",
+    "data/extra_benchmarks/lif/pts/R4.80/ref",
+    "--out",
+    "data/extra_benchmarks/lif/pts/R4.80/fci",
+    "--conv-tol-grad",
+    "1e-09",
+    "--lag-rtol",
+    "1e-10",
+    "--threads",
+    "4"
+   ],
+   "needs": [
+    "ref"
+   ],
+   "on_fail": "continue",
+   "done": {
+    "json": "data/extra_benchmarks/lif/pts/R4.80/fci/result.json",
+    "keys": {
+     "complete": true
+    }
+   }
+  },
+  {
+   "name": "grad_s0",
+   "type": "prod",
+   "out": "data/extra_benchmarks/lif/pts/R4.80/grad_s0",
+   "needs": [
+    "ref"
+   ],
+   "args": [
+    "--reference",
+    "data/extra_benchmarks/lif/pts/R4.80/ref",
+    "--quantity",
+    "gradient",
+    "--state",
+    "0",
+    "--mz",
+    "128",
+    "--tol",
+    "1e-09",
+    "--max-iter",
+    "20",
+    "--check-every",
+    "1",
+    "--assemble-every",
+    "--keep-checkpoints",
+    "last",
+    "--threads",
+    "4",
+    "--stack-mb",
+    "1500",
+    "--min-scratch-gib",
+    "1",
+    "--scratch-reserve-gib",
+    "0.5",
+    "--assembly-estimate-s",
+    "60",
+    "--stall-window",
+    "3",
+    "--stall-factor",
+    "2"
+   ]
+  },
+  {
+   "name": "nac_01",
+   "type": "prod",
+   "out": "data/extra_benchmarks/lif/pts/R4.80/nac_01",
+   "needs": [
+    "ref"
+   ],
+   "args": [
+    "--reference",
+    "data/extra_benchmarks/lif/pts/R4.80/ref",
+    "--quantity",
+    "nac",
+    "--pair",
+    "0",
+    "1",
+    "--mz",
+    "128",
+    "--tol",
+    "1e-09",
+    "--max-iter",
+    "20",
+    "--check-every",
+    "1",
+    "--assemble-every",
+    "--keep-checkpoints",
+    "last",
+    "--threads",
+    "4",
+    "--stack-mb",
+    "1500",
+    "--min-scratch-gib",
+    "1",
+    "--scratch-reserve-gib",
+    "0.5",
+    "--assembly-estimate-s",
+    "60",
+    "--stall-window",
+    "3",
+    "--stall-factor",
+    "2"
+   ]
+  },
+  {
+   "name": "grad_s1",
+   "type": "prod",
+   "out": "data/extra_benchmarks/lif/pts/R4.80/grad_s1",
+   "needs": [
+    "ref"
+   ],
+   "args": [
+    "--reference",
+    "data/extra_benchmarks/lif/pts/R4.80/ref",
+    "--quantity",
+    "gradient",
+    "--state",
+    "1",
+    "--mz",
+    "128",
+    "--tol",
+    "1e-09",
+    "--max-iter",
+    "20",
+    "--check-every",
+    "1",
+    "--assemble-every",
+    "--keep-checkpoints",
+    "last",
+    "--threads",
+    "4",
+    "--stack-mb",
+    "1500",
+    "--min-scratch-gib",
+    "1",
+    "--scratch-reserve-gib",
+    "0.5",
+    "--assembly-estimate-s",
+    "60",
+    "--stall-window",
+    "3",
+    "--stall-factor",
+    "2"
+   ]
+  }
+ ]
+}
